@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D 多元切法 × 裝水倒量杯實驗室（1/2 ～ 1/10）</title>
+  <link rel="stylesheet" href="compare.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Compact Top Header -->
+    <header class="top-bar">
+      <div class="title-block">
+        <span class="topic-chip">3D 倒水實驗</span>
+        <h1 class="main-title">同一個長方形：不同切法裝水倒進量杯！</h1>
+      </div>
+
+      <nav class="mode-tabs" aria-label="實驗模式">
+        <button class="mode-btn active" data-mode="same">🌊 同分數・不同切法</button>
+        <button class="mode-btn" data-mode="diff">⚖️ 不同分數比大小</button>
+      </nav>
+
+      <div class="header-tools">
+        <a href="index.html" class="tool-btn lesson-back">🍾 第 1 課：圓形平分</a>
+        <a href="variables.html" class="tool-btn" style="background:#fef3c7;border-color:#fcd34d;color:#92400e;">🧪 第 3 課：變量實驗</a>
+        <button id="btn-caption-toggle" class="tool-btn active" title="顯示或隱藏步驟講解列">💬 講解</button>
+        <button id="btn-cam-reset" class="tool-btn" title="回到正面 3D 視角">🎯 正面</button>
+        <button id="btn-sound" class="tool-btn active">🔊 音效</button>
+      </div>
+    </header>
+
+    <!-- Compact Cut & Fraction Selector Ribbon -->
+    <div class="selector-strip">
+      <!-- Shared 1/2 ~ 1/10 ribbon (same mode) -->
+      <div id="shared-frac-bar" class="ribbon-row">
+        <span class="strip-label">選分數：</span>
+        <div id="shared-frac-pills" class="frac-pills"></div>
+      </div>
+
+      <!-- Left & Right Cut Style Selectors -->
+      <div class="cuts-row">
+        <div class="cut-group left-cut-group">
+          <span class="side-dot dot-l"></span>
+          <span class="cut-side-name" id="left-title-tag">左盒 1/3</span>
+          <select id="sel-left-n" class="mini-select hidden" aria-label="左盒分數"></select>
+          <div id="left-cut-pills" class="cut-pills"></div>
+        </div>
+
+        <div class="cut-group right-cut-group">
+          <span class="side-dot dot-r"></span>
+          <span class="cut-side-name" id="right-title-tag">右盒 1/3</span>
+          <select id="sel-right-n" class="mini-select hidden" aria-label="右盒分數"></select>
+          <div id="right-cut-pills" class="cut-pills"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-Bleed 3D Three.js Stage -->
+    <main class="stage-wrap">
+      <div id="canvas-3d" class="canvas-3d"></div>
+
+      <!-- Floating Center Verdict Badge (between the two 3D beakers) -->
+      <div id="verdict-badge" class="verdict-badge hidden">
+        <span class="vb-sym" id="vb-sym">＝</span>
+        <div class="vb-copy">
+          <strong id="vb-title">水量一模一樣多！</strong>
+          <small id="vb-desc">雖然切法與形狀不同，但都是同一個長方形的 1/3！</small>
+        </div>
+      </div>
+
+      <!-- Subtle bottom-left 3D gesture hint -->
+      <div class="stage-hint">
+        👆 直接點 3D 盒子換選任一塊　•　🖱 拖曳空白處可 360° 旋轉觀察立體水位
+      </div>
+    </main>
+
+    <!-- Non-Overlapping Teaching Caption Bar (below 3D stage, collapsible) -->
+    <div id="story-banner" class="story-banner">
+      <span class="story-pill" id="story-pill">3D 裝水比較</span>
+      <span class="story-text" id="story-text">
+        點擊 3D 長方形裡任意 1 塊可換選形狀！按「🫗 自動傾斜倒水」或拖曳下方「✋ 手動傾斜」自己親手倒進量杯！
+      </span>
+      <button id="btn-caption-close" class="caption-close-btn" title="收起講解列，讓 3D 畫面更大">✕</button>
+    </div>
+
+    <!-- Single-Row Compact Tactile Control Dock (ALWAYS visible even in 960x620!) -->
+    <footer class="bottom-dock">
+      <button id="btn-pull-fill" class="btn-water">💧 取出裝滿水</button>
+      <button id="btn-auto-pour" class="btn-primary">🫗 自動傾斜倒水</button>
+
+      <div class="manual-tilt-box" title="拖曳滑桿親手傾斜積木倒水！">
+        <span class="tilt-label">✋ 自己傾斜倒水</span>
+        <input id="slider-pour" type="range" min="0" max="115" value="0" step="1" />
+        <span id="tilt-deg" class="tilt-deg">0°</span>
+      </div>
+
+      <button id="btn-shake" class="btn-emerald">〰️ 搖量杯</button>
+      <button id="btn-reset" class="btn-ghost">↺ 重來</button>
+    </footer>
+  </div>
+
+  <!-- Local Offline Three.js + OrbitControls -->
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/compare3d.js"></script>
+</body>
+</html>

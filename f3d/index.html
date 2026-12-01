@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>分數的平分實驗室 — 直立透明圓形水瓶教學動畫</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Minimal Classroom Header -->
+    <header class="top-bar">
+      <div class="title-block">
+        <span class="problem-badge">1</span>
+        <h1 class="main-title">下面圓形有平分成 4 份的，在 □ 裡打 ✓</h1>
+      </div>
+
+      <nav class="mode-tabs" aria-label="觀察模式">
+        <button class="mode-btn" data-mode="left">
+          <span class="mode-icon icon-vertical" aria-hidden="true"></span>
+          左圓（直條切）
+        </button>
+        <button class="mode-btn" data-mode="right">
+          <span class="mode-icon icon-cross" aria-hidden="true"></span>
+          右圓（十字切）
+        </button>
+        <button class="mode-btn active" data-mode="compare">
+          <span class="mode-icon icon-compare" aria-hidden="true"></span>
+          左右一起看
+        </button>
+      </nav>
+
+      <div class="header-tools">
+        <a href="compare.html" class="icon-toggle lesson-link" title="切換到第 2 課：同大比切法">✂️ 第 2 課：比切法</a>
+        <a href="variables.html" class="icon-toggle lesson-link" title="切換到第 3 課：變量實驗室">🧪 第 3 課：變量實驗</a>
+        <button id="btn-caption-toggle" class="icon-toggle active" title="顯示或隱藏步驟講解列">💬 講解</button>
+        <button id="btn-cam-reset" class="icon-toggle" title="回到正面直視水瓶">🎯 正面看</button>
+        <button id="btn-sound" class="icon-toggle active" title="開啟或靜音音效">🔊 音效</button>
+      </div>
+    </header>
+
+    <!-- Main 3D Upright Bottle Stage -->
+    <main class="stage-wrap">
+      <div id="canvas-container" class="canvas-container"></div>
+
+      <!-- Clickable Left / Right Bottle Selector Pills (only in compare mode) -->
+      <div id="compare-titles" class="compare-titles">
+        <button id="select-left-bottle" class="compare-tag tag-left active" title="點選操作左邊的圓">
+          👉 左邊的圓（操作中）
+        </button>
+        <button id="select-right-bottle" class="compare-tag tag-right" title="點選操作右邊的圓">
+          右邊的圓（點我切換）
+        </button>
+      </div>
+
+      <!-- Gentle bottom-left gesture hint -->
+      <div class="stage-hint">
+        👆 點橘色按鈕可開關虛線門　•　🖱 拖曳可微調 3D 角度
+      </div>
+
+      <!-- Clean Worksheet Answer Box (□ 打 ✓) -->
+      <aside class="answer-card" aria-label="課本打勾區">
+        <div class="answer-card-title">哪一個有平分成 4 份？</div>
+        <div class="answer-boxes">
+          <button class="check-box-btn" id="ans-left" data-choice="left">
+            <span class="mini-circle mini-vertical"></span>
+            <span class="box-square" id="box-left"></span>
+          </button>
+          <button class="check-box-btn" id="ans-right" data-choice="right">
+            <span class="mini-circle mini-cross"></span>
+            <span class="box-square" id="box-right"></span>
+          </button>
+        </div>
+        <div id="answer-feedback" class="answer-feedback"></div>
+      </aside>
+    </main>
+
+    <!-- Non-Overlapping Teaching Caption Bar (below 3D stage, collapsible) -->
+    <div id="story-banner" class="story-banner">
+      <span class="story-step-pill" id="story-step-pill">裝水實驗</span>
+      <span class="story-text" id="story-text">
+        把圓形當成直立的透明水瓶！按「▶ 自動示範」，看看水倒進下一格能不能裝到滿滿的！
+      </span>
+      <button id="btn-caption-close" class="caption-close-btn" title="收起講解列，讓 3D 畫面更大">✕</button>
+    </div>
+
+    <!-- Simple, Big, Classroom-Friendly Control Bar -->
+    <footer class="control-dock">
+      <!-- 1. Auto Demo -->
+      <section class="dock-group group-demo">
+        <div class="group-label">🎬 動畫演示</div>
+        <div class="btn-row">
+          <button id="btn-demo-play" class="btn-primary">▶ 自動示範</button>
+          <button id="btn-demo-step" class="btn-secondary">⏭ 下一步</button>
+          <button id="btn-reset" class="btn-ghost">↺ 重來</button>
+        </div>
+        <div class="demo-progress-wrap">
+          <div class="demo-progress-bar" id="demo-progress-bar"></div>
+        </div>
+      </section>
+
+      <!-- 2. Pour Water -->
+      <section class="dock-group group-water">
+        <div class="group-label">💧 裝水</div>
+        <div class="btn-row">
+          <button id="btn-fill-1" class="btn-water">裝滿第 1 格</button>
+          <button id="btn-empty" class="btn-ghost">倒空</button>
+        </div>
+      </section>
+
+      <!-- 3. Mechanical Gates (Single-Gate Exclusive Mode) -->
+      <section class="dock-group group-gates">
+        <div class="group-label-row">
+          <span class="group-label" id="gate-panel-label">🚪 虛線水閘門（一次只開 1 個）</span>
+          <button id="btn-gates-close" class="mini-link">關上門</button>
+        </div>
+        <div id="gate-buttons" class="gate-buttons"></div>
+      </section>
+
+      <!-- 4. Rotate Bottle & Shake -->
+      <section class="dock-group group-bottle">
+        <div class="group-label">🍾 轉動水瓶與搖晃</div>
+        <div class="btn-row">
+          <button id="btn-rot-left" class="btn-turn" title="逆時針轉 90 度">⟲ 左轉</button>
+          <button id="btn-rot-right" class="btn-turn" title="順時針轉 90 度（讓上面的水往下掉）">⟳ 右轉</button>
+          <button id="btn-rot-upright" class="btn-ghost" title="轉回原本課本方向">擺正</button>
+          <button id="btn-shake" class="btn-shake">〰️ 搖一搖</button>
+        </div>
+      </section>
+    </footer>
+  </div>
+
+  <!-- Local Offline Three.js + OrbitControls -->
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/container3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
