@@ -294,7 +294,8 @@ var ROLE='student';
 var PAGES={};
 var LITE=true;
 var STUDENT_URL='https://alanhuangz.github.io/jiao-classroom/';
-var PAGE_IDS=["59", "60", "61", "62", "63", "69", "70", "71", "72", "73", "74", "75", "b86", "b87", "b88", "b89", "b90", "b91", "b92", "b93", "b94", "b95", "b96", "b97", "b76", "b77", "b78", "b79", "b80", "b81", "b82", "b83", "z76", "z77", "z78", "z79", "z80", "z81", "z82", "z83", "z84", "z85", "z86", "z87", "z88", "z89", "z90", "z91", "z92", "z93", "z94", "z95", "z96", "z97", "z98", "z99", "z108", "z109", "z110", "z111", "z112", "z113", "z114", "z115", "z116", "z117", "z118", "z119", "z120", "z121", "z122", "z123", "z124", "z125", "z126", "z127", "z128", "z129", "z130", "z131", "66", "67", "b98", "b99", "b100", "b101", "b102", "b103", "b104", "b105", "b106", "b107", "b108", "b109", "b110", "b111", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "s68", "s69", "s70", "s71", "s72", "s73", "s74", "s75", "s76", "s77", "s78", "sw18", "sw19", "sw20", "sw21", "b112", "b113", "b114", "b115", "b116", "b117", "b118", "b119", "b120", "b121", "b122", "b123", "b124", "b125", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "b126", "b127", "b128", "b129", "b130", "b131", "b132", "b133", "b134", "b135", "b136", "b137", "b138", "b139", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113"];
+var PAGE_IDS=["59", "60", "61", "62", "63", "69", "70", "71", "72", "73", "74", "75", "b86", "b87", "b88", "b89", "b90", "b91", "b92", "b93", "b94", "b95", "b96", "b97", "b76", "b77", "b78", "b79", "b80", "b81", "b82", "b83", "z76", "z77", "z78", "z79", "z80", "z81", "z82", "z83", "z84", "z85", "z86", "z87", "z88", "z89", "z90", "z91", "z92", "z93", "z94", "z95", "z96", "z97", "z98", "z99", "z108", "z109", "z110", "z111", "z112", "z113", "z114", "z115", "z116", "z117", "z118", "z119", "z120", "z121", "z122", "z123", "z124", "z125", "z126", "z127", "z128", "z129", "z130", "z131", "66", "67", "b98", "b99", "b100", "b101", "b102", "b103", "b104", "b105", "b106", "b107", "b108", "b109", "b110", "b111", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "s68", "s69", "s70", "s71", "s72", "s73", "s74", "s75", "s76", "s77", "s78", "sw18", "sw19", "sw20", "sw21", "b112", "b113", "b114", "b115", "b116", "b117", "b118", "b119", "b120", "b121", "b122", "b123", "b124", "b125", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "b126", "b127", "b128", "b129", "b130", "b131", "b132", "b133", "b134", "b135", "b136", "b137", "b138", "b139", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "bp126", "bp127", "bp128", "bp129", "bp130", "bp131", "bp132", "bp133", "bp134", "bp135", "bp136", "bp137", "bp138", "bp139", "wp103", "wp104", "wp105", "wp106", "wp107", "wp108", "wp109", "wp110", "wp111", "wp112", "wp113"];
+var BUILD_VER='20261204-084907';
 var PREFIX='jiao3-wk-';
 var CLASS_CODE='0301';
 var ROSTER={};
@@ -2590,7 +2591,12 @@ var s=document.createElement('style');s.textContent=css;document.head.appendChil
    一個「整體」用 ＋／− 平分成幾塊（每塊一樣大），點一塊就塗色；比大小時兩條分數條上下對齊；加減用兩種顏色＋「吃掉」。
    圖（切幾塊、塗幾塊）和寫的分數都對，才算對；錯了後面多加一題同類型的。 */
 TASKS.push(
-  /* 第 9 單元 分數：3D 動畫體驗 + 4 套核心概念操作教具（純精細實物圖樣媒介、拆籬笆、X光想像線、印章鋪滿、離散量防呆） */
+  /* 第 9 單元 單位圖片互動練習（無限隨機出題：換單位圖片、數字就不同！） */
+  {id:'fu1',kind:'fr',unit:'frac fracb fracw',title:'單位互動①：換單位圖片寫數字',sub:'同一份量・單個 vs 整體1 無限練'},
+  {id:'fu2',kind:'fr',unit:'frac fracb fracw',title:'單位互動②：看單位圖片動手拿',sub:'整數／分數／1整盒・點出份量'},
+  {id:'fu3',kind:'fr',unit:'frac fracb fracw',title:'單位互動③：幫數字配對單位圖片',sub:'放上單位卡・換數字就換圖'},
+  {id:'fu4',kind:'fr',unit:'frac fracb fracw',title:'單位互動④：混單位比大小',sub:'單個 vs 幾分之幾整盒・點完再比'},
+  /* 第 9 單元 分數：3D 動畫體驗 + 4 套核心概念操作教具 */
   {id:'f3d1',kind:'fr',unit:'frac',title:'3D動畫①：圓形平分水瓶',sub:'直條切 vs 十字切・裝水轉水瓶'},
   {id:'f3d2',kind:'fr',unit:'frac',title:'3D動畫②：不同切法倒量杯',sub:'形狀不同、裝水一樣多（1/2～1/10）'},
   {id:'f3d3',kind:'fr',unit:'frac',title:'3D動畫③：整體大小變量實驗',sub:'1× vs 2× 水箱・整體 1 大對決'},
@@ -2601,44 +2607,70 @@ TASKS.push(
   {id:'fr1',kind:'fr',unit:'frac',title:'分數板①：幾分之幾',sub:'平分、塗色、寫分數 10 題'},
   {id:'fr2',kind:'fr',unit:'frac',title:'分數板②：比大小',sub:'兩條分數條排一排 8 題'},
   {id:'fr3',kind:'fr',unit:'frac',title:'分數板③：合起來、吃掉',sub:'同分母加減 8 題'},
-  /* 第 9 單元 課本 p.126–139 */
-  {id:'fb126',unit:'fracb',kind:'wb',page:'b126',box:[20,0,1200,1520],ink:true,title:'p.126 故事＋暖身①②',sub:'認識平分、幾分之一'},
-  {id:'fb127',unit:'fracb',kind:'wb',page:'b127',box:[20,0,1200,1520],ink:true,title:'p.127 水壺＋暖身③',sub:'比大小、合起來'},
-  {id:'fb128',unit:'fracb',kind:'wb',page:'b128',box:[20,10,1200,1470],ink:true,title:'p.128 9-1 蔥油餅',sub:'平分成 4 片・1/4 與 2/4'},
-  {id:'fb129a',unit:'fracb',kind:'wb',page:'b129',box:[20,20,1200,755],ink:true,title:'p.129 蔥油餅 ③④',sub:'3/4 張、4/4 張＝1 張'},
-  {id:'fb129b',unit:'fracb',kind:'wb',page:'b129',box:[20,775,1200,710],ink:true,title:'p.129 2 披薩 8 片',sub:'品妍、柏宇、子晴吃幾個'},
-  {id:'fb130a',unit:'fracb',kind:'wb',page:'b130',box:[20,20,1200,425],ink:true,title:'p.130 3 正方形色紙',sub:'哪一張是 2/3 張？'},
-  {id:'fb130b',unit:'fracb',kind:'wb',page:'b130',box:[20,445,1200,610],ink:true,title:'p.130 4 檸檬派切 6 片',sub:'沒平分！宇翔吃幾分之幾？'},
-  {id:'fb130c',unit:'fracb',kind:'wb',page:'b130',box:[20,1055,1200,430],ink:true,title:'p.130 做做看',sub:'哪一個是 3/12 個披薩'},
-  {id:'fb131a',unit:'fracb',kind:'wb',page:'b131',box:[20,10,1200,1060],ink:true,title:'p.131 9-2 戰鬥陀螺',sub:'1 個也是 1/6 盒'},
-  {id:'fb131b',unit:'fracb',kind:'wb',page:'b131',box:[20,1070,1200,400],ink:true,title:'p.131 2 印章 12 個',sub:'幾個也是幾盒'},
-  {id:'fb132a',unit:'fracb',kind:'wb',page:'b132',box:[20,20,1200,495],ink:true,title:'p.132 3 果凍 10 個',sub:'個與盒互換'},
-  {id:'fb132b',unit:'fracb',kind:'wb',page:'b132',box:[20,515,1200,535],ink:true,title:'p.132 4 甜甜圈 6 個',sub:'妹妹拿的是 1/6 還是 1/5？'},
-  {id:'fb132c',unit:'fracb',kind:'wb',page:'b132',box:[20,1050,1200,435],ink:true,title:'p.132 做做看',sub:'9 個吊飾各是幾分之幾盒'},
-  {id:'fb133',unit:'fracb',kind:'wb',page:'b133',box:[20,10,1200,1470],ink:true,title:'p.133 9-3 1 公尺彩帶',sub:'分數數詞序列 1/10～10/10'},
-  {id:'fb134a',unit:'fracb',kind:'wb',page:'b134',box:[20,20,1200,625],ink:true,title:'p.134 2 跳格塗色紙條',sub:'三條都是 6/11 條嗎？'},
-  {id:'fb134b',unit:'fracb',kind:'wb',page:'b134',box:[20,645,1200,840],ink:true,title:'p.134 3 緞帶與做做看',sub:'1 公尺平分看長度'},
-  {id:'fb135',unit:'fracb',kind:'wb',page:'b135',box:[20,10,1200,1470],ink:true,title:'p.135 9-4 分數比大小',sub:'壽司卷、披薩、做做看'},
-  {id:'fb136a',unit:'fracb',kind:'wb',page:'b136',box:[20,20,1200,995],ink:true,title:'p.136 檸檬塔＆餅乾',sub:'5 片和 4/10 盒誰多？'},
-  {id:'fb136b',unit:'fracb',kind:'wb',page:'b136',box:[20,1015,1200,465],ink:true,title:'p.136 做做看 水蜜桃',sub:'5/12 盒 vs 8 顆'},
-  {id:'fb137a',unit:'fracb',kind:'wb',page:'b137',box:[20,20,1200,515],ink:true,title:'p.137 2 王爺爺的菜地',sub:'小白菜是 1/2 還是 1/3 塊地？'},
-  {id:'fb137b',unit:'fracb',kind:'wb',page:'b137',box:[20,535,1200,490],ink:true,title:'p.137 3 羽彤＆彥辰鬆餅',sub:'猜猜吃了多少個鬆餅'},
-  {id:'fb137c',unit:'fracb',kind:'wb',page:'b137',box:[20,1025,1200,460],ink:true,title:'p.137 做做看',sub:'估計塗色部分比大小'},
-  {id:'fb138',unit:'fracb',kind:'wb',page:'b138',box:[20,10,1200,1470],ink:true,title:'p.138 練習九 1～2',sub:'餅乾盤、蛋糕、果汁杯'},
-  {id:'fb139',unit:'fracb',kind:'wb',page:'b139',box:[20,10,1200,1470],ink:true,title:'p.139 練習九 3～5',sub:'3/8 彩帶、圈圈看、比大小'},
-  /* 第 9 單元 習作 p.103–113 */
-  {id:'fw103',unit:'fracw',kind:'wb',page:'103',box:[20,10,1200,1470],ink:true,title:'習p.103 1',sub:'披薩平分 8 片'},
-  {id:'fw104',unit:'fracw',kind:'wb',page:'104',box:[20,10,1200,1470],ink:true,title:'習p.104 2',sub:'檸檬塔、蛋糕、果汁杯'},
-  {id:'fw105a',unit:'fracw',kind:'wb',page:'105',box:[20,20,1200,660],ink:true,title:'習p.105 3 國旗',sub:'紅色是幾分之幾面國旗'},
-  {id:'fw105b',unit:'fracw',kind:'wb',page:'105',box:[20,680,1200,790],ink:true,title:'習p.105 4 披薩誰說對',sub:'判斷沒平分的披薩'},
-  {id:'fw106',unit:'fracw',kind:'wb',page:'106',box:[20,10,1200,1470],ink:true,title:'習p.106 9-2 填填看',sub:'彈珠、餅乾、蘋果、雞蛋、布丁'},
-  {id:'fw107',unit:'fracw',kind:'wb',page:'107',box:[20,10,1200,1470],ink:true,title:'習p.107 2～3',sub:'一壺茶 7 杯、一盒甜甜圈 8 個'},
-  {id:'fw108',unit:'fracw',kind:'wb',page:'108',box:[20,10,1200,1470],ink:true,title:'習p.108 9-3 火車',sub:'10 節車廂與分數序列'},
-  {id:'fw109',unit:'fracw',kind:'wb',page:'109',box:[20,10,1200,1470],ink:true,title:'習p.109 3～4',sub:'8/11 條緞帶、蔥油餅與 1 公尺'},
-  {id:'fw110',unit:'fracw',kind:'wb',page:'110',box:[20,10,1200,1470],ink:true,title:'習p.110 9-4 填填看',sub:'蛋糕、蛋卷、蛋塔比大小'},
-  {id:'fw111',unit:'fracw',kind:'wb',page:'111',box:[20,10,1200,1470],ink:true,title:'習p.111 2～3',sub:'塗色比大小、沒切開的估計'},
-  {id:'fw112',unit:'fracw',kind:'wb',page:'112',box:[20,10,1200,1470],ink:true,title:'習p.112 綜合練習 1～3',sub:'隔熱墊、月餅盒、分數序列'},
-  {id:'fw113',unit:'fracw',kind:'wb',page:'113',box:[20,10,1200,1470],ink:true,title:'習p.113 綜合練習 4～5',sub:'設計旗子、蜂蜜蛋糕'}
+  /* 第 9 單元 課本 p.126–139（逐題放大裁切＋預設圖片單位版，可一鍵切回原版文字） */
+  {id:'fb126a',unit:'fracb',kind:'wb',page:'bp126',altPage:'b126',box:[20,0,1200,1175],ink:true,title:'p.126 單元故事',sub:'豆豆找水壺'},
+  {id:'fb126b',unit:'fracb',kind:'wb',page:'bp126',altPage:'b126',box:[20,1170,1200,350],ink:true,title:'p.126 暖身①②',sub:'認識平分、1/12 個披薩'},
+  {id:'fb127a',unit:'fracb',kind:'wb',page:'bp127',altPage:'b127',box:[20,0,1200,1225],ink:true,title:'p.127 找水壺',sub:'3 個水壺・喝了 1/3 瓶'},
+  {id:'fb127b',unit:'fracb',kind:'wb',page:'bp127',altPage:'b127',box:[20,1220,1200,300],ink:true,title:'p.127 暖身③',sub:'比大小、1/8 合起來'},
+  {id:'fb128a',unit:'fracb',kind:'wb',page:'bp128',altPage:'b128',box:[20,20,1200,685],ink:true,title:'p.128 9-1 蔥油餅①',sub:'平分成 4 片・1/4 張'},
+  {id:'fb128b',unit:'fracb',kind:'wb',page:'bp128',altPage:'b128',box:[20,700,1200,725],ink:true,title:'p.128 蔥油餅②＋想想',sub:'2/4 張與分子分母意思'},
+  {id:'fb129a',unit:'fracb',kind:'wb',page:'bp129',altPage:'b129',box:[20,20,1200,755],ink:true,title:'p.129 蔥油餅 ③④',sub:'3/4 張、4/4 張＝1 張'},
+  {id:'fb129b',unit:'fracb',kind:'wb',page:'bp129',altPage:'b129',box:[20,775,1200,710],ink:true,title:'p.129 2 披薩 8 片',sub:'品妍、柏宇、子晴吃幾個'},
+  {id:'fb130a',unit:'fracb',kind:'wb',page:'bp130',altPage:'b130',box:[20,20,1200,425],ink:true,title:'p.130 3 正方形色紙',sub:'哪一張是 2/3 張？'},
+  {id:'fb130b',unit:'fracb',kind:'wb',page:'bp130',altPage:'b130',box:[20,445,1200,610],ink:true,title:'p.130 4 檸檬派切 6 片',sub:'沒平分！宇翔吃幾分之幾？'},
+  {id:'fb130c',unit:'fracb',kind:'wb',page:'bp130',altPage:'b130',box:[20,1055,1200,430],ink:true,title:'p.130 做做看',sub:'哪一個是 3/12 個披薩'},
+  {id:'fb131a',unit:'fracb',kind:'wb',page:'bp131',altPage:'b131',box:[20,10,1200,1060],ink:true,title:'p.131 9-2 戰鬥陀螺',sub:'1 個也是 1/6 盒'},
+  {id:'fb131b',unit:'fracb',kind:'wb',page:'bp131',altPage:'b131',box:[20,1070,1200,400],ink:true,title:'p.131 2 印章 12 個',sub:'幾個也是幾盒'},
+  {id:'fb132a',unit:'fracb',kind:'wb',page:'bp132',altPage:'b132',box:[20,20,1200,495],ink:true,title:'p.132 3 果凍 10 個',sub:'個與盒互換'},
+  {id:'fb132b',unit:'fracb',kind:'wb',page:'bp132',altPage:'b132',box:[20,515,1200,535],ink:true,title:'p.132 4 甜甜圈 6 個',sub:'妹妹拿的是 1/6 還是 1/5？'},
+  {id:'fb132c',unit:'fracb',kind:'wb',page:'bp132',altPage:'b132',box:[20,1050,1200,435],ink:true,title:'p.132 做做看',sub:'9 個吊飾各是幾分之幾盒'},
+  {id:'fb133a',unit:'fracb',kind:'wb',page:'bp133',altPage:'b133',box:[20,20,1200,1005],ink:true,title:'p.133 9-3 彩帶長條',sub:'1 公尺平分 10 等分'},
+  {id:'fb133b',unit:'fracb',kind:'wb',page:'bp133',altPage:'b133',box:[20,1020,1200,450],ink:true,title:'p.133 ①②③ 填空',sub:'幾個 1/10 公尺合起來'},
+  {id:'fb134a',unit:'fracb',kind:'wb',page:'bp134',altPage:'b134',box:[20,20,1200,625],ink:true,title:'p.134 2 跳格塗色紙條',sub:'三條都是 6/11 條嗎？'},
+  {id:'fb134b',unit:'fracb',kind:'wb',page:'bp134',altPage:'b134',box:[20,645,1200,840],ink:true,title:'p.134 3 緞帶與做做看',sub:'1 公尺平分看長度'},
+  {id:'fb135a',unit:'fracb',kind:'wb',page:'bp135',altPage:'b135',box:[20,20,1200,560],ink:true,title:'p.135 9-4 ① 壽司卷',sub:'2/5 條和 4/5 條比大小'},
+  {id:'fb135b',unit:'fracb',kind:'wb',page:'bp135',altPage:'b135',box:[20,575,1200,455],ink:true,title:'p.135 ② 披薩比大小',sub:'5/8 個和 3/8 個誰大'},
+  {id:'fb135c',unit:'fracb',kind:'wb',page:'bp135',altPage:'b135',box:[20,1035,1200,440],ink:true,title:'p.135 做做看',sub:'塗色比大小（圓、方格）'},
+  {id:'fb136a',unit:'fracb',kind:'wb',page:'bp136',altPage:'b136',box:[20,20,1200,395],ink:true,title:'p.136 ③ 檸檬塔 9 個',sub:'5/9 盒和 3/9 盒誰少'},
+  {id:'fb136b',unit:'fracb',kind:'wb',page:'bp136',altPage:'b136',box:[20,415,1200,595],ink:true,title:'p.136 ④ 餅乾 10 片',sub:'5 片和 4/10 盒誰多？'},
+  {id:'fb136c',unit:'fracb',kind:'wb',page:'bp136',altPage:'b136',box:[20,1015,1200,465],ink:true,title:'p.136 做做看 水蜜桃',sub:'5/12 盒 vs 8 顆'},
+  {id:'fb137a',unit:'fracb',kind:'wb',page:'bp137',altPage:'b137',box:[20,20,1200,515],ink:true,title:'p.137 2 王爺爺的菜地',sub:'小白菜是 1/2 還是 1/3 塊地？'},
+  {id:'fb137b',unit:'fracb',kind:'wb',page:'bp137',altPage:'b137',box:[20,535,1200,490],ink:true,title:'p.137 3 羽彤＆彥辰鬆餅',sub:'猜猜吃了多少個鬆餅'},
+  {id:'fb137c',unit:'fracb',kind:'wb',page:'bp137',altPage:'b137',box:[20,1025,1200,460],ink:true,title:'p.137 做做看',sub:'估計塗色部分比大小'},
+  {id:'fb138a',unit:'fracb',kind:'wb',page:'bp138',altPage:'b138',box:[20,130,1200,520],ink:true,title:'p.138 練習1① 餅乾盤',sub:'12 片餅乾・片與盤互換'},
+  {id:'fb138b',unit:'fracb',kind:'wb',page:'bp138',altPage:'b138',box:[20,645,1200,260],ink:true,title:'p.138 練習1② 蛋糕',sub:'2/4 個蛋糕的 4 和 2'},
+  {id:'fb138c',unit:'fracb',kind:'wb',page:'bp138',altPage:'b138',box:[20,900,1200,570],ink:true,title:'p.138 練習2 果汁杯',sub:'有多少杯果汁？'},
+  {id:'fb139a',unit:'fracb',kind:'wb',page:'bp139',altPage:'b139',box:[20,50,1200,410],ink:true,title:'p.139 練習3 彩帶',sub:'哪一條是 3/8 條彩帶'},
+  {id:'fb139b',unit:'fracb',kind:'wb',page:'bp139',altPage:'b139',box:[20,460,1200,565],ink:true,title:'p.139 練習4 圈圈看',sub:'讀法、記法、吐司比大小'},
+  {id:'fb139c',unit:'fracb',kind:'wb',page:'bp139',altPage:'b139',box:[20,1030,1200,435],ink:true,title:'p.139 練習5 比大小',sub:'塗一塗再填 ＞ ＜ ＝'},
+  /* 第 9 單元 習作 p.103–113（逐題放大裁切＋預設圖片單位版，可一鍵切回原版文字） */
+  {id:'fw103a',unit:'fracw',kind:'wb',page:'wp103',altPage:'103',box:[20,20,1200,925],ink:true,title:'習p.103 1 披薩圖',sub:'平分成 8 片看口味'},
+  {id:'fw103b',unit:'fracw',kind:'wb',page:'wp103',altPage:'103',box:[20,940,1200,520],ink:true,title:'習p.103 ①～⑤ 填空',sub:'幾片、幾個披薩'},
+  {id:'fw104a',unit:'fracw',kind:'wb',page:'wp104',altPage:'104',box:[20,60,1200,420],ink:true,title:'習p.104 ① 檸檬塔',sub:'平分成 6 塊'},
+  {id:'fw104b',unit:'fracw',kind:'wb',page:'wp104',altPage:'104',box:[20,475,1200,415],ink:true,title:'習p.104 ② 蛋糕 10 塊',sub:'幾塊、幾個蛋糕'},
+  {id:'fw104c',unit:'fracw',kind:'wb',page:'wp104',altPage:'104',box:[20,890,1200,415],ink:true,title:'習p.104 ③ 果汁杯',sub:'各有幾杯果汁'},
+  {id:'fw105a',unit:'fracw',kind:'wb',page:'wp105',altPage:'105',box:[20,20,1200,660],ink:true,title:'習p.105 3 國旗',sub:'紅色是幾分之幾面國旗'},
+  {id:'fw105b',unit:'fracw',kind:'wb',page:'wp105',altPage:'105',box:[20,680,1200,790],ink:true,title:'習p.105 4 披薩誰說對',sub:'判斷沒平分的披薩'},
+  {id:'fw106a',unit:'fracw',kind:'wb',page:'wp106',altPage:'106',box:[20,50,1200,545],ink:true,title:'習p.106 ①② 彈珠＆餅乾',sub:'6 顆一袋、12 片一罐'},
+  {id:'fw106b',unit:'fracw',kind:'wb',page:'wp106',altPage:'106',box:[20,600,1200,305],ink:true,title:'習p.106 ③ 蘋果 11 個',sub:'各吃 1 個是幾袋'},
+  {id:'fw106c',unit:'fracw',kind:'wb',page:'wp106',altPage:'106',box:[20,900,1200,560],ink:true,title:'習p.106 ④⑤ 雞蛋＆布丁',sub:'10 顆一盒、9 個一盒'},
+  {id:'fw107a',unit:'fracw',kind:'wb',page:'wp107',altPage:'107',box:[20,55,1200,955],ink:true,title:'習p.107 2 一壺茶 7 杯',sub:'杯與壺互換'},
+  {id:'fw107b',unit:'fracw',kind:'wb',page:'wp107',altPage:'107',box:[20,1010,1200,455],ink:true,title:'習p.107 3 甜甜圈 8 個',sub:'每種口味各是幾盒'},
+  {id:'fw108a',unit:'fracw',kind:'wb',page:'wp108',altPage:'108',box:[20,50,1200,1085],ink:true,title:'習p.108 1 火車 10 節',sub:'幾節車廂＝幾列火車'},
+  {id:'fw108b',unit:'fracw',kind:'wb',page:'wp108',altPage:'108',box:[20,1135,1200,340],ink:true,title:'習p.108 2 分數序列',sub:'照順序填一填'},
+  {id:'fw109a',unit:'fracw',kind:'wb',page:'wp109',altPage:'109',box:[20,50,1200,625],ink:true,title:'習p.109 3 8/11 條緞帶',sub:'哪幾條是 8/11 條'},
+  {id:'fw109b',unit:'fracw',kind:'wb',page:'wp109',altPage:'109',box:[20,675,1200,785],ink:true,title:'習p.109 4 蔥油餅＆1 公尺',sub:'幾個 1/8 張與 1/9 公尺'},
+  {id:'fw110a',unit:'fracw',kind:'wb',page:'wp110',altPage:'110',box:[20,50,1200,595],ink:true,title:'習p.110 ① 蛋糕 12 片',sub:'7/12 條和 5/12 條比大小'},
+  {id:'fw110b',unit:'fracw',kind:'wb',page:'wp110',altPage:'110',box:[20,655,1200,345],ink:true,title:'習p.110 ② 蛋卷 5 根',sub:'3/5 盒和 4/5 盒比大小'},
+  {id:'fw110c',unit:'fracw',kind:'wb',page:'wp110',altPage:'110',box:[20,1005,1200,445],ink:true,title:'習p.110 ③ 蛋塔 9 個',sub:'3 個和 5/9 盒誰少'},
+  {id:'fw111a',unit:'fracw',kind:'wb',page:'wp111',altPage:'111',box:[20,50,1200,445],ink:true,title:'習p.111 2①② 圓與果汁杯',sub:'塗一塗再比大小'},
+  {id:'fw111b',unit:'fracw',kind:'wb',page:'wp111',altPage:'111',box:[20,505,1200,415],ink:true,title:'習p.111 2③④ 蘋果＆梨子',sub:'4 個 vs 4/10 盒、1 盒 vs 5/8 盒'},
+  {id:'fw111c',unit:'fracw',kind:'wb',page:'wp111',altPage:'111',box:[20,930,1200,525],ink:true,title:'習p.111 3 估計比大小',sub:'剩下蛋糕與哥倫比亞國旗'},
+  {id:'fw112a',unit:'fracw',kind:'wb',page:'wp112',altPage:'112',box:[20,110,1200,410],ink:true,title:'習p.112 1① 拼布隔熱墊',sub:'幾塊、幾個隔熱墊'},
+  {id:'fw112b',unit:'fracw',kind:'wb',page:'wp112',altPage:'112',box:[20,520,1200,445],ink:true,title:'習p.112 1② 月餅盒 7 個',sub:'吃 2 個、再吃 3 個是幾盒'},
+  {id:'fw112c',unit:'fracw',kind:'wb',page:'wp112',altPage:'112',box:[20,960,1200,490],ink:true,title:'習p.112 2～3 序列與公尺',sub:'分數序列、幾條長幾公尺'},
+  {id:'fw113a',unit:'fracw',kind:'wb',page:'wp113',altPage:'113',box:[20,50,1200,1075],ink:true,title:'習p.113 4 設計旗子',sub:'1/3、1/4、2/3、1/2 面配對'},
+  {id:'fw113b',unit:'fracw',kind:'wb',page:'wp113',altPage:'113',box:[20,1130,1200,340],ink:true,title:'習p.113 5 蜂蜜蛋糕',sub:'5 片 vs 4/12 條誰多誰少'}
 );
 var FR_IT={
   cake:{sh:'pie',nm:'蛋糕',u:'個',pc:'塊',bg:'#fff4f4',bd:'#e39aa5'},
@@ -2667,6 +2699,7 @@ function frMkCmp(kind){
   return frQ('cmp',{it:it,A:A,B:B});
 }
 function frGen(id){
+  if(/^fu[1-4]$/.test(id))return fuGen(id);
   if(/^f3d[1-3]$/.test(id))return [frQ('f3d',{page:{f3d1:'index.html',f3d2:'compare.html',f3d3:'variables.html'}[id],label:{f3d1:'第 1 課：圓形平分水瓶',f3d2:'第 2 課：不同切法倒量杯',f3d3:'第 3 課：整體大小變量實驗'}[id]})];
   if(/^f9[a-d]$/.test(id))return f9Gen(id);
   if(id==='fr1')return shuffle([frMkOne('name','pie'),frMkOne('name','bar'),frMkOne('name','pie'),frMkOne('name','bar'),frMkOne('make','bar'),frMkOne('make','pie'),frMkOne('make','bar'),frMkOne('name','pie')]).concat([frMkOne('whole','bar'),frMkOne('whole','pie')]);
@@ -2675,12 +2708,13 @@ function frGen(id){
   var full=frMkOne('add','pie');full.b=full.n-full.a;qs.splice(ri(1,6),0,full);return qs;
 }
 function frRows(q){return q.t==='cmp'?[{n:1,s:[0]},{n:1,s:[0]}]:[{n:1,s:[0]}];}
-function frW(q){if(f9Is(q))return f9W(q);return {rows:frRows(q),tool:1,lab:1,e:{},f:frFields(q)[0],miss:0,msg:'',good:0,s:'op'};}
+function frW(q){if(fuIs(q))return fuW(q);if(f9Is(q))return f9W(q);return {rows:frRows(q),tool:1,lab:1,e:{},f:frFields(q)[0],miss:0,msg:'',good:0,s:'op'};}
 function frNew(id){var qs=frGen(id);return {k:'fr',ver:1,id:id,qs:qs,i:0,w:frW(qs[0]),res:[],add:0,done:false};}
-function frFields(q,w){if(f9Is(q))return f9Fields(q,w);return q.t==='cmp'?[]:q.t==='make'?['x','y']:(q.t==='add'||q.t==='sub')?['a','b','c','d','e','f']:['a','b'];}
+function frFields(q,w){if(fuIs(q))return fuFields(q,w);if(f9Is(q))return f9Fields(q,w);return q.t==='cmp'?[]:q.t==='make'?['x','y']:(q.t==='add'||q.t==='sub')?['a','b','c','d','e','f']:['a','b'];}
 function frCnt(r,v){return r.s.filter(function(x){return x===v;}).length;}
 /* 題目文字（HTML） */
 function frText(q,w){
+  if(fuIs(q))return fuText(q,w);
   if(f9Is(q))return f9Text(q,w);
   var I=FR_IT[q.it],U='一'+I.u+I.nm;
   if(q.t==='name')return '把'+U+'平分成 '+q.n+' '+I.pc+'，塗出其中 '+q.k+' '+I.pc+'。塗色的部分是幾分之幾'+I.u+'？';
@@ -2784,6 +2818,7 @@ function frSummary(st){
   if(!st.qs)return '';var ok=st.res.filter(function(r){return r.ok;}).length;
   if(st.done)return '<span class="good">完成！</span>一次就對 '+ok+'/'+st.res.length+(st.add?'・加練 '+st.add+' 題':'');
   var q=st.qs[st.i],w=st.w,s='第 '+(st.i+1)+'/'+st.qs.length+' 題・';
+  if(fuIs(q))return fuSummary(st);
   if(f9Is(q))return f9Summary(st);
   if(q.t==='cmp')s+='甲 切 '+w.rows[0].n+' 塗 '+frCnt(w.rows[0],1)+'・乙 切 '+w.rows[1].n+' 塗 '+frCnt(w.rows[1],1);
   else{var r=w.rows[0];s+='切成 '+r.n+' 塊・塗 '+(frCnt(r,1)+frCnt(r,2)+frCnt(r,3))+' 塊';var t=frEqText(q,w);if(t)s+='・寫 '+esc(t);}
@@ -2791,7 +2826,7 @@ function frSummary(st){
   return s+(w.miss?'・<span class="warn">錯 '+w.miss+' 次</span>':'')+(st.add?'・加練 '+st.add:'');
 }
 function frTile(box,st,big){if(!st.qs){box.innerHTML='';return;}var h2='<div class="rmt frt'+(big?' big':'')+'">'+frSummary(st);
-  if(!st.done){var q=st.qs[st.i];h2+='<div class="frt-q">'+frText(q,st.w)+'</div>'+(f9Is(q)?f9BoardSVG(q,st.w,false):frBoardSVG(q,st.w,false));}
+  if(!st.done){var q=st.qs[st.i];h2+='<div class="frt-q">'+frText(q,st.w)+'</div>'+(fuIs(q)?fuBoardSVG(q,st.w,false):f9Is(q)?f9BoardSVG(q,st.w,false):frBoardSVG(q,st.w,false));}
   box.innerHTML=h2+'</div>';}
 
 function FrDesk(root,ws){
@@ -2813,7 +2848,9 @@ FrDesk.prototype.click=function(a,v){
   if(a==='again'){var n=frNew(st.id);st.qs=n.qs;st.i=0;st.w=n.w;st.res=[];st.add=0;st.done=false;this.changed();return;}
   if(st.done)return;var q=st.qs[st.i],w=st.w;
   if(a==='next'){if(w.s!=='done')return;frNext(st);this.changed();return;}
+  if(fuIs(q)&&a==='funew'){this.fuClick(a,v);return;}
   if(w.s==='done')return;
+  if(fuIs(q)&&a!=='f'&&a!=='k'){this.fuClick(a,v);return;}
   if(f9Is(q)&&a!=='f'&&a!=='k'){this.f9Click(a,v);return;}
   if(a==='cut'){var p=v.split(','),r=w.rows[+p[0]],nn=Math.max(1,Math.min(12,r.n+(+p[1])));if(nn===r.n)return;r.n=nn;r.s=[];for(var i=0;i<nn;i++)r.s.push(0);w.msg='';this.changed();return;}
   if(a==='tool'){w.tool=+v;this.render();return;}
@@ -2821,7 +2858,7 @@ FrDesk.prototype.click=function(a,v){
   if(a==='lab'){w.lab=w.lab===0?1:0;this.changed();return;}
   if(a==='f'){w.f=v;this.render();return;}
   if(a==='k'){var f=w.f;if(!f)return;var cur=w.e[f]==null?'':String(w.e[f]);if(v==='⌫')cur=cur.slice(0,-1);else if(cur.length<2)cur=(cur==='0'?'':cur)+v;w.e[f]=cur;
-    if(v!=='⌫'&&!f9Is(q)&&cur.length===1){var ks=frFields(q,w),j=ks.indexOf(f);if(j+1<ks.length)w.f=ks[j+1];}
+    if(v!=='⌫'&&!f9Is(q)&&!fuIs(q)&&cur.length===1){var ks=frFields(q,w),j=ks.indexOf(f);if(j+1<ks.length)w.f=ks[j+1];}
     this.changed();return;}
   if(a==='check'&&q.t!=='cmp'){frCheck(st);this.changed();return;}
   if(a==='cmp'&&q.t==='cmp'){frCheck(st,v);this.changed();return;}
@@ -2830,6 +2867,7 @@ FrDesk.prototype.render=function(){
   var root=this.root;if(root._owner!==this)return;var st=this.st();if(!st||st.k!=='fr')return;
   if(st.done){var cl=st.res.filter(function(r){return r.ok;}).length;root.innerHTML='<div class="rm"><div class="rm-done"><div class="big">🎉 完成了！</div><div>做了 '+st.res.length+' 題，一次就對 <b>'+cl+'</b> 題'+(st.add?'（有 '+st.add+' 題是錯了以後加練的）':'')+'</div><button type="button" class="rm-btn" data-a="again">再玩一輪</button></div></div>';return;}
   var q=st.qs[st.i],w=st.w;
+  if(fuIs(q)){this.fuRender();return;}
   if(f9Is(q)){this.f9Render();return;}
   var I=FR_IT[q.it],h2='<div class="rm"><div class="rm-head"><span class="lv">'+esc(TASK[st.id].title)+'</span><b class="frhq">'+frText(q)+'</b><span class="no">第 '+(st.i+1)+' / '+st.qs.length+' 題</span></div>';
   h2+='<div class="rm-body fr-body"><div class="rm-col fr-tools">';
@@ -3625,6 +3663,554 @@ FrDesk.prototype.f9Render=function(){
   '.f9-choices{display:flex;flex-direction:column;gap:8px;width:100%}.f9-cbtn{display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:18px;font-weight:800;border:2.5px solid var(--line);border-radius:12px;background:#fff;padding:10px 10px;cursor:pointer;text-align:center}.f9-cbtn:hover:not(:disabled){border-color:#2a6fb0;background:#f2f8ff}.f9-cbtn.on{border-color:var(--green);background:#eaf8ef;color:#157a40}'+
   '.f9-eq .rm-ab{min-width:46px;height:40px;font-size:22px}.f9-eq .fr-frac>i{width:46px}'+
   '.f3d-rm{padding:6px!important;gap:6px!important;height:100%}.f3d-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border-radius:12px;padding:6px 10px}.f3d-bar .lv{background:#2a6fb0;color:#fff;border-radius:999px;padding:2px 12px;font-size:15px;font-weight:800}.f3d-tip{font-size:14px;color:var(--muted);font-weight:700;margin-right:auto}.f3d-ext{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}.f3d-if{flex:1;width:100%;min-height:520px;border:0;border-radius:14px;background:#eef5fb;box-shadow:0 2px 10px rgba(0,0,0,.08)}.f3d-rm:fullscreen .f3d-if{min-height:0;height:100%}.f3d-tile{padding:12px;background:#eef6fc;border:2px solid #bdd9f2;border-radius:12px;text-align:center;font-size:14px;color:#1f5fa6;line-height:1.6}';
+document.head.appendChild(s);})();
+
+
+/* ================= 第 9 單元 單位圖片互動練習（fu1～fu4：無限隨機出題、超大實物操作、不同單位圖片↔數字不同） =================
+   核心理念：不是靜態貼整頁圖片，而是讓孩子在大畫面、高解析實物上「親手點、換單位圖片、寫數字、放單位卡、比大小」，
+   同一份量只要後面的「單位圖片」從橘框單個換成藍框整體 1，前面放上去的數字就不一樣！每輪 10 題隨機抽換 14 種實物與不同等分數，
+   還隨時可按「🎲 換一題新圖」或「再練一輪」無限練習！ */
+var FU_T={fu_dual:1,fu_make:1,fu_match:1,fu_cmp:1};
+function fuIs(q){return !!(q&&FU_T[q.t]);}
+
+var FU_OBJS=[
+  /* 連續量（6 種） */
+  {id:'pancake',nm:'蔥油餅',mode:'pie',ns:[4,6,8],cont:1,uW:'整張蔥油餅',uO:'單片蔥油餅',crust:'#d89640',fill:'#f7d491',hi:'#e89124'},
+  {id:'pizza',nm:'披薩',mode:'pie',ns:[4,6,8,12],cont:1,uW:'整顆披薩',uO:'單片披薩',crust:'#d98c2b',fill:'#fde07d',hi:'#f08c24',pep:1},
+  {id:'lemonpie',nm:'檸檬派',mode:'pie',ns:[4,6,8],cont:1,uW:'整顆檸檬派',uO:'單塊檸檬派',crust:'#c9882c',fill:'#fff099',hi:'#f5c524'},
+  {id:'honeycake',nm:'蜂蜜蛋糕',mode:'bar',ns:[4,6,8,10,12],cont:1,uW:'整條蜂蜜蛋糕',uO:'單片蛋糕',top:'#8f440e',fill:'#ffe484',hi:'#f7b731'},
+  {id:'ribbon',nm:'彩帶',mode:'bar',ns:[5,6,8,9,10,11],cont:1,uW:'整條 1 公尺彩帶',uO:'單段彩帶',fill:'#e8f1fb',hi:'#3d8bd9',bd:'#265f99'},
+  {id:'juicecup',nm:'果汁杯',mode:'cup',ns:[4,5,6,7,8,10],cont:1,uW:'一整杯果汁',uO:'1 小格果汁',fill:'#fffef5',hi:'#f7a623',bd:'#4c5a67'},
+  /* 離散量（8 種） */
+  {id:'cookie',nm:'餅乾',mode:'plate',ns:[5,6,8,10,12],cont:0,uW:'整盤餅乾',uO:'單片餅乾'},
+  {id:'donut',nm:'甜甜圈',mode:'tray',ns:[4,6,8],cont:0,uW:'整盒甜甜圈',uO:'單個甜甜圈'},
+  {id:'jelly',nm:'果凍',mode:'tray',ns:[6,8,10],cont:0,uW:'整盒果凍',uO:'單個果凍'},
+  {id:'top',nm:'戰鬥陀螺',mode:'tray',ns:[4,6,8],cont:0,uW:'整盒陀螺',uO:'單個陀螺'},
+  {id:'egg',nm:'雞蛋',mode:'tray',ns:[6,8,10,12],cont:0,uW:'整盒雞蛋',uO:'單顆雞蛋'},
+  {id:'peach',nm:'水蜜桃',mode:'tray',ns:[6,8,10,12],cont:0,uW:'整盒水蜜桃',uO:'單顆水蜜桃'},
+  {id:'pudding',nm:'布丁',mode:'tray',ns:[6,8,9],cont:0,uW:'整盒布丁',uO:'單個布丁'},
+  {id:'teacup',nm:'茶',mode:'tea',ns:[5,6,7,8],cont:0,uW:'一整壺茶',uO:'單杯茶'}
+];
+var FU_BY={};FU_OBJS.forEach(function(o){FU_BY[o.id]=o;});
+
+/* 離散實物單個繪製（擴充 egg、teacup，零 emoji） */
+function fuDrawItem(kind,cx,cy,r,sel,ghost){
+  if(kind==='egg'){
+    var op=ghost?'.25':'1',s='<g opacity="'+op+'">';
+    if(sel)s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*1.2).toFixed(1)+'" fill="#fff2cc" stroke="#e07a12" stroke-width="2.5"/>';
+    s+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+(r*.78).toFixed(1)+'" ry="'+(r*.98).toFixed(1)+'" fill="#f3d4b0" stroke="#a67242" stroke-width="'+(r>14?2.2:1.3)+'"/>';
+    s+='<ellipse cx="'+(cx-r*.22).toFixed(1)+'" cy="'+(cy-r*.3).toFixed(1)+'" rx="'+(r*.18).toFixed(1)+'" ry="'+(r*.28).toFixed(1)+'" fill="#fff5e8"/>';
+    return s+'</g>';
+  }
+  if(kind==='teacup'){
+    var op2=ghost?'.25':'1',s2='<g opacity="'+op2+'">';
+    if(sel)s2+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*1.22).toFixed(1)+'" fill="#fff2cc" stroke="#e07a12" stroke-width="2.5"/>';
+    s2+='<path d="M'+(cx+r*.55).toFixed(1)+' '+(cy-r*.28).toFixed(1)+' A'+(r*.4).toFixed(1)+' '+(r*.4).toFixed(1)+' 0 1 1 '+(cx+r*.55).toFixed(1)+' '+(cy+r*.36).toFixed(1)+'" fill="none" stroke="#0b7285" stroke-width="'+(r>14?3.2:1.8)+'"/>';
+    s2+='<rect x="'+(cx-r*.72).toFixed(1)+'" y="'+(cy-r*.55).toFixed(1)+'" width="'+(r*1.32).toFixed(1)+'" height="'+(r*1.12).toFixed(1)+'" rx="'+(r*.28).toFixed(1)+'" fill="#4dd0e1" stroke="#0b7285" stroke-width="'+(r>14?2.2:1.3)+'"/>';
+    s2+='<ellipse cx="'+(cx-r*.06).toFixed(1)+'" cy="'+(cy-r*.48).toFixed(1)+'" rx="'+(r*.56).toFixed(1)+'" ry="'+(r*.18).toFixed(1)+'" fill="#c0eb75" stroke="#0b7285" stroke-width="'+(r>14?1.6:1)+'"/>';
+    return s2+'</g>';
+  }
+  return f9DrawObj(kind,cx,cy,r,sel,ghost);
+}
+
+/* 單位圖片大徽章（藍框＝完整整體 1，橘框＝單個／單片；零 emoji、絕不放空盒！） */
+function fuUnitPic(objId,isWhole,n,opt){
+  opt=opt||{};
+  var o=FU_BY[objId]||FU_OBJS[0],big=!!opt.big;
+  var svg='',w=big?86:68,h=big?56:46;
+  if(o.mode==='pie'){
+    if(isWhole){
+      var cx=w/2,cy=h/2,R=big?23:18;
+      svg='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R+2.5)+'" fill="'+o.crust+'" stroke="#8a5012" stroke-width="1.8"/>'+
+          '<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="'+o.fill+'"/>';
+      for(var i=0;i<n;i++){
+        var a=(-90+360*i/n)*Math.PI/180;
+        svg+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+R*Math.cos(a)).toFixed(1)+'" y2="'+(cy+R*Math.sin(a)).toFixed(1)+'" stroke="#9c5e18" stroke-width="1.1" stroke-dasharray="2.5 2"/>';
+      }
+      if(o.pep){
+        for(var p=0;p<Math.min(n,6);p++){var pa=(-90+360*(p+.5)/Math.min(n,6))*Math.PI/180;svg+='<circle cx="'+(cx+R*.55*Math.cos(pa)).toFixed(1)+'" cy="'+(cy+R*.55*Math.sin(pa)).toFixed(1)+'" r="2.2" fill="#d93829"/>';}
+      }
+    }else{
+      w=big?58:46;h=big?56:46;
+      var scx=w/2,scy=h-8,sR=big?38:30,span=Math.max(36,Math.min(72,360/Math.max(4,n)));
+      svg='<path d="'+f9PieSlicePath(scx,scy,sR,-90-span/2,-90+span/2)+'" fill="'+o.hi+'" stroke="#8a4b00" stroke-width="2"/>';
+      if(o.pep)svg+='<circle cx="'+scx+'" cy="'+(scy-sR*.55).toFixed(1)+'" r="3" fill="#d93829"/>';
+    }
+  }else if(o.mode==='bar'){
+    if(isWhole){
+      var bx=5,by=big?12:10,bw=w-10,bh=big?32:26;
+      svg='<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="'+bh+'" rx="4" fill="'+o.fill+'" stroke="'+(o.bd||'#8f440e')+'" stroke-width="2"/>';
+      if(o.top)svg+='<rect x="'+(bx+1)+'" y="'+(by+1)+'" width="'+(bw-2)+'" height="6" rx="2" fill="'+o.top+'"/>';
+      for(var b=1;b<n;b++){var lx=(bx+bw*b/n).toFixed(1);svg+='<line x1="'+lx+'" x2="'+lx+'" y1="'+by+'" y2="'+(by+bh)+'" stroke="'+(o.bd||'#9c621d')+'" stroke-width="1.2"/>';}
+    }else{
+      w=big?56:44;h=big?56:46;
+      var sw2=big?28:22,sh2=big?34:28,sx2=(w-sw2)/2,sy2=(h-sh2)/2;
+      svg='<rect x="'+sx2+'" y="'+sy2+'" width="'+sw2+'" height="'+sh2+'" rx="4" fill="'+o.hi+'" stroke="'+(o.bd||'#8f440e')+'" stroke-width="2"/>';
+      if(o.top)svg+='<rect x="'+(sx2+1)+'" y="'+(sy2+1)+'" width="'+(sw2-2)+'" height="6" rx="2" fill="'+o.top+'"/>';
+    }
+  }else if(o.mode==='cup'){
+    if(isWhole){
+      w=big?64:52;h=big?56:46;
+      var cw=big?34:28,ch=big?40:34,cx0=big?10:8,cy0=big?8:6;
+      svg='<path d="M'+(cx0+cw)+' '+(cy0+8)+' A8 10 0 1 1 '+(cx0+cw)+' '+(cy0+ch-8)+'" fill="none" stroke="#4c5a67" stroke-width="2.6"/>'+
+          '<rect x="'+cx0+'" y="'+cy0+'" width="'+cw+'" height="'+ch+'" rx="3" fill="'+o.hi+'" stroke="#4c5a67" stroke-width="2"/>';
+      for(var c1=1;c1<n;c1++){var ty=(cy0+ch*c1/n).toFixed(1);svg+='<line x1="'+cx0+'" x2="'+(cx0+7)+'" y1="'+ty+'" y2="'+ty+'" stroke="#5c4210" stroke-width="1.3"/>';}
+    }else{
+      w=big?56:44;h=big?56:46;
+      var gw=big?34:26,gh=big?18:14;
+      svg='<rect x="'+((w-gw)/2)+'" y="'+((h-gh)/2)+'" width="'+gw+'" height="'+gh+'" rx="3" fill="'+o.hi+'" stroke="#9c5c0e" stroke-width="2"/>';
+    }
+  }else if(o.mode==='tea'){
+    if(isWhole){
+      w=big?76:62;h=big?56:46;
+      var tcx=w/2-2,tcy=h/2+3;
+      svg='<path d="M'+(tcx+14)+' '+(tcy-8)+' A9 9 0 1 1 '+(tcx+14)+' '+(tcy+9)+'" fill="none" stroke="#0b7285" stroke-width="3"/>'+
+          '<path d="M'+(tcx-24)+' '+(tcy-6)+' L'+(tcx-13)+' '+(tcy-2)+' L'+(tcx-14)+' '+(tcy+6)+' L'+(tcx-22)+' '+(tcy-1)+' Z" fill="#3bc9db" stroke="#0b7285" stroke-width="1.6"/>'+
+          '<ellipse cx="'+tcx+'" cy="'+tcy+'" rx="16" ry="14" fill="#3bc9db" stroke="#0b7285" stroke-width="2"/>'+
+          '<circle cx="'+tcx+'" cy="'+(tcy-14)+'" r="4" fill="#ffd43b" stroke="#0b7285" stroke-width="1.6"/>'+
+          '<text x="'+tcx+'" y="'+(tcy+4)+'" font-size="11" font-weight="900" text-anchor="middle" fill="#084c59">'+n+'杯</text>';
+    }else{
+      w=big?56:44;h=big?56:46;
+      svg=fuDrawItem('teacup',w/2-1,h/2+1,big?16:13,false,false);
+    }
+  }else if(o.mode==='plate'){
+    if(isWhole){
+      w=big?86:68;h=big?56:46;
+      svg='<ellipse cx="'+(w/2)+'" cy="'+(h/2)+'" rx="'+(w/2-3)+'" ry="'+(h/2-4)+'" fill="#eaf3fa" stroke="#5b84a6" stroke-width="2"/>'+
+          '<ellipse cx="'+(w/2)+'" cy="'+(h/2)+'" rx="'+(w/2-8)+'" ry="'+(h/2-9)+'" fill="#ffffff" stroke="#c5d8e6" stroke-width="1.2"/>';
+      var cols=n<=6?3:n<=8?4:n<=10?5:6,rows=Math.ceil(n/cols),rr=cols>=5?4.1:cols===4?4.8:5.6;
+      var sx=(w-24)/Math.max(1,cols),sy=(h-18)/Math.max(1,rows);
+      for(var pi=0;pi<n;pi++){
+        var pr=Math.floor(pi/cols),pc=pi%cols;
+        svg+=fuDrawItem('cookie',12+pc*sx+sx/2,9+pr*sy+sy/2,rr,false,false);
+      }
+    }else{
+      w=big?56:44;h=big?56:46;
+      svg=fuDrawItem('cookie',w/2,h/2,big?17:13.5,false,false);
+    }
+  }else{
+    /* tray discrete */
+    if(isWhole){
+      var tc=n<=4?2:n<=6?3:n<=8?4:n<=9?3:n<=10?5:6,tr=Math.ceil(n/tc);
+      w=big?(tc>=5?88:76):(tc>=5?72:62);h=big?56:46;
+      svg='<rect x="2" y="2" width="'+(w-4)+'" height="'+(h-4)+'" rx="6" fill="#eef6fc" stroke="#4c7ea8" stroke-width="2"/>';
+      var pad=5,cw2=(w-pad*2)/tc,ch2=(h-pad*2)/tr,ir=Math.min(cw2,ch2)*.38;
+      for(var ti=0;ti<n;ti++){
+        var r0=Math.floor(ti/tc),c0=ti%tc;
+        svg+=fuDrawItem(o.id,pad+c0*cw2+cw2/2,pad+r0*ch2+ch2/2,ir,false,false);
+      }
+    }else{
+      w=big?56:44;h=big?56:46;
+      svg=fuDrawItem(o.id,w/2,h/2,big?17:13.5,false,false);
+    }
+  }
+  var cls='fu-pill '+(isWhole?'whole':'one')+(big?' big':'')+(opt.hi=== (isWhole?'whole':'unit')?' hi':'');
+  var inner='<svg class="f9-ico" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+svg+'</svg>';
+  if(opt.cap)inner+='<span class="fu-cap">'+esc(opt.cap)+'</span>';
+  if(opt.static)return '<span class="'+cls+'">'+inner+'</span>';
+  return '<button type="button" class="'+cls+'" data-a="'+(opt.act||'fuhi')+'" data-v="'+(opt.val||(isWhole?'whole':'unit'))+'" title="'+esc(isWhole?('整體 1：'+o.uW+'（共 '+n+'）'):('單個：'+o.uO))+'">'+inner+'</button>';
+}
+
+/* 單一互動大實物 SVG（支援 14 種實物，超大、清晰、可點擊！） */
+function fuSingleSVG(objId,n,sel,opt){
+  opt=opt||{};
+  var o=FU_BY[objId]||FU_OBJS[0],live=!!opt.live,tag=opt.tag||'A',hiW=opt.hi==='whole',hiU=opt.hi==='unit',showNum=!!opt.num||hiU,onlySel=!!opt.onlySel;
+  var compact=!!opt.compact,H=compact?168:292,W=compact?540:560;
+  var s='<svg class="fr-svg fu-svg'+(compact?' cmp':'')+'" viewBox="0 0 '+W+' '+H+'">';
+  var tap=function(idx){return live?' data-a="futap" data-v="'+tag+':'+idx+'" style="cursor:pointer"':'';};
+  var ord=function(idx){var p=sel.indexOf(idx);return p>=0?p+1:0;};
+
+  if(o.mode==='pie'){
+    var cx=W/2,cy=compact?84:142,R=compact?64:112;
+    if(hiW)s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R+14)+'" fill="none" stroke="#1f6fb8" stroke-width="5" stroke-dasharray="10 6"/>';
+    if(!onlySel)s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R+7)+'" fill="'+o.crust+'" stroke="#8a5012" stroke-width="3"/>';
+    for(var i=0;i<n;i++){
+      var a0=-90+360*i/n,a1=-90+360*(i+1)/n,on=sel.indexOf(i)>=0,am=(a0+a1)/2*Math.PI/180;
+      var op=(onlySel&&!on)?'.14':'1';
+      s+='<g opacity="'+op+'"'+tap(i)+'>';
+      s+='<path d="'+f9PieSlicePath(cx,cy,R,a0,a1)+'" fill="'+(on?o.hi:o.fill)+'" stroke="'+(on?'#8a4300':'#b37a32')+'" stroke-width="'+(on?3.5:2)+'"/>';
+      if(o.pep&&on){s+='<circle cx="'+(cx+R*.58*Math.cos(am)).toFixed(1)+'" cy="'+(cy+R*.58*Math.sin(am)).toFixed(1)+'" r="'+(compact?4.5:7)+'" fill="#d93829"/>';}
+      if(showNum&&on){
+        var nr=o.pep?R*.38:R*.62;
+        s+='<circle cx="'+(cx+nr*Math.cos(am)).toFixed(1)+'" cy="'+(cy+nr*Math.sin(am)).toFixed(1)+'" r="'+(compact?11:15)+'" fill="#ffffff" stroke="#c85c00" stroke-width="2.2"/>';
+        s+='<text x="'+(cx+nr*Math.cos(am)).toFixed(1)+'" y="'+(cy+nr*Math.sin(am)+(compact?5:6)).toFixed(1)+'" font-size="'+(compact?13:17)+'" font-weight="900" text-anchor="middle" fill="#b84a00">'+ord(i)+'</text>';
+      }
+      s+='</g>';
+    }
+  }else if(o.mode==='bar'){
+    var bw=compact?460:500,bh=compact?84:124,x0=(W-bw)/2,y0=compact?42:78,cw=bw/n;
+    if(hiW)s+='<rect x="'+(x0-10)+'" y="'+(y0-10)+'" width="'+(bw+20)+'" height="'+(bh+20)+'" rx="14" fill="none" stroke="#1f6fb8" stroke-width="5" stroke-dasharray="10 6"/>';
+    for(var bi=0;bi<n;bi++){
+      var bx=x0+bi*cw,on2=sel.indexOf(bi)>=0,op2=(onlySel&&!on2)?'.14':'1';
+      s+='<g opacity="'+op2+'"'+tap(bi)+'>';
+      s+='<rect x="'+bx.toFixed(1)+'" y="'+y0+'" width="'+cw.toFixed(1)+'" height="'+bh+'" fill="'+(on2?o.hi:o.fill)+'" stroke="'+(on2?'#7c3d00':(o.bd||'#a8742a'))+'" stroke-width="'+(on2?3.2:2)+'"/>';
+      if(o.top)s+='<rect x="'+(bx+1).toFixed(1)+'" y="'+(y0+1)+'" width="'+(cw-2).toFixed(1)+'" height="'+(compact?12:18)+'" fill="'+o.top+'" opacity="'+(on2?1:.45)+'"/>';
+      if(showNum&&on2){
+        s+='<circle cx="'+(bx+cw/2).toFixed(1)+'" cy="'+(y0+bh/2+(o.top?6:0))+'" r="'+(cw<48?12:16)+'" fill="#fff" stroke="#c85c00" stroke-width="2.2"/>';
+        s+='<text x="'+(bx+cw/2).toFixed(1)+'" y="'+(y0+bh/2+(o.top?11:6))+'" font-size="'+(cw<48?14:18)+'" font-weight="900" text-anchor="middle" fill="#b84a00">'+ord(bi)+'</text>';
+      }
+      s+='</g>';
+    }
+  }else if(o.mode==='cup'){
+    var cw3=compact?110:150,ch3=compact?126:210,cx3=(W-cw3)/2-14,cy3=compact?20:34,lvH=ch3/n;
+    if(hiW)s+='<rect x="'+(cx3-12)+'" y="'+(cy3-10)+'" width="'+(cw3+58)+'" height="'+(ch3+20)+'" rx="14" fill="none" stroke="#1f6fb8" stroke-width="5" stroke-dasharray="10 6"/>';
+    s+='<path d="M'+(cx3+cw3)+' '+(cy3+24)+' A'+(compact?22:32)+' '+(compact?32:48)+' 0 1 1 '+(cx3+cw3)+' '+(cy3+ch3-24)+'" fill="none" stroke="#4c5a67" stroke-width="'+(compact?7:10)+'"/>';
+    for(var ci=0;ci<n;ci++){
+      /* ci=0 最底層, ci=n-1 最頂層 */
+      var ly=cy3+ch3-(ci+1)*lvH,on3=sel.indexOf(ci)>=0,op3=(onlySel&&!on3)?'.16':'1';
+      s+='<g opacity="'+op3+'"'+tap(ci)+'>';
+      s+='<rect x="'+cx3+'" y="'+ly.toFixed(1)+'" width="'+cw3+'" height="'+lvH.toFixed(1)+'" fill="'+(on3?o.hi:'#fffdf5')+'" stroke="'+(on3?'#c47100':'#b8c7d4')+'" stroke-width="1.8"/>';
+      s+='<line x1="'+cx3+'" x2="'+(cx3+16)+'" y1="'+ly.toFixed(1)+'" y2="'+ly.toFixed(1)+'" stroke="#3d4b58" stroke-width="2.2"/>';
+      if(showNum&&on3){
+        s+='<text x="'+(cx3+cw3/2)+'" y="'+(ly+lvH/2+6).toFixed(1)+'" font-size="'+(lvH<24?13:17)+'" font-weight="900" text-anchor="middle" fill="#5e3200">'+ord(ci)+'</text>';
+      }
+      s+='</g>';
+    }
+    s+='<rect x="'+cx3+'" y="'+cy3+'" width="'+cw3+'" height="'+ch3+'" fill="none" stroke="#3d4b58" stroke-width="4" pointer-events="none"/>';
+  }else if(o.mode==='tea'){
+    var tpX=compact?72:82,tpY=compact?84:134,tpS=compact?.75:1;
+    if(hiW)s+='<rect x="18" y="'+(compact?16:38)+'" width="'+(W-36)+'" height="'+(compact?132:192)+'" rx="18" fill="none" stroke="#1f6fb8" stroke-width="5" stroke-dasharray="10 6"/>';
+    /* 畫茶壺 */
+    s+='<g transform="translate('+tpX+','+tpY+') scale('+tpS+')" opacity="'+(onlySel?'.25':'1')+'">'+
+       '<path d="M26 -14 A18 18 0 1 1 26 18" fill="none" stroke="#0b7285" stroke-width="6"/>'+
+       '<path d="M-46 -12 L-24 -2 L-26 12 L-42 0 Z" fill="#3bc9db" stroke="#0b7285" stroke-width="3"/>'+
+       '<ellipse cx="0" cy="4" rx="30" ry="26" fill="#3bc9db" stroke="#0b7285" stroke-width="3.5"/>'+
+       '<circle cx="0" cy="-24" r="8" fill="#ffd43b" stroke="#0b7285" stroke-width="2.5"/>'+
+       '<text x="0" y="10" font-size="15" font-weight="900" text-anchor="middle" fill="#084c59">1 壺</text></g>';
+    /* 畫 n 個茶杯 */
+    var startX=compact?138:156,availW=W-startX-22,stepX=availW/n,cupR=Math.min(compact?22:28,stepX*.38);
+    for(var ti2=0;ti2<n;ti2++){
+      var ux=startX+ti2*stepX+stepX/2,uy=compact?86:140,on4=sel.indexOf(ti2)>=0;
+      s+='<g'+tap(ti2)+'>'+fuDrawItem('teacup',ux,uy,cupR,on4,onlySel&&!on4);
+      if(showNum&&on4)s+='<circle cx="'+ux+'" cy="'+(uy+cupR+12)+'" r="11" fill="#fff" stroke="#c85c00" stroke-width="2"/><text x="'+ux+'" y="'+(uy+cupR+16)+'" font-size="13" font-weight="900" text-anchor="middle" fill="#b84a00">'+ord(ti2)+'</text>';
+      s+='</g>';
+    }
+  }else if(o.mode==='plate'){
+    var px=W/2,py=compact?84:138,rx=compact?210:236,ry=compact?68:108;
+    if(hiW)s+='<ellipse cx="'+px+'" cy="'+py+'" rx="'+(rx+12)+'" ry="'+(ry+12)+'" fill="none" stroke="#1f6fb8" stroke-width="5" stroke-dasharray="10 6"/>';
+    if(!onlySel){
+      s+='<ellipse cx="'+px+'" cy="'+py+'" rx="'+rx+'" ry="'+ry+'" fill="#e8f2f9" stroke="#7f9fb8" stroke-width="4"/>';
+      s+='<ellipse cx="'+px+'" cy="'+py+'" rx="'+(rx-26)+'" ry="'+(ry-20)+'" fill="#ffffff" stroke="#c5d8e6" stroke-width="2"/>';
+    }
+    var cols=n<=6?3:n<=8?4:n<=10?5:6,rows=Math.ceil(n/cols),gw2=(rx*1.48)/cols,gh2=(ry*1.32)/rows;
+    var rC=Math.min(gw2,gh2)*.4;
+    for(var pi2=0;pi2<n;pi2++){
+      var r1=Math.floor(pi2/cols),c1=pi2%cols;
+      var rowCnt=(r1===rows-1&&n%cols)?(n%cols):cols;
+      var rowOff=(cols-rowCnt)*gw2/2;
+      var ix=px-(cols*gw2)/2+rowOff+c1*gw2+gw2/2,iy=py-(rows*gh2)/2+r1*gh2+gh2/2,on5=sel.indexOf(pi2)>=0;
+      s+='<g'+tap(pi2)+'>'+fuDrawItem('cookie',ix,iy,rC,on5,onlySel&&!on5);
+      if(showNum&&on5)s+='<circle cx="'+ix+'" cy="'+iy+'" r="11" fill="#fff" stroke="#c85c00" stroke-width="2"/><text x="'+ix+'" y="'+(iy+5)+'" font-size="13" font-weight="900" text-anchor="middle" fill="#b84a00">'+ord(pi2)+'</text>';
+      s+='</g>';
+    }
+  }else{
+    /* tray discrete */
+    var tc2=n<=4?2:n<=6?3:n<=8?4:n<=9?3:n<=10?5:6,tr2=Math.ceil(n/tc2);
+    var cs=compact?(tr2>=3?42:58):(tr2>=3?72:tc2>=6?78:92);
+    var boxW=tc2*cs+24,boxH=tr2*cs+22,bx0=(W-boxW)/2,by0=(H-boxH-(compact?0:24))/2;
+    if(hiW)s+='<rect x="'+(bx0-10)+'" y="'+(by0-10)+'" width="'+(boxW+20)+'" height="'+(boxH+20)+'" rx="18" fill="none" stroke="#1f6fb8" stroke-width="5" stroke-dasharray="10 6"/>';
+    s+='<rect x="'+bx0+'" y="'+by0+'" width="'+boxW+'" height="'+boxH+'" rx="14" fill="#eef6fc" stroke="#5b84a6" stroke-width="3.5" opacity="'+(onlySel?'.25':'1')+'"/>';
+    for(var di=0;di<n;di++){
+      var dr=Math.floor(di/tc2),dc=di%tc2,dx=bx0+12+dc*cs+cs/2,dy=by0+11+dr*cs+cs/2,on6=sel.indexOf(di)>=0;
+      s+='<g'+tap(di)+'>';
+      s+='<rect x="'+(bx0+12+dc*cs+3)+'" y="'+(by0+11+dr*cs+3)+'" width="'+(cs-6)+'" height="'+(cs-6)+'" rx="10" fill="'+(on6?'#fff4d2':'#ffffff')+'" stroke="'+(on6?'#e07a12':'#c7d9e8')+'" stroke-width="'+(on6?3.2:1.8)+'" opacity="'+(onlySel&&!on6?'.2':'1')+'"/>';
+      s+=fuDrawItem(o.id,dx,dy,cs*.34,on6,onlySel&&!on6);
+      if(showNum&&on6)s+='<circle cx="'+(dx+cs*.28)+'" cy="'+(dy-cs*.26)+'" r="11" fill="#fff" stroke="#c85c00" stroke-width="2"/><text x="'+(dx+cs*.28)+'" y="'+(dy-cs*.26+4)+'" font-size="13" font-weight="900" text-anchor="middle" fill="#b84a00">'+ord(di)+'</text>';
+      s+='</g>';
+    }
+  }
+  if(!compact){
+    var foot=hiW?('🔵 藍框整體 1：完整 '+o.uW+' ＝ 一共 '+n+' '+(o.cont?'等分':'個')):
+             hiU?('🟠 橘框單個：已亮起 '+sel.length+' 個 '+o.uO):
+             (opt.foot||('完整整體 1 共 '+n+' '+(o.cont?'份':'個')+'・目前亮起 '+sel.length+' '+(o.cont?'份':'個')));
+    s+='<text x="'+(W/2)+'" y="'+(H-10)+'" font-size="16" font-weight="800" text-anchor="middle" fill="'+(hiW?'#155a9e':hiU?'#b85800':'#526575')+'">'+esc(foot)+'</text>';
+  }
+  return s+'</svg>';
+}
+
+/* 隨機產生單一題目（支援無限換題！） */
+function fuMkQ(id,obj){
+  obj=obj||pick(FU_OBJS);
+  var n=pick(obj.ns);
+  if(id==='fu1'){
+    var k=Math.random()<.18?n:ri(1,n-1);
+    return frQ('fu_dual',{obj:obj.id,n:n,k:k});
+  }
+  if(id==='fu2'){
+    var r=Math.random(),askType=r<.22?'one_whole':r<.61?'unit':'frac';
+    var k2=askType==='one_whole'?n:ri(1,n-1);
+    return frQ('fu_make',{obj:obj.id,n:n,k:k2,askType:askType});
+  }
+  if(id==='fu3'){
+    var k3=ri(1,n-1);
+    var trapN=(n-k3>=2&&n-k3!==n)?(n-k3):(n>=6?n-2:n+2);
+    var p1=Math.random()<.5?'unit':'frac';
+    var p2=p1==='unit'?'frac':'unit';
+    return frQ('fu_match',{obj:obj.id,n:n,k:k3,trapN:trapN,phases:[p1,p2],order:shuffle(['unit','whole','trap'])});
+  }
+  /* fu4: 混單位比大小（取 n <= 10 讓上下兩組都超大清晰） */
+  var ns2=obj.ns.filter(function(x){return x<=10;});
+  var n4=pick(ns2.length?ns2:[6]);
+  var r4=Math.random(),aFmt,bFmt,aK,bK;
+  if(r4<.22){
+    /* 故意出「一樣多」：k 單個 vs k/n 整體 1！ */
+    aK=ri(1,n4-1);bK=aK;aFmt=Math.random()<.5?'unit':'frac';bFmt=aFmt==='unit'?'frac':'unit';
+  }else if(r4<.45){
+    /* 1 整體 vs k 單個（或 k/n 整體） */
+    aK=n4;aFmt='one_whole';bK=ri(1,n4-1);bFmt=Math.random()<.5?'unit':'frac';
+  }else{
+    aK=ri(1,n4-1);do{bK=ri(1,n4-1);}while(bK===aK);
+    aFmt='unit';bFmt='frac';
+  }
+  if(Math.random()<.5){var tk=aK,tf=aFmt;aK=bK;aFmt=bFmt;bK=tk;bFmt=tf;}
+  return frQ('fu_cmp',{obj:obj.id,n:n4,aK:aK,bK:bK,aFmt:aFmt,bFmt:bFmt});
+}
+
+function fuGen(id){
+  /* 交錯抽連續量與離散量，10 題完全不同物品＋不同數字！ */
+  var cont=shuffle(FU_OBJS.filter(function(o){return o.cont;})),disc=shuffle(FU_OBJS.filter(function(o){return !o.cont;}));
+  var out=[];
+  for(var i=0;i<10;i++){
+    var pool=(i%2===0)?cont:disc;
+    out.push(fuMkQ(id,pool[Math.floor(i/2)%pool.length]));
+  }
+  return out;
+}
+function fuSeq(k){var a=[];for(var i=0;i<k;i++)a.push(i);return a;}
+function fuW(q){
+  if(q.t==='fu_dual')return {sel:fuSeq(q.k),hi:'',num:0,onlySel:0,e:{},f:'c',miss:0,msg:'',good:0,s:'op'};
+  if(q.t==='fu_make')return {sel:[],hi:'',num:0,miss:0,msg:'',good:0,s:'op'};
+  if(q.t==='fu_match')return {sel:fuSeq(q.k),ph:0,picked:'',hi:'',num:0,miss:0,msg:'',good:0,s:'op'};
+  return {selA:[],selB:[],hi:'',num:0,pick:'',miss:0,msg:'',good:0,s:'op'};
+}
+function fuFields(q,w){return q.t==='fu_dual'?['c','a','b']:[];}
+function fuText(q,w){
+  var o=FU_BY[q.obj];
+  if(q.t==='fu_dual')return '同一份'+o.nm+'：換了不同的單位圖片，前面要放什麼數字？';
+  if(q.t==='fu_make')return '看清楚數字後面的「單位圖片」，直接在圖上點出正確的份量！';
+  if(q.t==='fu_match')return '看圖上的'+o.nm+'，把正確的「單位圖片」放到數字後面！（換數字就要換圖）';
+  return '先看懂甲、乙各自的「單位圖片」，動手點出兩邊的份量，再比誰多！';
+}
+function fuBoardSVG(q,w,live){
+  if(q.t==='fu_cmp'){
+    var o=FU_BY[q.obj];
+    var h2='<div class="fu-cmpwrap">';
+    [['甲',q.aFmt,q.aK,w.selA,'A'],['乙',q.bFmt,q.bK,w.selB,'B']].forEach(function(row){
+      var nm=row[0],fmt=row[1],k=row[2],sel=row[3],tag=row[4];
+      var expr=fmt==='unit'?('<b>'+k+'</b> '+fuUnitPic(q.obj,false,q.n,{static:true})):
+               fmt==='one_whole'?('<b>1</b> '+fuUnitPic(q.obj,true,q.n,{static:true})):
+               (frF(k,q.n)+' '+fuUnitPic(q.obj,true,q.n,{static:true}));
+      h2+='<div class="fu-cmprow"><div class="fu-cmplb"><span class="nm">'+nm+'</span><span class="ex">'+expr+'</span><span class="ct">已點 '+sel.length+'</span></div>'+
+          fuSingleSVG(q.obj,q.n,sel,{live:live,tag:tag,compact:true,num:w.num})+'</div>';
+    });
+    return h2+'</div>';
+  }
+  return fuSingleSVG(q.obj,q.n,w.sel,{live:live&&(q.t==='fu_make'),tag:'A',hi:w.hi,num:w.num,onlySel:w.onlySel,
+    foot:q.t==='fu_make'?('直接點圖上把正確份量點亮！（已點 '+w.sel.length+' '+(FU_BY[q.obj].cont?'份':'個')+'）'):''});
+}
+function fuSummary(st){
+  var q=st.qs[st.i],w=st.w,o=FU_BY[q.obj],s='第 '+(st.i+1)+'/'+st.qs.length+' 題（'+o.nm+'）・';
+  if(q.t==='fu_dual'){var e=w.e||{};s+='填 '+(e.c||'□')+' vs '+(e.a||'□')+'/'+(e.b||'□');}
+  else if(q.t==='fu_make')s+='已點 '+w.sel.length+'/'+q.k;
+  else if(q.t==='fu_match')s+='階段 '+(w.ph+1)+'/2';
+  else s+='甲點 '+w.selA.length+'・乙點 '+w.selB.length;
+  if(w.s==='done')s+='・<span class="good">這題對</span>';
+  return s+(w.miss?'・<span class="warn">錯 '+w.miss+' 次</span>':'');
+}
+function fuCheck(st,pick2){
+  var q=st.qs[st.i],w=st.w,o=FU_BY[q.obj],e=w.e||{};w.msg='';w.good=0;
+  var pass=function(msg){w.s='done';w.good=1;w.msg=msg;st.res.push({ok:w.miss===0,al:true});};
+  if(q.t==='fu_dual'){
+    if(e.c==null||e.c===''||e.a==null||e.a===''||e.b==null||e.b===''){w.msg='把上面（單個）和下面（整體 1）三個空格都填好再按檢查！';return false;}
+    if(+e.c!==q.k){w.miss++;w.num=1;w.hi='unit';w.msg='點一下「橘框單個圖」數數看：亮起來的一共有幾個單獨的'+o.uO+'？';return false;}
+    if(+e.a!==q.k||+e.b!==q.n){w.miss++;w.hi='whole';w.msg='點一下「藍框整體 1 圖」看看：整個'+o.uW+'一共平分成 '+q.n+' 份，其中亮起來的有幾份？';return false;}
+    pass('答對了！同一份'+o.nm+'，掛橘框單個是 '+q.k+'，換成藍框整體 1 就變成 '+q.k+'/'+q.n+(q.k===q.n?'（也就是完整的 1 整個！）':'！'));
+    return true;
+  }
+  if(q.t==='fu_make'){
+    if(w.sel.length===q.k){
+      var msg=q.askType==='one_whole'?('太棒了！1 後面掛的是「藍框完整'+o.uW+'」，所以要點滿全部 '+q.n+' 個！'):
+              q.askType==='unit'?('答對了！'+q.k+' 後面掛的是「橘框單個」，所以剛好點 '+q.k+' 個！'):
+              ('答對了！'+q.k+'/'+q.n+' 後面掛的是「藍框整體 1」，代表把整體分成 '+q.n+' 份拿出 '+q.k+' 份！');
+      pass(msg);return true;
+    }
+    w.miss++;w.num=1;
+    if(q.askType==='one_whole'&&w.sel.length===1){
+      w.hi='whole';w.msg='小心陷阱！看清楚 1 後面掛的是「藍框完整'+o.uW+'（共 '+q.n+' 個）」，不是橘框單個喔！只點 1 個是 1/'+q.n+'！';
+    }else if(q.askType==='unit'){
+      w.hi='unit';w.msg='看後面圖片是橘框單個，要點出剛好 '+q.k+' 個（你目前點了 '+w.sel.length+' 個）！';
+    }else{
+      w.hi='whole';w.msg='整體共 '+q.n+' 份，分子是 '+q.k+'，所以要點亮 '+q.k+' 份（你目前點了 '+w.sel.length+' 份）！';
+    }
+    return false;
+  }
+  if(q.t==='fu_match'){
+    var wantType=q.phases[w.ph]; /* 'unit' or 'frac' */
+    var wantCard=wantType==='unit'?'unit':'whole';
+    w.picked=pick2;
+    if(pick2===wantCard){
+      if(w.ph===0){
+        w.ph=1;w.picked='';w.good=1;w.hi='';
+        w.msg='第 1 關答對了！現在畫面上的'+o.nm+'【完全不變】，但前面的數字換成 '+(q.phases[1]==='unit'?q.k:(q.k+'/'+q.n))+' 了——單位圖片要換哪一張？';
+        return false;
+      }
+      pass('大成功！同一份'+o.nm+'，前面是 '+q.k+' 要配橘框單個，前面是 '+q.k+'/'+q.n+' 要配藍框整體 1（共 '+q.n+'）！');
+      return true;
+    }
+    w.miss++;
+    if(wantType==='unit'&&pick2==='whole'){
+      w.hi='unit';w.msg='哇！'+q.k+' 後面放藍框整體 1，就變成「'+q.k+' 個完整'+o.uW+'（共 '+(q.k*q.n)+' 個）」啦！畫面上只有 '+q.k+' 個喔，換張卡片試試！';
+    }else if(wantType==='frac'&&pick2==='unit'){
+      w.hi='whole';w.msg='放橘框單個會變成把「1 個'+o.uO+'再切成 '+q.n+' 小碎塊」喔！我們是從完整 '+q.n+' 個裡面拿 '+q.k+' 個，要配藍框整體 1！';
+    }else{
+      w.hi='whole';w.msg='仔細數這張卡片裡的總數！畫面上完整的'+o.uW+'一共有 '+q.n+' 個，不是 '+q.trapN+' 個喔！';
+    }
+    return false;
+  }
+  /* fu_cmp */
+  if(w.selA.length!==q.aK||w.selB.length!==q.bK){
+    w.num=1;
+    w.msg=(w.selA.length!==q.aK?'先把上面「甲」點出正確的份量（看清楚甲後面的單位圖片）！':'先把下面「乙」點出正確的份量（看清楚乙後面的單位圖片）！');
+    return false;
+  }
+  w.pick=pick2;
+  var want=q.aK===q.bK?'eq':q.aK>q.bK?'gt':'lt';
+  if(pick2===want){
+    pass('答對了！點出來上下一對照就一清二楚：甲是 '+q.aK+'、乙是 '+q.bK+'，'+(want==='eq'?'兩邊其實一樣多！':want==='gt'?'甲比較多！':'乙比較多！'));
+    return true;
+  }
+  w.miss++;w.num=1;w.msg='對照上下兩張圖數數看：甲亮了 '+q.aK+' 個，乙亮了 '+q.bK+' 個，誰比較多呢？';
+  return false;
+}
+
+FrDesk.prototype.fuClick=function(a,v){
+  var st=this.st(),q=st.qs[st.i],w=st.w;
+  if(a==='funew'){
+    /* 隨時換一題全新隨機物件＋新數字（無限練！） */
+    var nq=fuMkQ(st.id);
+    while(nq.obj===q.obj&&FU_OBJS.length>1)nq=fuMkQ(st.id);
+    st.qs[st.i]=nq;st.w=fuW(nq);this.changed();return;
+  }
+  if(a==='fuhi'){w.hi=(w.hi===v?'':v);this.render();return;}
+  if(a==='funum'){w.num=w.num?0:1;this.render();return;}
+  if(a==='fuview'){w.onlySel=w.onlySel?0:1;w.hi=w.onlySel?'unit':'whole';this.render();return;}
+  if(a==='fuclr'){if(q.t==='fu_cmp'){w.selA=[];w.selB=[];}else w.sel=[];w.msg='';this.changed();return;}
+  if(a==='futap'){
+    var ps=String(v).split(':'),tag=ps[0],idx=+ps[1],arr=q.t==='fu_cmp'?(tag==='A'?w.selA:w.selB):w.sel;
+    var o=FU_BY[q.obj];
+    if(o.mode==='cup'){
+      /* 果汁杯從底部連續裝滿到 idx（再點最高格可降 1 格） */
+      var top=arr.length?Math.max.apply(null,arr):-1;
+      var target=(idx===top)?idx:(idx+1);
+      arr.length=0;for(var c=0;c<target;c++)arr.push(c);
+    }else{
+      var p=arr.indexOf(idx);if(p>=0)arr.splice(p,1);else arr.push(idx);
+    }
+    w.msg='';this.changed();return;
+  }
+  if(a==='fucard'&&q.t==='fu_match'){fuCheck(st,v);this.changed();return;}
+  if(a==='fucmp'&&q.t==='fu_cmp'){fuCheck(st,v);this.changed();return;}
+  if(a==='check'){fuCheck(st);this.changed();return;}
+};
+
+FrDesk.prototype.fuRender=function(){
+  var root=this.root,st=this.st(),q=st.qs[st.i],w=st.w,done=w.s==='done',o=FU_BY[q.obj],e=w.e||{};
+  var okCnt=st.res.filter(function(r){return r.ok;}).length;
+  var h2='<div class="rm"><div class="rm-head"><span class="lv">'+esc(TASK[st.id].title)+'</span><b class="frhq">'+fuText(q,w)+'</b><span class="no">第 '+(st.i+1)+' / '+st.qs.length+' 題・已對 '+okCnt+'</span></div>';
+  h2+='<div class="rm-body fr-body f9-body fu-body">';
+
+  /* 左欄：精簡直覺操作工具 */
+  h2+='<div class="rm-col f9-tools fu-tools">';
+  h2+='<div class="ml-ctl"><div class="t">互動小工具</div>';
+  if(q.t==='fu_dual'){
+    h2+='<button type="button" class="ml-hold" data-a="fuview">'+(w.onlySel?'🔵 放回完整整體 1 看':'🟠 只看亮起來的單個')+'</button>';
+  }
+  h2+='<button type="button" class="ml-sm" data-a="funum">'+(w.num?'🙈 藏起編號 1,2,3':'🔢 顯示編號 1,2,3')+'</button>';
+  if(q.t==='fu_make'||q.t==='fu_cmp'){
+    h2+='<button type="button" class="ml-sm" data-a="fuclr"'+(done?' disabled':'')+'>↺ 全部清掉重點</button>';
+  }
+  h2+='<button type="button" class="ml-sm fu-rand" data-a="funew">🎲 換一題新圖</button></div>';
+  h2+='<div class="fu-legend"><div class="fu-lg"><span>'+fuUnitPic(q.obj,false,q.n,{static:true})+'</span><b>橘框＝單個</b></div>'+
+      '<div class="fu-lg"><span>'+fuUnitPic(q.obj,true,q.n,{static:true})+'</span><b>藍框＝完整整體 1（共 '+q.n+'）</b></div></div>';
+  h2+='</div>';
+
+  /* 中欄：超大清晰互動實物舞台 */
+  h2+='<div class="rm-col grow fr-stage f9-stage fu-stage">'+fuBoardSVG(q,w,true)+(w.msg?'<div class="rm-msg'+(w.good?' ok':'')+'">'+esc(w.msg)+'</div>':'')+'</div>';
+
+  /* 右欄：單位圖片作答互動區 */
+  var box=function(f){return '<button type="button" class="rm-ab'+(w.f===f&&!done?' f':'')+'" data-a="f" data-v="'+f+'">'+esc(e[f]==null?'':e[f])+'</button>';};
+  var frB=function(a,b){return '<span class="fr-frac">'+box(a)+'<i></i>'+box(b)+'</span>';};
+  h2+='<div class="rm-col f9-ans fu-ans"><div class="ap-eq f9-eq fu-eq">';
+  if(q.t==='fu_dual'){
+    h2+='<div class="lb">同一份量・看單位圖片寫數字</div>';
+    h2+='<div class="fu-slot one">'+box('c')+' '+fuUnitPic(q.obj,false,q.n,{hi:w.hi})+'</div>';
+    h2+='<div class="fu-eqsign">＝ 換成整體 1 ＝</div>';
+    h2+='<div class="fu-slot whole">'+frB('a','b')+' '+fuUnitPic(q.obj,true,q.n,{hi:w.hi})+'</div>';
+    h2+='<div class="fu-tip">點橘框或藍框圖片，主舞台會幫你標出來！</div>';
+  }else if(q.t==='fu_make'){
+    var bigNum=q.askType==='unit'?('<b class="fu-bignum">'+q.k+'</b>'):
+               q.askType==='one_whole'?('<b class="fu-bignum">1</b>'):
+               ('<span class="fu-bigfrac">'+frF(q.k,q.n)+'</span>');
+    var bigPic=fuUnitPic(q.obj,q.askType!=='unit',q.n,{big:true,hi:w.hi});
+    h2+='<div class="lb">請在左邊圖上點出：</div>';
+    h2+='<div class="fu-prompt">'+bigNum+' '+bigPic+'</div>';
+    h2+='<div class="fu-count">目前已點亮：<b>'+w.sel.length+'</b> '+(o.cont?'份':'個')+'</div>';
+  }else if(q.t==='fu_match'){
+    var curType=q.phases[w.ph];
+    var showNum=curType==='unit'?('<b class="fu-bignum">'+q.k+'</b>'):('<span class="fu-bigfrac">'+frF(q.k,q.n)+'</span>');
+    var slotInner=done?fuUnitPic(q.obj,curType!=='unit',q.n,{big:true,static:true}):
+                  w.picked?fuUnitPic(q.obj,w.picked!=='unit',w.picked==='trap'?q.trapN:q.n,{big:true,static:true}):
+                  '<span class="fu-drop">點下方<br>單位圖片</span>';
+    h2+='<div class="lb">第 '+(w.ph+1)+' / 2 關：幫數字放上對的單位圖片</div>';
+    h2+='<div class="fu-prompt">'+showNum+' <span class="fu-slotbox'+(done?' ok':'')+'">'+slotInner+'</span></div>';
+    h2+='<div class="fu-cards">'+q.order.map(function(ck){
+      var isW=ck!=='unit',cn=ck==='trap'?q.trapN:q.n;
+      var lbl=ck==='unit'?'單個':('整'+ (o.mode==='plate'?'盤':o.mode==='tea'?'壺':o.cont?'個':'盒')+'（共 '+cn+'）');
+      var on=done&&((curType==='unit'&&ck==='unit')||(curType==='frac'&&ck==='whole'));
+      return '<button type="button" class="fu-card'+(on?' on':'')+'" data-a="fucard" data-v="'+ck+'"'+(done?' disabled':'')+'>'+
+             fuUnitPic(q.obj,isW,cn,{big:true,static:true})+'<span>'+esc(lbl)+'</span></button>';
+    }).join('')+'</div>';
+  }else{
+    var want=q.aK===q.bK?'eq':q.aK>q.bK?'gt':'lt';
+    h2+='<div class="lb">兩邊都點好，再比一比</div>';
+    h2+='<div class="f9-choices">'+[['gt','甲 比較多（甲 ＞ 乙）'],['eq','一樣多（甲 ＝ 乙）'],['lt','乙 比較多（甲 ＜ 乙）']].map(function(x){
+      return '<button type="button" class="f9-cbtn'+(done&&want===x[0]?' on':'')+'" data-a="fucmp" data-v="'+x[0]+'"'+(done?' disabled':'')+'>'+x[1]+'</button>';
+    }).join('')+'</div>';
+  }
+  h2+='</div>';
+  if(!done){
+    if(q.t==='fu_dual')h2+=rmPadHTML()+'<button type="button" class="rm-btn" data-a="check">檢查</button>';
+    else if(q.t==='fu_make')h2+='<button type="button" class="rm-btn" data-a="check">點好了，檢查！</button>';
+  }else{
+    h2+='<button type="button" class="rm-btn go" data-a="next">'+(st.i+1<st.qs.length?'下一題（換新圖）▶':'看本輪結果 ▶')+'</button>';
+  }
+  root.innerHTML=h2+'</div></div></div>';
+};
+
+(function(){var s=document.createElement('style');s.textContent=
+  '.fu-tools{width:208px}.fu-ans{width:308px}.fu-svg{max-height:60vh}.fu-svg.cmp{max-height:190px}'+
+  '.fu-pill{display:inline-flex;align-items:center;gap:4px;border-radius:11px;padding:4px 6px;vertical-align:middle;cursor:pointer;transition:transform .1s,box-shadow .15s}'+
+  '.fu-pill.whole{background:#eef7ff;border:2.5px solid #1f6fb8}.fu-pill.one{background:#fff8eb;border:2.5px solid #d97706}'+
+  '.fu-pill.big{padding:6px 8px;border-width:3px;border-radius:13px}.fu-pill.hi{box-shadow:0 0 0 4px rgba(224,122,18,.35);transform:scale(1.04)}'+
+  '.fu-legend{display:flex;flex-direction:column;gap:6px;margin-top:4px;background:#f7fafc;border:1.5px solid #dce6ef;border-radius:12px;padding:8px}'+
+  '.fu-lg{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#334155;line-height:1.3}.fu-lg .fu-pill{transform:scale(.78);transform-origin:left center;margin-right:-12px}'+
+  '.fu-rand{background:#fff4e6!important;border-color:#e89b3c!important;color:#8c4a00!important;font-weight:800!important}'+
+  '.fu-slot{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:8px;border-radius:12px}'+
+  '.fu-slot.one{background:#fff9ee;border:2px solid #f2c88b}.fu-slot.whole{background:#f0f7ff;border:2px solid #9dc6ea}'+
+  '.fu-eqsign{width:100%;text-align:center;font-size:15px;font-weight:900;color:#526575;margin:-2px 0}'+
+  '.fu-tip{font-size:13px;color:#526575;line-height:1.4;width:100%;text-align:center}'+
+  '.fu-prompt{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:12px 8px;background:#f7fbff;border:2px solid #c5ddf2;border-radius:14px}'+
+  '.fu-bignum{font-size:46px;font-weight:900;color:#1d2b36;line-height:1}.fu-bigfrac{font-size:32px;color:#1d2b36}.fu-bigfrac .frq i:first-child{border-bottom-width:3.5px;padding:0 6px}'+
+  '.fu-count{width:100%;text-align:center;font-size:18px;color:#334155;margin-top:4px}.fu-count b{font-size:24px;color:#1f6fb8}'+
+  '.fu-slotbox{display:inline-flex;align-items:center;justify-content:center;min-width:98px;min-height:68px;border:3px dashed #7f9fb8;border-radius:14px;background:#fff;padding:4px}'+
+  '.fu-slotbox.ok{border-style:solid;border-color:var(--green);background:#eaf8ef}'+
+  '.fu-drop{font-size:13px;font-weight:800;color:#6c8296;text-align:center;line-height:1.3}'+
+  '.fu-cards{display:grid;grid-template-columns:1fr;gap:8px;width:100%}'+
+  '.fu-card{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:7px 10px;border:2.5px solid #cbd5e1;border-radius:13px;background:#fff;cursor:pointer;font:inherit;font-size:16px;font-weight:800;color:#1d2b36}'+
+  '.fu-card:hover:not(:disabled){border-color:#1f6fb8;background:#f2f8ff}.fu-card.on{border-color:var(--green);background:#eaf8ef;color:#157a40}'+
+  '.fu-cmpwrap{display:flex;flex-direction:column;gap:8px;width:100%}'+
+  '.fu-cmprow{background:#f8fbfd;border:2px solid #d2e2ef;border-radius:14px;padding:6px 10px}'+
+  '.fu-cmplb{display:flex;align-items:center;gap:10px;margin-bottom:2px;font-size:20px;font-weight:900}.fu-cmplb .nm{background:#1f6fb8;color:#fff;border-radius:8px;padding:2px 10px;font-size:18px}.fu-cmplb .ex{display:inline-flex;align-items:center;gap:6px;font-size:24px}.fu-cmplb .ct{margin-left:auto;font-size:14px;color:#526575}';
 document.head.appendChild(s);})();
 
 /* ================= 第8單元 公升和毫升：課本 p.112–116（一題一塊）＋「倒水實驗室」教具 =================
@@ -5691,6 +6277,493 @@ last=performance.now();var mh=opts.hash?/s=(\d+),([\d.]+)/.exec(location.hash):n
 return {go:go,setT:function(k,tt){cur=k;t=tt;playing=false;started=true;},state:function(){return {cur:cur,t:t,started:started};},steps:STEPS.length};
 }
 
+/* ================= 國語三上期末總複習（L7～L12＋學習地圖三、四）：互動講義＋五大操作闖關 =================
+   包含：
+   - zf0 期末重點整理地圖（可翻牌互動講義：標點秘笈、句型公式、字詞多音字、六課核心＆結構）
+   - zf1 標點符號魔法師（點選標點填入句子空格＋破折號/間隔號/冒號/頓號/引號用法判斷）
+   - zf2 句型與縮句工廠（連接詞填空、修改不完整句、✂️親手點擊刪除長句枝節摘要！）
+   - zf3 形近字・多音字・一詞多義（字卡填空、冠 ㄍㄨㄢ/ㄍㄨㄢˋ、風光/經過/收穫、押ㄧ韻圈字）
+   - zf4 核心觀念＆結構排排看（點擊卡片排序：安平古堡路線、巴拉告三層、巨人因果、寫景＆主旨）
+   - zf5 期末綜合模擬考（從 51 題總題庫均衡隨機抽 15 題，可無限重抽練習）
+   所有題目定義放在常數 ZF_Q，連線狀態只傳題號陣列與作答進度，傳輸極小（< 600 bytes）！ */
+TASKS.push(
+  {id:'zf0',kind:'zf',subj:'zh',unit:'zhfin',title:'📖 重點整理地圖',sub:'L7–12 標點・句型・核心翻牌講義'},
+  {id:'zf1',kind:'zf',subj:'zh',unit:'zhfin',title:'📌 標點符號魔法師',sub:'破折號・間隔號・冒號・頓號・引號 12 題'},
+  {id:'zf2',kind:'zf',subj:'zh',unit:'zhfin',title:'🧩 句型與縮句工廠',sub:'連接詞・修病句・✂️刪枝節摘要 13 題'},
+  {id:'zf3',kind:'zf',subj:'zh',unit:'zhfin',title:'🔤 字詞・多音字・押韻',sub:'皮/里家族・冠・一詞多義・ㄧ韻 14 題'},
+  {id:'zf4',kind:'zf',subj:'zh',unit:'zhfin',title:'🧭 核心觀念＆結構排序',sub:'寫景・因果・巴拉告・六課主旨 12 題'},
+  {id:'zf5',kind:'zf',subj:'zh',unit:'zhfin',title:'🏆 期末綜合模擬考',sub:'全範圍隨機抽 15 題・無限練'}
+);
+
+/* ---------- 互動講義資料（zf0，點卡片翻開例句與口訣，適合師生共學） ---------- */
+var ZF_GUIDE=[
+  {tab:'📌 標點符號',cards:[
+    {tag:'L9 課P.98',title:'破折號（──）占兩格',rule:'口訣：兩格直線用法多，補充說明就出現；聲音延長它表現，清楚看出意思變！',
+     ex:'① 補充說明：這就是「巴拉告」──阿美族語所指的魚屋。\n② 聲音延長：班長大聲喊：「齊步──走。」\n③ 語意轉變：我以為自己揮出了全壘打──後來發現只是一場夢。'},
+    {tag:'L11 課P.122',title:'間隔號（‧）占一格',rule:'口訣：一顆豆子圓又圓，分開姓氏和名字，區隔書名和篇名！',
+     ex:'① 外國人／原住民族姓名：奧斯卡‧王爾德、亞榮隆‧撒可努、海倫‧波頓。\n② 書名與篇名：《安徒生童話‧醜小鴨》。\n⚠️ 陷阱：買魚、肉、青菜要用「頓號（、）」，不能用間隔號！'},
+    {tag:'學習地圖三 P.101',title:'冒號（：）與頓號（、）',rule:'冒號＝舉例說明、引導說話；頓號＝隔開並排在一起的詞語。',
+     ex:'① 冒號舉例：裡面放著許多文物：有過往的史料，有古城的模型，還有地圖和照片。\n② 頓號並列：圍爐、守歲、拜年等，都是過年常見的傳統習俗。'},
+    {tag:'課P.146／習P.76',title:'單引號「」與雙引號『』',rule:'引用對話或強調詞語用單引號「」；「話中有話」裡面的引號要用雙引號『』！',
+     ex:'爸爸說：「『魚』和『菜』相親相愛，就會長得更好。」\n我忍不住問爸爸：「你不是要帶我拜訪『火燒島』嗎？」'}
+  ]},
+  {tab:'🧩 句型與修辭',cards:[
+    {tag:'L8 課P.90',title:'有……有……還有……（舉例並列）',rule:'先寫出總說＋冒號（：），再用「有……有……還有……」把事物一一寫清楚！',
+     ex:'博物館裡有許多文物：有過往的史料，有古城的模型，還有地圖和照片。\n花園裡有許多美麗的花：有鮮紅的玫瑰花，有粉紅的日日春，還有寶石藍的牽牛花。'},
+    {tag:'學習地圖三 P.101',title:'因果句 vs 並列句',rule:'「因為……所以……」表示原因和結果；「……也……」表示兩件並列的好處或事情。',
+     ex:'① 因果：因為這裡大魚進不去，所以是小魚最安全的生活空間。\n② 並列：游泳是很好的運動，可以鍛鍊身體，也可以鍛鍊意志。'},
+    {tag:'L11 課P.123',title:'……免得……（行為＋避免發生的目的）',rule:'前半句是「所做的行為」，「免得」後面是「不想發生的事情」！',
+     ex:'巨人築起了一道高高的牆，把花園圍起來，免得孩子們跑進來。\n我們提早兩小時出門，免得路上塞車，來不及上臺表演。'},
+    {tag:'L9/L10/L12',title:'形容詞・數字詞・修病句・刪枝節',rule:'① 形容詞（形狀/顏色/觀感）讓畫面生動；② 數字詞（三公里、五倍、三百年）讓敘述更具體；③ 修改不完整句要補上缺少的主語／事物；④ 摘要三步驟：想意思 → 刪枝節（修飾/重複/數量）→ 連詞句！',
+     ex:'病句急救：但是「果實」硬得像石頭／「音樂課」是我最期待的課。\n長句縮短：巨人天天盼著花園裡乾枯的樹枝能趕快長出新芽 → 巨人盼著樹枝長新芽。'}
+  ]},
+  {tab:'🔤 字詞與押韻',cards:[
+    {tag:'L7/L9/L10/L12',title:'必考形近字與部件家族',rule:'看部首猜意思，就能分清楚形近字！',
+     ex:'•「皮」家族：山坡（土）、波浪（水）、披著（手）、破浪（石）。\n• 蒼老（艸）vs 倉庫；夕陽 vs 許多；植物 vs 筆直；態度 vs 能力；花蓮 vs 連假。\n•「里」家族：狐狸、道理、量力、童話、裡面、野外。\n• 揮舞／發揮（手動作）vs 光輝／輝煌（光彩明亮）。'},
+    {tag:'L12 課P.129',title:'必考多音字：「冠」',rule:'讀 ㄍㄨㄢ 是帽子或頭頂裝飾；讀 ㄍㄨㄢˋ 是第一名！',
+     ex:'• ㄍㄨㄢ：雞冠、皇冠、桂冠（戴在頭上）。\n• ㄍㄨㄢˋ：冠軍、奪冠（得第一名）。'},
+    {tag:'L8/L11',title:'一詞多義 ＆ 同義複詞',rule:'同一個詞語放在不同句子，意思可能不一樣！兩個意思相近的字合起來叫同義複詞。',
+     ex:'• 風光：① 風景（美麗的風光）② 光彩榮耀（以前風光的日子）。\n• 經過：① 過程（事件的經過）② 走過（經過學校）③ 經由（經過爸媽分析）。\n• 收穫：① 割取農作物 ② 得到成果。\n• 同義複詞：乾枯、綻放、美麗、懶惰（⚠️「前後」是反義詞！）。'},
+    {tag:'L10 課P.114',title:'童詩押韻（押「ㄧ」韻）',rule:'句子最後一個字的注音韻母相同，讀起來更有節奏感！',
+     ex:'狐狸的故事押「ㄧ」韻：園裡（ㄌㄧˇ）、入鼻（ㄅㄧˊ）、一點力（ㄌㄧˋ）、高飛踢（ㄊㄧ）、泥、棄、意、喜、計、比、及！'}
+  ]},
+  {tab:'🧭 六課核心＆結構',cards:[
+    {tag:'L7～L9 臺灣風情',title:'第 7～9 課核心主旨',rule:'走訪臺灣古蹟與自然生態，欣賞各地風貌與先人智慧！',
+     ex:'• L7 淡水小鎮：四首短詩（老街新舊並存、鐵蛋愈嚼愈香像古早故事、紅毛城擬人回憶過往、小船問句網魚還是網金黃色波浪）。\n• L8 安平古堡參觀記：荷蘭人建城→鄭成功打敗駐守，按路線參觀並珍惜文化遺產。\n• L9 馬太鞍的巴拉告：花蓮阿美族蓋三層魚屋（上層水生植物/大魚、中層細樹枝/小魚蝦、底層大竹子/夜行魚），讓自然生態生生不息！'},
+    {tag:'L10～L12 閱讀瞭望臺',title:'第 10～12 課核心主旨',rule:'從希臘、英國、美國經典故事學會做人做事的道理！',
+     ex:'• L10 狐狸的故事（希臘伊索寓言）：酸葡萄＝得不到只好自我安慰；狐狸騙烏鴉＝愛聽甜言蜜語容易上當。\n• L11 巨人的花園（英國奧斯卡‧王爾德）：拆掉高牆讓孩子回來，體會「分享的快樂」。\n• L12 模仿貓（美國海倫‧波頓）：學公雞、白鵝、松鼠都失敗，最後明白「認清自己，發揮特長，就能獲得真正的自信與掌聲」。'},
+    {tag:'學習地圖三 P.102',title:'寫景兩大方法：移動描寫 vs 定點描寫',rule:'先看「作者的腳有沒有在移動」！',
+     ex:'• 移動描寫：人跟著路線走，依序寫出每個景點（如 L8：博物館 → 古炮平臺 → 瞭望臺 → 公園老城牆）。\n• 定點描寫：人站在原地不動，依「由低到高、由遠到近、由近到遠」有順序的描寫。'},
+    {tag:'學習地圖四 P.132',title:'文章兩大結構 ＆ 讀圖三步驟',rule:'敘述事件常用「以地點串連」或「以因果串連」兩種結構！',
+     ex:'• 以地點串連：安平古堡參觀記（博物館→古炮→瞭望臺→公園）。\n• 以因果串連：巨人的花園（背景 → 起因築牆 → 經過冷清／鑽洞 → 結果拆牆春天回來）。\n• 讀圖三步驟（L9 課P.99）：看全圖 → 找標題 → 讀圖說。'}
+  ]}
+];
+
+/* ---------- 51 題互動題庫（全數對應康軒三上 L7–12 課本與習作） ---------- */
+var ZF_Q={
+  /* === zf1 標點符號魔法師（12 題）=== */
+  p1:{cat:'zf1',t:'slot',tag:'L9 課P.98',ask:'點選正確的標點符號，放進句子裡的空格！',
+      segs:['這就是「巴拉告」','阿美族語所指的魚屋。'],ans:['──'],bank:['──','‧','：','、'],
+      exp:'破折號（──）用在解釋、補充說明的句子前面，說明「巴拉告」就是阿美族語的魚屋。'},
+  p2:{cat:'zf1',t:'slot',tag:'L9 課P.98',ask:'點選正確的標點符號，表現聲音拉長的感覺！',
+      segs:['班長大聲喊：「齊步','走。」'],ans:['──'],bank:['──','‧','、','；'],
+      exp:'破折號（──）可以表示「聲音延長」，念起來像「齊步——走！」。'},
+  p3:{cat:'zf1',t:'slot',tag:'L9 習P.74',ask:'點選正確的標點符號，完成課本習作經典題！',
+      segs:['迷迷糊糊中，我化身為拯救地球的超人','原來只是自己的幻想。'],ans:['──'],bank:['──','‧','：','？'],
+      exp:'破折號（──）可以表示「語意忽然轉變」，從幻想超人突然轉回現實！'},
+  p4:{cat:'zf1',t:'pick',tag:'L9 課P.98',ask:'「睡夢中，我以為自己揮出了全壘打──後來發現只是一場夢。」這裡的破折號是什麼用法？',
+      opts:['表示聲音延長','表示補充解釋說明','表示說話語意忽然轉變','表示列舉很多東西'],ans:2,
+      exp:'前面以為揮出全壘打，後面突然轉折「只是一場夢」，所以是「語意忽然轉變」！'},
+  p5:{cat:'zf1',t:'slot',tag:'L11 課P.122',ask:'幫外國作家的姓氏和名字之間放上正確的標點符號！',
+      segs:['《巨人的花園》的作者是奧斯卡','王爾德。'],ans:['‧'],bank:['‧','──','、','：'],
+      exp:'間隔號（‧）用在外國人或原住民族的姓氏和名字之間（如：奧斯卡‧王爾德、亞榮隆‧撒可努）。'},
+  p6:{cat:'zf1',t:'slot',tag:'L11 課P.122',ask:'書名和篇名同時出現時，中間要放哪一個標點符號？',
+      segs:['妹妹最愛讀《安徒生童話','醜小鴨》這個故事。'],ans:['‧'],bank:['‧','、','：','──'],
+      exp:'間隔號（‧）除了區隔外國人／原住民族姓名，也用在「書名和篇名」之間！'},
+  p7:{cat:'zf1',t:'pick',tag:'L11 習P.88',ask:'下面哪一個句子的「間隔號（‧）」用得完全正確？',
+      opts:['他到菜市場買了魚‧肉‧青菜和水果。','奧斯卡‧王爾德是《巨人的花園》的作者。','妹妹正在讀安徒生的著名作品‧《賣火柴的小女孩》。','我們參觀了博物館‧古炮‧瞭望臺。'],ans:1,
+      exp:'並列詞語（魚、肉、青菜）要用頓號（、）；「作品」不是書名不能用間隔號。只有外國人姓名「奧斯卡‧王爾德」正確！'},
+  p8:{cat:'zf1',t:'slot',tag:'學習地圖三 P.101',ask:'依序把兩個正確的標點符號放進空格裡！',
+      segs:['博物館裡放著許多文物','有過往的史料，有古城的模型，還有地圖和照片。圍爐','守歲都是過年習俗。'],ans:['：','、'],bank:['：','、','‧','──'],
+      exp:'第一格舉例說明文物有哪些，用冒號（：）；第二格隔開並列的習俗詞語，用頓號（、）！'},
+  p9:{cat:'zf1',t:'slot',tag:'L9 習P.74',ask:'挑戰 3 個空格！點選正確的標點符號依序放進去！',
+      segs:['這是我最喜歡的一本書','福爾摩斯故事集，情節緊張刺激','看完令人印象深刻',''],ans:['──','，','。'],bank:['──','，','。','‧','：'],
+      exp:'① 補充說明書名用「──」；② 句中一般停頓用「，」；③ 句子完整結束用「。」！'},
+  p10:{cat:'zf1',t:'slot',tag:'課P.146／習P.76',ask:'「話中有話」要怎麼標？把裡面的雙引號放進正確空格！',
+      segs:['爸爸說：「','魚','和','菜','相親相愛，就會長得更好。」'],ans:['『','』','『','』'],bank:['『','』','「','」'],
+      exp:'外層已經用了單引號「」，裡面如果還要特別強調詞語（話中有話），就要改用雙引號『』！'},
+  p11:{cat:'zf1',t:'pick',tag:'學習地圖三 P.101',ask:'「裡面放著許多文物：有過往的史料，有古城的模型，還有地圖和照片。」句中「：」能幫助我們讀懂什麼？',
+      opts:['表示聲音拉得很長','表示後面的內容都是在舉例說明「文物」','表示話還沒說完','表示疑問的語氣'],ans:1,
+      exp:'閱讀時看到冒號（：），可以馬上判斷後面都是在「舉例說明」前面提到的文物！'},
+  p12:{cat:'zf1',t:'slot',tag:'L7 課P.79／L10',ask:'根據句子語氣，放入最合適的兩個標點符號！',
+      segs:['小船哪','你輕輕的搖盪，是在網魚，還是在網那金黃色的波浪',''],ans:['！','？'],bank:['！','？','。','──'],
+      exp:'「小船哪！」帶有呼喚感嘆語氣用驚嘆號（！）；「是在……還是在……？」是疑問語氣用問號（？）！'},
+
+  /* === zf2 句型與縮句工廠（13 題）=== */
+  s1:{cat:'zf2',t:'slot',tag:'L8 課P.90',ask:'用課本學過的並列舉例句型，把連接詞放進空格裡！',
+      segs:['熱鬧的市場裡有許多水果：','紅通通的蘋果，','黃澄澄的香蕉，','香甜多汁的水蜜桃。'],ans:['有','有','還有'],bank:['有','還有','因為','免得'],
+      exp:'「有……有……還有……」可以把多樣事物一一列舉，讓句子更豐富清楚！'},
+  s2:{cat:'zf2',t:'slot',tag:'學習地圖三 P.101',ask:'這句話在說明「原因和結果」，請放入正確的連接詞！',
+      segs:['中層有許多細樹枝，','這裡大魚進不去，','是小魚最安全的生活空間。'],ans:['因為','所以'],bank:['因為','所以','雖然','免得'],
+      exp:'「因為……所以……」表示因果關係，可以清楚判斷小魚躲在中層的原因！'},
+  s3:{cat:'zf2',t:'slot',tag:'學習地圖三 P.101',ask:'這句話介紹游泳的「兩種並列好處」，請放入正確的連接詞！',
+      segs:['游泳是很好的運動，','鍛鍊身體，','可以鍛鍊意志。'],ans:['可以','也'],bank:['可以','也','免得','所以'],
+      exp:'「可以……也可以……」是並列句型，能看出游泳同時擁有兩種好處！'},
+  s4:{cat:'zf2',t:'slot',tag:'L11 課P.123',ask:'把正確的連接詞放進空格，表達「不想發生的目的」！',
+      segs:['天空烏雲密布，好像快下雨了，姐姐出門帶著傘，','淋溼感冒了。'],ans:['免得'],bank:['免得','所以','還有','而且'],
+      exp:'「……免得……」前面是行為（帶著傘），後面是不想發生的事（淋溼感冒）！'},
+  s5:{cat:'zf2',t:'pick',tag:'L11 課P.123',ask:'「我們提早兩小時出門，免得路上塞車，來不及上臺表演。」這句話中「所做的行為」是什麼？',
+      opts:['路上塞車','提早兩小時出門','來不及上臺表演','不想上臺表演'],ans:1,
+      exp:'「免得」前面是「所做的行為」（提早兩小時出門）；「免得」後面才是「不想發生的事」（塞車、來不及）！'},
+  s6:{cat:'zf2',t:'slot',tag:'L12 課P.131',ask:'🚑 句子急救室！這句話少了「什麼東西」，點選正確詞卡補完整！',
+      segs:['模仿貓看得眼睛發亮，也想要來學學看，但是','硬得像石頭，怎麼也咬不開。'],ans:['果實'],bank:['果實','尾巴','羽毛','水珠'],
+      exp:'原句沒交代「什麼東西」硬得像石頭，補上「果實」意思就完整清楚了！'},
+  s7:{cat:'zf2',t:'slot',tag:'L12 課P.131',ask:'🚑 句子急救室！這句話少了主語，點選正確詞卡補完整！',
+      segs:['','是我最期待的課，可惜一個星期只有一堂。'],ans:['音樂課'],bank:['音樂課','很開心','在教室','星期三'],
+      exp:'原句沒有說明「哪一門課」最期待，加上主語「音樂課」句子才完整！'},
+  s8:{cat:'zf2',t:'pick',tag:'L12 習P.98',ask:'🚑 句子急救室！下面哪一個句子的意思是「完整」的？',
+      opts:['撐著雨傘，等家人來接他。','是我最喜歡的書，我讀了好多遍。','弟弟撐著雨傘，等家人來接他。','在操場上跑得好快。'],ans:2,
+      exp:'只有「弟弟撐著雨傘，等家人來接他。」交代了「誰（弟弟）」在做這件事，其他三句都少了主語！'},
+  s9:{cat:'zf2',t:'pick',tag:'L12 課P.130／習P.97',ask:'下面哪一句運用了「具體數字詞」，把事情說得最清楚？',
+      opts:['弟弟這一年長高了不少。','這次參加會議的人很多。','這座城牆已經有很多年的歷史了。','這座城牆很老舊，已經有三百年的歷史了。'],ans:3,
+      exp:'加上「三百年、六公分、三倍、三公里外」這些數字詞，可以讓讀者更清楚知道距離、時間或數量！'},
+  s10:{cat:'zf2',t:'slot',tag:'L10 習P.84–85',ask:'加入「動作＋表情」，讓烏鴉被騙後的話更生動！',
+      segs:['烏鴉發現肉塊被騙走，','，','的說：「可惡的狐狸！」'],ans:['拍著翅膀','怒氣沖沖'],bank:['拍著翅膀','怒氣沖沖','笑容滿面','眉開眼笑'],
+      exp:'配合生氣的情緒，加上動作「拍著翅膀」和表情「怒氣沖沖」，對話畫面就活起來了！'},
+  s11:{cat:'zf2',t:'trim',tag:'學習地圖四 P.134',ask:'✂️ 長句縮短大挑戰！點掉「可以刪除的修飾詞／枝節」，只留下句子最核心的重點！',
+      chips:['巨人','天天','盼著','花園裡','乾枯的','樹枝','長出新芽。'],drop:[1,4],
+      exp:'刪掉不影響主要意思的時間「天天」和形容詞「乾枯的」，就能縮短成「巨人盼著花園裡樹枝長出新芽。」！'},
+  s12:{cat:'zf2',t:'trim',tag:'L12 習P.101',ask:'✂️ 長句縮短（綠野仙蹤習作題）！點掉「細節修飾詞」，留下「什麼人發生什麼事」！',
+      chips:['一陣風','讓','住在堪薩斯城的','小女孩','桃樂絲，','來到','奇幻的','國度。'],drop:[2,3],
+      exp:'刪去地點修飾「住在堪薩斯城的」與稱謂「小女孩」，精簡成核心句：「一陣風讓桃樂絲來到奇幻的國度。」！'},
+  s13:{cat:'zf2',t:'trim',tag:'學習地圖四 P.135',ask:'✂️ 找段落大意！點掉「重複的洞口說明與數量詞」，留下最精簡的段落大意！',
+      chips:['一天，','巨人發現','圍牆上有個小洞，','孩子們','正一個個','從洞口鑽進花園，','花園又熱鬧了起來。'],drop:[0,2,4],
+      exp:'刪掉時間「一天，」、和後文重複的「圍牆上有個小洞，」及數量詞「正一個個」，大意就是：「巨人發現孩子們從洞口鑽進花園，花園又熱鬧了起來。」！'},
+
+  /* === zf3 形近字・多音字・一詞多義・押韻（14 題）=== */
+  w1:{cat:'zf3',t:'slot',tag:'L7 課P.81／習P.56',ask:'「皮」家族形近字！把正確的國字放進空格裡！',
+      segs:['住在山','上的老奶奶，身上','著外套，常到海邊聽','浪的聲音。'],ans:['坡','披','波'],bank:['坡','披','波','破'],
+      exp:'土部「坡」＝山坡；手部「披」＝披衣服；水部「波」＝波浪；石部「破」＝乘風破浪！'},
+  w2:{cat:'zf3',t:'slot',tag:'L7 習P.56',ask:'分清楚「蒼／倉」和「夕／多」！點選正確國字放進空格！',
+      segs:['白髮','老的爺爺在','庫找到老相片，這時','陽照耀，許','遊客在海邊散步。'],ans:['蒼','倉','夕','多'],bank:['蒼','倉','夕','多'],
+      exp:'「蒼」老（艸部，斑白老態）vs「倉」庫；「夕」陽（傍晚太陽）vs 許「多」！'},
+  w3:{cat:'zf3',t:'slot',tag:'L9 習P.72',ask:'第九課必考形近字！依序放入正確的國字！',
+      segs:['山上的','物長得又','又高；今年國慶','假，我們全家去花','旅遊。'],ans:['植','直','連','蓮'],bank:['植','直','連','蓮'],
+      exp:'木部「植」物 vs 筆「直」；「連」假 vs 艸部花「蓮」！'},
+  w4:{cat:'zf3',t:'slot',tag:'L9 習P.72',ask:'分清楚「態／能」！把正確的國字放進空格裡！',
+      segs:['老師稱讚他學習','度認真，也誇獎他很有解決問題的','力。'],ans:['態','能'],bank:['態','能','熊','罷'],
+      exp:'心部「態」度（心情與表現樣貌）vs 肉部「能」力！'},
+  w5:{cat:'zf3',t:'slot',tag:'L10 課P.113／習P.80',ask:'「里」家族形近字！把正確的國字放進句子空格！',
+      segs:['狐','在','外求生有道','，要','力而為，祕密都在','話故事','。'],ans:['狸','野','理','量','童','裡'],bank:['狸','野','理','量','童','裡'],
+      exp:'犬部狐「狸」、田部「野」外、玉部道「理」、「量」力、「童」話、衣部「裡」面，全部都藏著「里」！'},
+  w6:{cat:'zf3',t:'slot',tag:'L12 課P.129／習P.96',ask:'分清楚「揮（手部）」和「輝（光部）」！',
+      segs:['運動員奮力','舞手臂、發','實力，在光','中寫下','煌的一頁！'],ans:['揮','揮','輝','輝'],bank:['揮','輝'],
+      exp:'用手動作是「揮」（揮舞、發揮）；跟光芒榮耀有關是「輝」（光輝、輝煌）！'},
+  w7:{cat:'zf3',t:'slot',tag:'L12 課P.129／習P.96',ask:'必考多音字「冠」！點選每個詞語正確的讀音放進去！',
+      segs:['公雞頂著紅紅的雞冠（','）；選手努力奪冠（','），頭上戴起榮耀的桂冠（','）！'],ans:['ㄍㄨㄢ','ㄍㄨㄢˋ','ㄍㄨㄢ'],bank:['ㄍㄨㄢ','ㄍㄨㄢˋ'],
+      exp:'戴在頭上或頭頂裝飾念「ㄍㄨㄢ」（雞冠、皇冠、桂冠）；第一名念「ㄍㄨㄢˋ」（冠軍、奪冠）！'},
+  w8:{cat:'zf3',t:'pick',tag:'L8 課P.89',ask:'「古炮像在想念以前『風光』的日子。」這句話裡的「風光」是什麼意思？',
+      opts:['美麗的風景','光彩、榮耀的意思','吹著涼爽的微風','陽光非常刺眼'],ans:1,
+      exp:'「風光」一詞多義：① 以前風光的日子＝「光彩、榮耀」；② 站在瞭望臺看美麗的風光＝「風景」！'},
+  w9:{cat:'zf3',t:'pick',tag:'L8 習P.64',ask:'「經過爸媽的說明，我決定到安平旅行。」這句話裡的「經過」是什麼意思？',
+      opts:['經歷、過程','通過、走過某個地方','經由（透過某件事之後）','時間流逝'],ans:2,
+      exp:'「經過」三種意思：① 球賽精采的經過＝過程；② 經過學校大門＝通過走過；③ 經過爸媽說明＝經由！'},
+  w10:{cat:'zf3',t:'pick',tag:'L8 習P.64',ask:'「農夫在春天播種插秧，秋天就可以『收穫』了。」這裡的「收穫」是什麼意思？',
+      opts:['得到知識或好處','割取成熟的農作物','把東西收進書包','獲得比賽獎牌'],ans:1,
+      exp:'「收穫」一詞多義：農夫秋天收穫＝「割取成熟的農作物」；參觀博物館收穫不少＝「得到成果或收穫」！'},
+  w11:{cat:'zf3',t:'pick',tag:'L11 課P.121／習P.91',ask:'「乾枯」和「綻放」都是由兩個意思相近的字組成。下面哪一個詞語的組合方式和它們「一樣」？',
+      opts:['前後','雨傘','美麗','農夫'],ans:2,
+      exp:'「美」和「麗」都有好看的意思，和乾枯、綻放一樣是「同義複詞」！（「前後」是相反詞，雨傘、農夫不是同義字組合。）'},
+  w12:{cat:'zf3',t:'pick',tag:'L11 習P.91',ask:'下面哪一組「全部都是」由兩個意思相近的字組成的詞語（同義複詞）？',
+      opts:['乾枯、懶惰、美麗','前後、左右、高低','寶物、農夫、花園','雨傘、圍牆、小鳥'],ans:0,
+      exp:'「乾/枯」（沒水分）、「懶/惰」（不勤勞）、「美/麗」（好看）全部都是同義複詞！'},
+  w13:{cat:'zf3',t:'rhyme',tag:'L10 課P.114',ask:'🎵 找押韻！點選這四句詩中，句尾押「ㄧ」韻的四個字！',
+      lines:['狐狸大哥進園裡，','葡萄香氣直入鼻，','抓呀！還差一點力，','跳哇！加上高飛踢。'],
+      words:['園','裡','香','鼻','差','力','飛','踢'],ans:['裡','鼻','力','踢'],
+      exp:'裡（ㄌㄧˇ）、鼻（ㄅㄧˊ）、力（ㄌㄧˋ）、踢（ㄊㄧ）四個句尾字注音韻母都是「ㄧ」，讀起來很有節奏感！'},
+  w14:{cat:'zf3',t:'rhyme',tag:'L10 習P.81',ask:'🎵 找押韻（習作題）！點選句尾押「ㄧ」韻的四個字！',
+      lines:['烏鴉被騙很生氣，','林中到處傳訊息：','不擇手段用心機，','見到狐狸快躲避。'],
+      words:['生','氣','傳','息','用','機','快','避'],ans:['氣','息','機','避'],
+      exp:'氣（ㄑㄧˋ）、息（ㄒㄧˊ）、機（ㄐㄧ）、避（ㄅㄧˋ）句尾全都押「ㄧ」韻！'},
+
+  /* === zf4 核心觀念＆結構排排看（12 題）=== */
+  c1:{cat:'zf4',t:'order',tag:'L8 課P.91／學習地圖三',ask:'🧭 移動描寫路線排排看！請按照作者參觀《安平古堡》的順序，依序點選 4 個景點！',
+      items:['參觀熱蘭遮城博物館','來到古炮平臺看古炮','登上紅頂白牆的瞭望臺','走到公園看長滿樹根的老城牆'],
+      exp:'《安平古堡參觀記》以「移動描寫／地點串連」，路線是：博物館 → 古炮平臺 → 瞭望臺 → 公園老城牆！'},
+  c2:{cat:'zf4',t:'order',tag:'L9 課P.93–95',ask:'🐟 《馬太鞍的巴拉告》三層魚屋生態！請由「最上層 → 中層 → 最底層」依序點選！',
+      items:['上層：水生植物或大片葉子（大魚活動、躲水鳥）','中層：許多細樹枝（小魚、小蝦安全空間）','底層：中空的大竹子（鰻魚、泥鰍等夜行性魚類）'],
+      exp:'巴拉告三層構造：上層水生植物（大魚）→ 中層細樹枝（小魚小蝦）→ 底層中空大竹子（夜行魚），讓生態生生不息！'},
+  c3:{cat:'zf4',t:'order',tag:'L9 課P.99',ask:'🔍 讀懂圖片訊息三步驟！請按照課本教的順序，依序點選 1 → 2 → 3！',
+      items:['① 看全圖：先觀察整張圖片的主題','② 找標題：閱讀圖片標題知道介紹什麼','③ 讀圖說：細讀文字說明了解細節'],
+      exp:'讀圖三步驟：先「看全圖」→ 再「找標題」→ 最後「讀圖說」，就能快速讀懂魚屋生態圖！'},
+  c4:{cat:'zf4',t:'order',tag:'學習地圖四 P.133',ask:'🏰 《巨人的花園》因果結構排排看！請按照故事的「起因 → 經過一 → 經過二 → 結果」依序點選！',
+      items:['起因：巨人發現孩子闖入，生氣的築起高牆','經過一：花園少了笑聲，變得冷清、冬天漫長','經過二：孩子從小洞鑽進花園，花開鳥飛又熱鬧起來','結果：巨人拆除圍牆，春天隨笑聲回到花園'],
+      exp:'《巨人的花園》是「以因果串連」的文章結構，從築牆→冷清→鑽洞熱鬧→拆牆春天回來，凸顯分享的快樂！'},
+  c5:{cat:'zf4',t:'order',tag:'學習地圖四 P.134',ask:'✂️ 摘要策略三步驟！請按照課本教的順序，依序點選 1 → 2 → 3！',
+      items:['① 想意思：讀句子，想一想主要的意思','② 刪枝節：刪除重複、細節、不影響原意的詞句','③ 連詞句：把剩下的詞語連成通順完整的句子'],
+      exp:'摘要三步驟口訣：「想意思 → 刪枝節 → 連詞句」，長句跟段落都能快速抓到重點！'},
+  c6:{cat:'zf4',t:'pick',tag:'學習地圖三 P.102–104',ask:'「我站在女王頭前，向遠方望去，只見藍天白雲、海鳥飛翔、大海閃閃發光。」這是哪一種寫景方法？',
+      opts:['移動描寫','定點描寫（人站在原地不動）','以因果串連','童詩押韻'],ans:1,
+      exp:'作者「站在女王頭前」位置沒有移動，只是眼睛望向遠方描寫景物，屬於「定點描寫」！'},
+  c7:{cat:'zf4',t:'pick',tag:'學習地圖三 P.104',ask:'「從古炮平臺往上望，有一座瞭望臺，紅紅的屋頂、白色的牆，又高又大。」這是定點描寫中的哪種順序？',
+      opts:['由遠到近','由近到遠','由低到高','由古到今'],ans:2,
+      exp:'從較低的古炮平臺「往上」看高大的瞭望臺屋頂，是「由低到高」的定點描寫！'},
+  c8:{cat:'zf4',t:'pick',tag:'學習地圖四 P.132–133',ask:'下面哪一組「課文與文章結構」的配對完全正確？',
+      opts:['《安平古堡參觀記》— 以因果串連','《巨人的花園》— 以地點串連','《安平古堡參觀記》— 以地點串連；《巨人的花園》— 以因果串連','兩篇都是童詩'],ans:2,
+      exp:'《安平古堡參觀記》是「以地點串連」；《巨人的花園》則是「以因果串連」事件發展！'},
+  c9:{cat:'zf4',t:'pick',tag:'L7 習P.59',ask:'《淡水小鎮》四首短詩中，「你輕輕的搖盪，是在網魚，還是在網那金黃色的波浪？」這裡的「你」是指誰？',
+      opts:['阿婆鐵蛋','紅毛城','淡水老街','夕陽下的小船'],ans:3,
+      exp:'這首詩題目是《小船》，把小船當成人對話（擬人），問它在夕陽下是在網魚還是網金黃色的波浪！'},
+  c10:{cat:'zf4',t:'pick',tag:'L9 課P.92–94',ask:'花蓮阿美族人的「巴拉告」捕魚方式，最核心的智慧是什麼？',
+      opts:['用大漁網一次把河裡的魚全部抓光','打造三層魚屋讓魚自己住進來，讓自然生態生生不息','每天辛苦划船出海遠遠釣魚','把溼地的水全部抽乾找魚'],ans:1,
+      exp:'巴拉告不是辛苦追魚或過度捕撈，而是蓋魚屋讓魚蝦安心生長，與自然共好、生生不息！'},
+  c11:{cat:'zf4',t:'pick',tag:'L10 習P.82',ask:'《狐狸的故事》中，狐狸大哥吃不到葡萄說：「酸葡萄哇！沒有什麼了不起！」這句話是什麼意思？',
+      opts:['牠已經吃飽了不想吃','牠其實比較喜歡吃肉塊','既然得不到，只好找理由自我安慰','葡萄真的非常酸'],ans:2,
+      exp:'「吃不到葡萄說葡萄酸」是伊索寓言名句，形容得不到某樣東西時，只好說它不好來「自我安慰」！'},
+  c12:{cat:'zf4',t:'pick',tag:'L12 課P.127／習P.99',ask:'《模仿貓》這課故事最後想要告訴我們什麼最重要的道理？',
+      opts:['一直模仿別人就能得到第一名','不要跟公雞、白鵝和松鼠當朋友','每個人都有獨特的優點，要認清自己、發揮特長，就能獲得真正的自信與掌聲','黑毛比白毛好看'],ans:2,
+      exp:'模仿貓學公雞、白鵝、松鼠都失敗，最後聽到大家稱讚牠的長尾巴、黑毛與輕柔聲音，明白「認清自己、發揮特長」最重要！'}
+};
+
+var ZF_IDS={
+  zf1:['p1','p2','p3','p4','p5','p6','p7','p8','p9','p10','p11','p12'],
+  zf2:['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11','s12','s13'],
+  zf3:['w1','w2','w3','w4','w5','w6','w7','w8','w9','w10','w11','w12','w13','w14'],
+  zf4:['c1','c2','c3','c4','c5','c6','c7','c8','c9','c10','c11','c12']
+};
+
+function zfPickIds(id){
+  if(id==='zf0')return [];
+  if(id==='zf5'){
+    return shuffle(
+      shuffle(ZF_IDS.zf1).slice(0,4)
+      .concat(shuffle(ZF_IDS.zf2).slice(0,4))
+      .concat(shuffle(ZF_IDS.zf3).slice(0,4))
+      .concat(shuffle(ZF_IDS.zf4).slice(0,3))
+    );
+  }
+  return (ZF_IDS[id]||ZF_IDS.zf1).slice();
+}
+function zfW(qid){
+  var q=ZF_Q[qid];
+  if(!q)return {s:'op',miss:0,msg:'',good:0};
+  if(q.t==='slot')return {fill:q.ans.map(function(){return '';}),f:0,s:'op',miss:0,msg:'',good:0};
+  if(q.t==='pick')return {pick:-1,s:'op',miss:0,msg:'',good:0};
+  if(q.t==='trim')return {off:[],s:'op',miss:0,msg:'',good:0};
+  if(q.t==='rhyme')return {sel:[],s:'op',miss:0,msg:'',good:0};
+  /* order */
+  var idxs=[];for(var i=0;i<q.items.length;i++)idxs.push(i);
+  var sh=shuffle(idxs);if(sh.every(function(v,i){return v===i;}))sh.reverse();
+  return {pool:sh,seq:[],s:'op',miss:0,msg:'',good:0};
+}
+function zfNew(id){
+  if(id==='zf0')return {k:'zf',ver:1,id:'zf0',tab:0,open:{},res:[],done:false};
+  var qids=zfPickIds(id);
+  return {k:'zf',ver:1,id:id,qids:qids,i:0,w:zfW(qids[0]),res:[],done:false};
+}
+function zfSummary(st){
+  if(!st||st.k!=='zf')return '';
+  if(st.id==='zf0'){
+    var n=Object.keys(st.open||{}).length;
+    return '📖 互動講義・正在看「'+(ZF_GUIDE[st.tab||0].tab)+'」（已翻開 '+n+' 張卡）';
+  }
+  if(!st.qids||!st.qids.length)return '';
+  var ok=st.res.filter(function(r){return r.ok;}).length;
+  if(st.done)return '<span class="good">完成！</span>一次就對 '+ok+'/'+st.res.length;
+  var q=ZF_Q[st.qids[st.i]],w=st.w||{};
+  var s='第 '+(st.i+1)+'/'+st.qids.length+' 題（'+(q?q.tag:'')+'）';
+  if(w.s==='done')s+='・<span class="good">這題對</span>';
+  return s+(w.miss?'・<span class="warn">錯 '+w.miss+' 次</span>':'');
+}
+function zfTile(box,st,big){
+  if(!st){box.innerHTML='';return;}
+  var h2='<div class="rmt zft'+(big?' big':'')+'">'+zfSummary(st);
+  if(st.id!=='zf0'&&!st.done&&st.qids){
+    var q=ZF_Q[st.qids[st.i]];
+    if(q)h2+='<div class="zft-q">'+esc(q.ask)+'</div>';
+  }
+  box.innerHTML=h2+'</div>';
+}
+
+function zfCheck(st,pickIdx){
+  var q=ZF_Q[st.qids[st.i]],w=st.w;w.msg='';w.good=0;
+  var pass=function(){w.s='done';w.good=1;w.msg='✅ 答對了！'+q.exp;st.res.push({ok:w.miss===0,al:true});};
+  if(q.t==='pick'){
+    w.pick=pickIdx;
+    if(pickIdx===q.ans){pass();return true;}
+    w.miss++;w.msg='再想一下喔！仔細看句子關鍵字，換一個選項試試看。';return false;
+  }
+  if(q.t==='slot'){
+    for(var i=0;i<q.ans.length;i++)if(!w.fill[i]){w.f=i;w.msg='還有空格沒放進去喔！先點下方按鈕把所有空格填滿。';return false;}
+    var bad=-1;for(var j=0;j<q.ans.length;j++)if(w.fill[j]!==q.ans[j]){bad=j;break;}
+    if(bad<0){pass();return true;}
+    w.miss++;w.f=bad;w.msg='第 '+(bad+1)+' 個空格（目前填「'+w.fill[bad]+'」）不太對喔！點一下換別的試試。';return false;
+  }
+  if(q.t==='trim'){
+    var got=w.off.slice().sort(function(a,b){return a-b;}),want=q.drop.slice().sort(function(a,b){return a-b;});
+    if(got.length===want.length&&got.every(function(v,i){return v===want[i];})){pass();return true;}
+    w.miss++;
+    if(got.length<want.length)w.msg='還有可以刪除的枝節（修飾詞、重複詞或時間數量詞）沒刪掉喔！目前已刪 '+got.length+' 塊（提示：共要刪 '+want.length+' 塊）。';
+    else if(got.length>want.length)w.msg='小心把重要主角或動作刪掉了！留住「誰＋做什麼」，再點一下可以還原（提示：共刪 '+want.length+' 塊）。';
+    else w.msg='刪掉的塊數對了，但其中一塊是核心重點不能刪喔！讀讀看下面縮短後的句子通不通順？';
+    return false;
+  }
+  if(q.t==='rhyme'){
+    var g2=w.sel.slice().sort(),wt2=q.ans.slice().sort();
+    if(g2.length===wt2.length&&g2.every(function(v,i){return v===wt2[i];})){pass();return true;}
+    w.miss++;w.msg='念念看每句「最後一個字」的注音，要選出韻母都是「ㄧ」的 '+wt2.length+' 個字（目前已選 '+g2.length+' 個）！';return false;
+  }
+  /* order */
+  if(w.seq.length<q.items.length){w.msg='還沒排完喔！請把全部 '+q.items.length+' 張卡片依序點選排好。';return false;}
+  var ok=w.seq.every(function(v,i){return v===i;});
+  if(ok){pass();return true;}
+  w.miss++;w.msg='順序還差一點點！點上方排好的卡片可以退回重排，想想看先發生哪一件事？';return false;
+}
+
+function ZfDesk(root,ws){
+  var self=this;this.root=root;this.ws=ws;
+  root.addEventListener('click',function(e){
+    if(root._owner!==self||self.ws.locked)return;
+    var b=e.target.closest('[data-a]');if(!b||!root.contains(b)||b.disabled)return;
+    self.click(b.dataset.a,b.dataset.v);
+  });
+}
+ZfDesk.prototype.st=function(){return this.ws.state();};
+ZfDesk.prototype.load=ZfDesk.prototype.mount=function(){this.root._owner=this;this.render();};
+ZfDesk.prototype.changed=function(){this.render();this.ws.onChange(true);};
+ZfDesk.prototype.click=function(a,v){
+  var st=this.st();if(!st||st.k!=='zf')return;
+  if(st.id==='zf0'){
+    if(a==='zftab'){st.tab=+v;this.changed();return;}
+    if(a==='zfcard'){st.open=st.open||{};if(st.open[v])delete st.open[v];else st.open[v]=1;this.changed();return;}
+    if(a==='zfall'){st.open=st.open||{};var t=st.tab||0;ZF_GUIDE[t].cards.forEach(function(_,i){st.open[t+':'+i]=1;});this.changed();return;}
+    return;
+  }
+  if(a==='again'){var n=zfNew(st.id);st.qids=n.qids;st.i=0;st.w=n.w;st.res=[];st.done=false;this.changed();return;}
+  if(st.done)return;
+  var q=ZF_Q[st.qids[st.i]],w=st.w;
+  if(a==='next'){
+    if(w.s!=='done')return;
+    st.i++;if(st.i>=st.qids.length)st.done=true;else st.w=zfW(st.qids[st.i]);
+    this.changed();return;
+  }
+  if(w.s==='done')return;
+  if(a==='zff'){w.f=+v;this.render();return;}
+  if(a==='zfb'){
+    var f=w.f;if(f<0||f>=w.fill.length)f=0;
+    w.fill[f]=v;w.msg='';
+    /* 自動跳到下一個空白格 */
+    var nx=w.fill.indexOf('');if(nx>=0)w.f=nx;else if(f+1<w.fill.length)w.f=f+1;
+    this.changed();return;
+  }
+  if(a==='zfclr'){
+    if(q.t==='slot'){w.fill=q.ans.map(function(){return '';});w.f=0;}
+    else if(q.t==='trim'){w.off=[];}
+    else if(q.t==='rhyme'){w.sel=[];}
+    else if(q.t==='order'){w.seq=[];}
+    w.msg='';this.changed();return;
+  }
+  if(a==='zfp'){zfCheck(st,+v);this.changed();return;}
+  if(a==='zftr'){var ti=+v,p=w.off.indexOf(ti);if(p>=0)w.off.splice(p,1);else w.off.push(ti);w.msg='';this.changed();return;}
+  if(a==='zfrh'){var p2=w.sel.indexOf(v);if(p2>=0)w.sel.splice(p2,1);else w.sel.push(v);w.msg='';this.changed();return;}
+  if(a==='zfo'){var oi=+v;if(w.seq.indexOf(oi)<0)w.seq.push(oi);w.msg='';this.changed();return;}
+  if(a==='zfor'){var ri2=+v;w.seq.splice(ri2,1);w.msg='';this.changed();return;}
+  if(a==='check'){zfCheck(st);this.changed();return;}
+};
+
+ZfDesk.prototype.render=function(){
+  var root=this.root;if(root._owner!==this)return;var st=this.st();if(!st||st.k!=='zf')return;
+  if(st.id==='zf0'){
+    var cur=st.tab||0,G=ZF_GUIDE[cur],op=st.open||{};
+    var h2='<div class="rm zf-rm"><div class="rm-head"><span class="lv">📖 國語期末重點整理地圖（L7～L12）</span><b class="frhq">先考考自己，再點卡片翻開例句與口訣！</b><button type="button" class="ml-sm" data-a="zfall">全部翻開</button></div>';
+    h2+='<div class="zf-tabs">'+ZF_GUIDE.map(function(g,i){return '<button type="button" class="zf-tab'+(i===cur?' on':'')+'" data-a="zftab" data-v="'+i+'">'+esc(g.tab)+'</button>';}).join('')+'</div>';
+    h2+='<div class="zf-grid">'+G.cards.map(function(c,i){
+      var k=cur+':'+i,isO=!!op[k];
+      return '<div class="zf-card'+(isO?' open':'')+'" data-a="zfcard" data-v="'+k+'">'+
+             '<div class="zf-ctop"><span class="zf-tag">'+esc(c.tag)+'</span><b>'+esc(c.title)+'</b><span class="zf-flip">'+(isO?'🔽 收起例句':'👆 點看例句＆重點')+'</span></div>'+
+             '<div class="zf-crule">'+esc(c.rule)+'</div>'+
+             (isO?'<div class="zf-cex">'+esc(c.ex).replace(/\n/g,'<br>')+'</div>':'')+
+             '</div>';
+    }).join('')+'</div></div>';
+    root.innerHTML=h2;return;
+  }
+  if(st.done){
+    var cl=st.res.filter(function(r){return r.ok;}).length,tot=st.res.length,pct=tot?Math.round(cl*100/tot):100;
+    root.innerHTML='<div class="rm"><div class="rm-done"><div class="big">🎉 複習闖關完成！</div><div style="font-size:22px;margin:6px 0">共完成 <b>'+tot+'</b> 題，一次就答對 <b>'+cl+'</b> 題（正確率 <b>'+pct+'%</b>）</div><button type="button" class="rm-btn go" data-a="again">'+(st.id==='zf5'?'🔁 再抽 15 題繼續練':'🔁 再練一輪')+'</button></div></div>';
+    return;
+  }
+  var q=ZF_Q[st.qids[st.i]],w=st.w,done=w.s==='done',okCnt=st.res.filter(function(r){return r.ok;}).length;
+  var h3='<div class="rm zf-rm"><div class="rm-head"><span class="lv">'+esc(TASK[st.id].title)+'</span><span class="zf-tag">'+esc(q.tag)+'</span><b class="frhq">'+esc(q.ask)+'</b><span class="no">第 '+(st.i+1)+' / '+st.qids.length+' 題・一次對 '+okCnt+'</span></div>';
+  h3+='<div class="zf-main">';
+
+  if(q.t==='slot'){
+    var sent='<div class="zf-sent">';
+    for(var i=0;i<q.segs.length;i++){
+      sent+=esc(q.segs[i]);
+      if(i<q.ans.length){
+        var fv=w.fill[i]||'';
+        sent+='<button type="button" class="zf-slot'+(w.f===i&&!done?' f':'')+(fv?' has':'')+(done?' ok':'')+'" data-a="zff" data-v="'+i+'"'+(done?' disabled':'')+'>'+(fv?esc(fv):'？')+'</button>';
+      }
+    }
+    sent+='</div>';
+    h3+=sent;
+    h3+='<div class="zf-bank-lbl">點下方卡片，放進發光的空格裡：</div><div class="zf-bank">'+
+        q.bank.map(function(b){return '<button type="button" class="zf-tile" data-a="zfb" data-v="'+esc(b)+'"'+(done?' disabled':'')+'>'+esc(b)+'</button>';}).join('')+
+        '</div>';
+  }else if(q.t==='pick'){
+    h3+='<div class="zf-opts">'+q.opts.map(function(op,i){
+      var cls='zf-opt'+(done&&i===q.ans?' ok':'')+(!done&&w.pick===i&&i!==q.ans?' bad':'');
+      return '<button type="button" class="'+cls+'" data-a="zfp" data-v="'+i+'"'+(done?' disabled':'')+'><span class="zf-no">'+(i+1)+'</span><span>'+esc(op)+'</span></button>';
+    }).join('')+'</div>';
+  }else if(q.t==='trim'){
+    h3+='<div class="zf-chips">'+q.chips.map(function(ch,i){
+      var isOff=w.off.indexOf(i)>=0;
+      return '<button type="button" class="zf-chip'+(isOff?' off':'')+(done&&isOff?' ok':'')+'" data-a="zftr" data-v="'+i+'"'+(done?' disabled':'')+'>'+esc(ch)+'</button>';
+    }).join('')+'</div>';
+    var kept=q.chips.filter(function(_,i){return w.off.indexOf(i)<0;}).join('');
+    h3+='<div class="zf-preview"><span>縮短後的句子：</span><b>'+esc(kept||'（全部刪掉了！）')+'</b></div>';
+  }else if(q.t==='rhyme'){
+    h3+='<div class="zf-poem">'+q.lines.map(function(ln){return '<div>'+esc(ln)+'</div>';}).join('')+'</div>';
+    h3+='<div class="zf-bank-lbl">點選 4 個句尾押「ㄧ」韻的字（再點一次可取消）：</div><div class="zf-bank">'+
+        q.words.map(function(wd){
+          var on=w.sel.indexOf(wd)>=0;
+          return '<button type="button" class="zf-tile zf-rw'+(on?' on':'')+(done&&on?' ok':'')+'" data-a="zfrh" data-v="'+esc(wd)+'"'+(done?' disabled':'')+'>'+esc(wd)+'</button>';
+        }).join('')+'</div>';
+  }else{
+    /* order */
+    h3+='<div class="zf-ord-box"><div class="zf-bank-lbl">你的排列順序（點已排好的卡片可退回）：</div><div class="zf-ord-seq">';
+    for(var oi=0;oi<q.items.length;oi++){
+      if(oi<w.seq.length){
+        var idx=w.seq[oi];
+        h3+='<button type="button" class="zf-ord-item placed'+(done?' ok':'')+'" data-a="zfor" data-v="'+oi+'"'+(done?' disabled':'')+'><span class="zf-no">'+(oi+1)+'</span><span>'+esc(q.items[idx])+'</span></button>';
+      }else{
+        h3+='<div class="zf-ord-empty"><span class="zf-no">'+(oi+1)+'</span><span>點下方卡片放入第 '+(oi+1)+' 步</span></div>';
+      }
+    }
+    h3+='</div><div class="zf-bank-lbl" style="margin-top:10px">待排卡片（照順序點點看）：</div><div class="zf-ord-pool">';
+    w.pool.forEach(function(pi){
+      var used=w.seq.indexOf(pi)>=0;
+      h3+='<button type="button" class="zf-ord-item'+(used?' used':'')+'" data-a="zfo" data-v="'+pi+'"'+(used||done?' disabled':'')+'>'+esc(q.items[pi])+'</button>';
+    });
+    h3+='</div></div>';
+  }
+
+  if(w.msg)h3+='<div class="rm-msg zf-msg'+(w.good?' ok':'')+'">'+esc(w.msg)+'</div>';
+  h3+='<div class="zf-act">';
+  if(!done){
+    if(q.t!=='pick')h3+='<button type="button" class="ml-sm" data-a="zfclr">↺ 清除重填</button><button type="button" class="rm-btn" data-a="check">檢查答案</button>';
+  }else{
+    h3+='<button type="button" class="rm-btn go" data-a="next">'+(st.i+1<st.qids.length?'下一題 ▶':'看總成績 ▶')+'</button>';
+  }
+  h3+='</div></div></div>';
+  root.innerHTML=h3;
+};
+
+(function(){var s=document.createElement('style');s.textContent=
+  '.zf-rm{gap:10px!important}.zf-tag{background:#eef4fb;color:#1f5fa6;border:1.5px solid #bdd7f0;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;white-space:nowrap}'+
+  '.zf-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.zf-tab{font:inherit;font-size:17px;font-weight:800;padding:8px 16px;border:2px solid #cbd5e1;border-radius:999px;background:#fff;cursor:pointer}.zf-tab.on{background:#1f6fb8;color:#fff;border-color:#1f6fb8}'+
+  '.zf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;width:100%;max-width:1100px;margin:0 auto}'+
+  '.zf-card{background:#fff;border:2.5px solid #d5e2ee;border-radius:16px;padding:14px 16px;cursor:pointer;transition:border-color .15s,box-shadow .15s}.zf-card:hover{border-color:#1f6fb8;box-shadow:0 3px 12px rgba(31,111,184,.12)}.zf-card.open{border-color:#2b8a3e;background:#fcfffd}'+
+  '.zf-ctop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:19px}.zf-flip{margin-left:auto;font-size:13px;color:#1f6fb8;font-weight:800}'+
+  '.zf-crule{margin-top:8px;font-size:16px;color:#334155;line-height:1.6;font-weight:700}.zf-cex{margin-top:10px;padding:10px 12px;background:#f2f8ff;border-left:4px solid #1f6fb8;border-radius:8px;font-size:16px;color:#1d2b36;line-height:1.7}'+
+  '.zf-main{background:#fff;border-radius:18px;padding:18px 22px;max-width:960px;width:100%;margin:0 auto;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:14px;align-items:center}'+
+  '.zf-sent{font-size:28px;line-height:1.95;color:#1d2b36;font-weight:700;text-align:center;padding:14px 18px;background:#f8fbfe;border:2px solid #d9e7f5;border-radius:16px;width:100%}'+
+  '.zf-slot{display:inline-flex;align-items:center;justify-content:center;min-width:62px;height:48px;padding:0 10px;margin:0 5px;vertical-align:middle;font:inherit;font-size:26px;font-weight:900;color:#1f5fa6;background:#fff;border:3px dashed #7fa7cc;border-radius:12px;cursor:pointer}'+
+  '.zf-slot.f{border-style:solid;border-color:#e07a12;background:#fff8eb;box-shadow:0 0 0 4px rgba(224,122,18,.22)}.zf-slot.has{border-style:solid;border-color:#1f6fb8;background:#eef6ff}.zf-slot.ok{border-color:#2b8a3e;background:#eaf8ef;color:#157a40}'+
+  '.zf-bank-lbl{font-size:16px;font-weight:800;color:#526575;align-self:flex-start}.zf-bank{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}'+
+  '.zf-tile{font:inherit;font-size:26px;font-weight:900;min-width:74px;padding:10px 18px;border:2.5px solid #b8cce0;border-radius:14px;background:#fff;color:#1d2b36;cursor:pointer;box-shadow:0 2px 0 #cbd5e1}.zf-tile:hover:not(:disabled){border-color:#1f6fb8;background:#f0f7ff;transform:translateY(-1px)}.zf-tile.on{border-color:#e07a12;background:#fff3d6;color:#b85800}.zf-tile.ok{border-color:#2b8a3e;background:#eaf8ef;color:#157a40}'+
+  '.zf-opts{display:flex;flex-direction:column;gap:10px;width:100%}.zf-opt{display:flex;align-items:center;gap:12px;font:inherit;font-size:21px;font-weight:700;text-align:left;padding:12px 16px;border:2.5px solid #cbd5e1;border-radius:14px;background:#fff;cursor:pointer}.zf-opt:hover:not(:disabled){border-color:#1f6fb8;background:#f2f8ff}.zf-opt.ok{border-color:#2b8a3e;background:#eaf8ef;color:#157a40}.zf-opt.bad{border-color:#d3392a;background:#fff2f2;color:#b82214}'+
+  '.zf-no{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;background:#1f6fb8;color:#fff;font-size:17px;font-weight:900;flex:none}'+
+  '.zf-chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:14px;background:#f8fbfe;border:2px solid #d9e7f5;border-radius:16px;width:100%}'+
+  '.zf-chip{font:inherit;font-size:24px;font-weight:800;padding:10px 16px;border:2.5px solid #5b8cb8;border-radius:12px;background:#fff;color:#1d2b36;cursor:pointer;transition:all .15s}.zf-chip:hover:not(:disabled){background:#eef6ff}.zf-chip.off{background:#f1f3f5;border-color:#cbd5e1;color:#94a3b8;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#e03131}.zf-chip.ok{border-color:#2b8a3e;background:#eaf8ef}'+
+  '.zf-preview{width:100%;padding:12px 16px;background:#fffdf2;border:2px solid #f0d78c;border-radius:12px;font-size:21px;color:#334155}.zf-preview b{color:#155a9e}'+
+  '.zf-poem{font-size:25px;font-weight:800;line-height:1.85;background:#fffdf6;border:2px solid #ecd9a8;border-radius:16px;padding:14px 28px;text-align:center;letter-spacing:2px}'+
+  '.zf-ord-box{width:100%;display:flex;flex-direction:column;gap:8px}.zf-ord-seq,.zf-ord-pool{display:flex;flex-direction:column;gap:8px;width:100%}'+
+  '.zf-ord-item{display:flex;align-items:center;gap:10px;font:inherit;font-size:19px;font-weight:700;text-align:left;padding:10px 14px;border:2.5px solid #b8cce0;border-radius:12px;background:#fff;cursor:pointer}.zf-ord-item:hover:not(:disabled){border-color:#1f6fb8;background:#f2f8ff}.zf-ord-item.placed{border-color:#1f6fb8;background:#eef6ff}.zf-ord-item.ok{border-color:#2b8a3e;background:#eaf8ef;color:#157a40}.zf-ord-item.used{opacity:.35;cursor:default}'+
+  '.zf-ord-empty{display:flex;align-items:center;gap:10px;padding:10px 14px;border:2px dashed #cbd5e1;border-radius:12px;color:#94a3b8;font-size:17px;font-weight:700}'+
+  '.zf-msg{font-size:18px!important;line-height:1.6!important;width:100%;text-align:left!important;padding:12px 16px!important}.zf-act{display:flex;gap:12px;align-items:center;justify-content:center;width:100%}.zft-q{margin-top:4px;font-size:13px;color:var(--muted)}';
+document.head.appendChild(s);})();
+
 /* ================= 社會・第三單元：班會大冒險（系統帶全班開一次班會）＋班會小練習 ================= */
 TASKS.push(
   {id:'bhm',kind:'bh',unit:'bh',subj:'soc',title:'開班會！',sub:'系統帶全班開一次班會'},
@@ -7153,7 +8226,7 @@ function kmTeacher(o){
 '.km-wait{font-size:28px;margin:auto}';
 var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);})();
 
-var UNITS=[['angleb','角・課本','math'],['angle','角・習作','math'],['areab','面積・課本','math'],['area','面積・習作','math'],['divb','除法・課本','math'],['div','除法・習作','math'],['frac','9 分數・操作體驗','math'],['fracb','9 分數・課本','math'],['fracw','9 分數・習作','math'],['mlb','8-1 毫升','math'],['mlc','8-2 公升與毫升','math'],['mld','8-3 容量加減','math'],['mlw','公升毫升・習作','math'],['zh7','七 淡水小鎮','zh'],['zh8','八 安平古堡參觀記','zh'],['zh9','九 馬太鞍的巴拉告','zh'],['zh10','十 狐狸的故事','zh'],['zh11','十一 巨人的花園','zh'],['zh12','十二 模仿貓','zh'],['zizao','拆字造字','zh'],['bh','班會闖關','soc'],['socb','班級自治・課本','soc'],['socw','班級自治・習作','soc']];
+var UNITS=[['angleb','角・課本','math'],['angle','角・習作','math'],['areab','面積・課本','math'],['area','面積・習作','math'],['divb','除法・課本','math'],['div','除法・習作','math'],['frac','9 分數・操作體驗','math'],['fracb','9 分數・課本','math'],['fracw','9 分數・習作','math'],['mlb','8-1 毫升','math'],['mlc','8-2 公升與毫升','math'],['mld','8-3 容量加減','math'],['mlw','公升毫升・習作','math'],['zhfin','期末複習 L7–12','zh'],['zh7','七 淡水小鎮','zh'],['zh8','八 安平古堡參觀記','zh'],['zh9','九 馬太鞍的巴拉告','zh'],['zh10','十 狐狸的故事','zh'],['zh11','十一 巨人的花園','zh'],['zh12','十二 模仿貓','zh'],['zizao','拆字造字','zh'],['bh','班會闖關','soc'],['socb','班級自治・課本','soc'],['socw','班級自治・習作','soc']];
 var SUBJ=[['zh','國語教室'],['math','數學教室'],['soc','社會教室']];
 function unitSubj(u){for(var i=0;i<UNITS.length;i++)if(UNITS[i][0]===u)return UNITS[i][2];return 'math';}
 function isZhSt(st){return !!st&&st.k==='wb'&&!!TASK[st.id]&&(TASK[st.id].subj==='zh'||!!TASK[st.id].ink);}
@@ -7203,6 +8276,7 @@ function newState(id){
   if(t.kind==='ap')return apNew(id);
   if(t.kind==='fr')return frNew(id);
   if(t.kind==='ml')return mlNew(id);
+  if(t.kind==='zf')return zfNew(id);
   if(t.kind==='wb'){var bx=t.box;var o={k:'wb',id:id,ink:[],copies:[],boards:[],sel:-1,zoom:{z:1,cx:bx[0]+bx[2]/2,cy:bx[1]+bx[3]/2}};if(isAreaUnit(t)){o.tiles=[];o.sheets=[];o.pieces=[];o.paint=[];o.asel=null;}return o;}
   if(t.kind==='acnt'||t.kind==='adot')return {k:t.kind,id:id,qs:genACnt(t.kind==='adot'),i:0,ans:null,res:[],paint:[],pieces:[],done:false};
   if(t.kind==='acmp')return {k:'acmp',id:id,qs:genACmp(),i:0,ans:null,res:[],paint:[],pieces:[],done:false};
@@ -7222,8 +8296,8 @@ function bLen(st,b){if(b&&b.t==='ru')return (b.n||10)*U_WB+2*RU_M;return (b&&b.L
 function wire(st){
   if(st.k==='zi')return ziWire(st);
   if(st.k==='dv')return dvWire(st);
-  if(st.k==='bh'||st.k==='bs'||st.k==='vt'||st.k==='rm'||st.k==='ap'||st.k==='fr'||st.k==='ml'||st.k==='km')return st;
-  if(st.k==='wb'){var w0={k:'wb',id:st.id,ink:st.ink,copies:st.copies,boards:st.boards};if(st.tiles){w0.tiles=st.tiles;w0.sheets=st.sheets;w0.pieces=st.pieces;w0.paint=st.paint;}return w0;}
+  if(st.k==='bh'||st.k==='bs'||st.k==='vt'||st.k==='rm'||st.k==='ap'||st.k==='fr'||st.k==='ml'||st.k==='km'||st.k==='zf')return st;
+  if(st.k==='wb'){var w0={k:'wb',id:st.id,ink:st.ink,copies:st.copies,boards:st.boards};if(st.orig)w0.orig=1;if(st.tiles){w0.tiles=st.tiles;w0.sheets=st.sheets;w0.pieces=st.pieces;w0.paint=st.paint;}return w0;}
   var o={k:st.k,id:st.id,i:st.i,n:st.qs.length,q:st.qs[st.i]||null,ans:st.ans,res:st.res,done:st.done};
   if(st.k==='rao')o.board=st.board;else if(st.k==='cmp')o.B=st.B;else{o.paint=st.paint;o.pieces=st.pieces;}
   return o;
@@ -7279,7 +8353,7 @@ function Scene(svg,opt){
 }
 Scene.prototype.dims=function(){return this.st.k==='wb'?[WB_W,WB_H]:[PR_W,PR_H];};
 Scene.prototype.load=function(st){if(this.anim){this.anim.cancel();this.anim=null;}this.st=st;this.tr=[];this.cut=[];this.justCut=false;this.liftI=-1;this.drawBg();this.drawInk();this.drawDyn();this.view();};
-Scene.prototype.view=function(){if(!this.st||this.st.k==='zi'||this.st.k==='dv'||this.st.k==='bh'||this.st.k==='bs'||this.st.k==='vt'||this.st.k==='rm'||this.st.k==='ap'||this.st.k==='fr'||this.st.k==='ml'||this.st.k==='km')return;
+Scene.prototype.view=function(){if(!this.st||this.st.k==='zi'||this.st.k==='dv'||this.st.k==='bh'||this.st.k==='bs'||this.st.k==='vt'||this.st.k==='rm'||this.st.k==='ap'||this.st.k==='fr'||this.st.k==='ml'||this.st.k==='km'||this.st.k==='zf')return;
   var d=this.dims(),X0=0,Y0=0,W=d[0],H=d[1];
   if(this.st.k==='wb'){var bx=TASK[this.st.id].box;X0=bx[0];Y0=bx[1];W=bx[2];H=bx[3];}
   var x=X0,y=Y0,w=W,hh=H,z=(this.ia&&this.st.zoom)?this.st.zoom:null;
@@ -7290,12 +8364,12 @@ Scene.prototype.view=function(){if(!this.st||this.st.k==='zi'||this.st.k==='dv'|
 Scene.prototype.drawBg=function(){
   var g=this.gBg,st=this.st;clear(g);var d=this.dims();
   if(st.k==='wb'){
-    var t=TASK[st.id],bx=t.box;
+    var t=TASK[st.id],bx=t.box,pg=(st.orig&&t.altPage)?t.altPage:t.page;
     el('rect',{x:-3000,y:-3000,width:WB_W+6000,height:WB_H+6000,class:'s-out'},g);
     el('rect',{x:bx[0],y:bx[1],width:bx[2],height:bx[3],class:'s-paper'},g);
     var cid='clip'+(++CLIPN);var cp=el('clipPath',{id:cid},g);el('rect',{x:bx[0],y:bx[1],width:bx[2],height:bx[3]},cp);
-    if(PAGE_URL[t.page]){var im=el('image',{x:0,y:0,width:WB_W,height:WB_H,'clip-path':'url(#'+cid+')'},g);im.setAttribute('href',PAGE_URL[t.page]);}
-    else{var wt=el('text',{x:bx[0]+bx[2]/2,y:bx[1]+bx[3]/2,class:'s-wait'},g);wt.textContent='習作頁面下載中…（要先連上老師）';if(window.needPage)window.needPage(t.page);}
+    if(PAGE_URL[pg]){var im=el('image',{x:0,y:0,width:WB_W,height:WB_H,'clip-path':'url(#'+cid+')'},g);im.setAttribute('href',PAGE_URL[pg]);}
+    else{var wt=el('text',{x:bx[0]+bx[2]/2,y:bx[1]+bx[3]/2,class:'s-wait'},g);wt.textContent='課本／習作頁面下載中…（要先連上老師）';if(window.needPage)window.needPage(pg);}
     return;
   }
   if(AREA_KINDS[st.k]){this.drawAreaBg(g);return;}
@@ -7794,8 +8868,8 @@ Workspace.prototype.state=function(){return this.states[this.id];};
 Workspace.prototype.setTask=function(id){
   if(!TASK[id])return;this.id=id;var st=this.states[id];
   if(!st||st.k!==TASK[id].kind||(st.k==='wb'&&!st.boards)||(isAreaUnit(TASK[id])&&!st.pieces)){st=this.states[id]=newState(id);}
-  var isZi=st.k==='zi',isDv=st.k==='dv',isBh=st.k==='bh'||st.k==='bs'||st.k==='vt'||st.k==='rm'||st.k==='ap'||st.k==='fr'||st.k==='ml'||st.k==='km';this.wsEl.hidden=isZi||isDv||isBh;this.ziEl.hidden=!isZi;this.dvEl.hidden=!isDv;this.bhEl.hidden=!isBh;
-  if(isBh){this.ansEl.innerHTML='';this.nextBtn=null;this.ansBtns={};this.numDisp=null;var D=st.k==='bh'?(this.bh||(this.bh=new BhMeet(this.bhEl,this))):st.k==='vt'?(this.vt||(this.vt=new VtDesk(this.bhEl,this))):st.k==='rm'?(this.rm||(this.rm=new RmDesk(this.bhEl,this))):st.k==='ap'?(this.ap||(this.ap=new ApDesk(this.bhEl,this))):st.k==='fr'?(this.fr||(this.fr=new FrDesk(this.bhEl,this))):st.k==='ml'?(this.ml||(this.ml=new MlDesk(this.bhEl,this))):st.k==='km'?(this.km||(this.km=new KmMeet(this.bhEl,this))):(this.bs||(this.bs=new BhSort(this.bhEl,this)));D.mount();this.onChange(true);return;}
+  var isZi=st.k==='zi',isDv=st.k==='dv',isBh=st.k==='bh'||st.k==='bs'||st.k==='vt'||st.k==='rm'||st.k==='ap'||st.k==='fr'||st.k==='ml'||st.k==='km'||st.k==='zf';this.wsEl.hidden=isZi||isDv||isBh;this.ziEl.hidden=!isZi;this.dvEl.hidden=!isDv;this.bhEl.hidden=!isBh;
+  if(isBh){this.ansEl.innerHTML='';this.nextBtn=null;this.ansBtns={};this.numDisp=null;var D=st.k==='bh'?(this.bh||(this.bh=new BhMeet(this.bhEl,this))):st.k==='vt'?(this.vt||(this.vt=new VtDesk(this.bhEl,this))):st.k==='rm'?(this.rm||(this.rm=new RmDesk(this.bhEl,this))):st.k==='ap'?(this.ap||(this.ap=new ApDesk(this.bhEl,this))):st.k==='fr'?(this.fr||(this.fr=new FrDesk(this.bhEl,this))):st.k==='ml'?(this.ml||(this.ml=new MlDesk(this.bhEl,this))):st.k==='km'?(this.km||(this.km=new KmMeet(this.bhEl,this))):st.k==='zf'?(this.zf||(this.zf=new ZfDesk(this.bhEl,this))):(this.bs||(this.bs=new BhSort(this.bhEl,this)));D.mount();this.onChange(true);return;}
   if(isDv){this.ansEl.innerHTML='';this.nextBtn=null;this.ansBtns={};this.numDisp=null;if(!this.dv)this.dv=new DivDesk(this.dvEl,this);this.dv.load();this.onChange(true);return;}
   if(isZi){this.ansEl.innerHTML='';this.nextBtn=null;this.ansBtns={};this.numDisp=null;if(!this.zi)this.zi=new ZiDesk(this.ziEl,this);this.zi.load(st);this.onChange(true);return;}
   this.scene.mode=(TASK[id].subj==='zh'||TASK[id].ink)?'pen':'move';this.scene.load(st);this.buildTools();this.buildAns();this.syncTools();this.onChange(true);
@@ -7820,6 +8894,11 @@ Workspace.prototype.buildTools=function(){
   function sep(){T.appendChild(h('div',{class:'sep'}));}
   function cap(t){T.appendChild(h('div',{class:'cap'},t));}
   function row(a,b){var r=h('div',{class:'row2'});r.appendChild(a);r.appendChild(b);T.appendChild(r);}
+  if(st.k==='wb'&&TASK[st.id].altPage){
+    cap('單位顯示');
+    btn(st.orig?'🖼️ 切回圖片單位':'📄 看原版文字',function(){sc.st.orig=!sc.st.orig;sc.drawBg();sc.changed(true);self.syncTools();},'','altpg');
+    sep();
+  }
   if(isAreaSt(st)){this.buildAreaTools(btn,sep,cap,row,mk);return;}
   if(isZhSt(st)){
     function md(m){sc.mode=m;sc.tr=[];sc.drawDyn();self.syncTools();}
@@ -7895,6 +8974,7 @@ Workspace.prototype.syncTools=function(){
   this.tools.querySelectorAll('[data-k]').forEach(function(b){var k=b.dataset.k;b.classList.toggle('on',k===sc.mode);});
   this.tools.querySelectorAll('.sw button').forEach(function(b){var m=b.dataset.m||'pen';b.classList.toggle('on',sc.mode===m&&b.dataset.c===(m==='hl'?sc.hlColor:sc.penColor));});
   var t='',ok2=this.tools.querySelector('[data-k="cutok"]');if(ok2)ok2.disabled=sc.cut.length<3;
+  var ab2=this.tools.querySelector('[data-k="altpg"]');if(ab2&&st&&st.k==='wb'){ab2.textContent=st.orig?'🖼️ 切回圖片單位':'📄 看原版文字';ab2.classList.toggle('on',!st.orig);}
   if(sc.mode==='erase')t='橡皮擦：點一下要擦掉的東西，只會擦掉那一個（筆跡、描的角、三角板、直尺、方瓦、平方公分板、剪下來的圖形、塗的格子）。按住拖過筆跡也可以擦。';
   else if(isAreaSt(st)){
     if(sc.mode==='pen')t='畫筆：直接在習作上作答';
@@ -7960,6 +9040,7 @@ function summary(st){
   if(st.k==='ap')return apSummary(st);
   if(st.k==='fr')return frSummary(st);
   if(st.k==='ml')return mlSummary(st);
+  if(st.k==='zf')return zfSummary(st);
   if(st.k==='zi')return '拆「'+esc(st.cur||'')+'」・送出 '+((st.subs||[]).length)+' 個';
   if(st.k==='wb'&&st.tiles){var c=areaCounts(st);return '方瓦 '+c.tiles+'・塗 '+c.paint+' 格・剪 '+c.pieces+' 片・筆 '+((st.ink||[]).length)+' 條';}
   if(isZhSt(st)){var hc=(st.ink||[]).filter(function(k){return k.h;}).length;return '筆跡 '+((st.ink||[]).length-hc)+' 條・螢光筆 '+hc+' 條';}
@@ -8014,7 +9095,18 @@ function StudentApp(){
     wait.querySelector('.rejoin').addEventListener('click',function(){location.reload();});
     var freeze=h('div',{class:'overlay'},'<div class="big">請看老師</div><div class="small">先把手離開鍵盤和觸控板</div>');freeze.hidden=true;
     document.body.appendChild(wait);document.body.appendChild(freeze);
-    function setTask(id){if(!TASK[id])return;if(ws.id!==id)ws.setTask(id);ttl.textContent=TASK[id].title+'　'+TASK[id].sub;wait.hidden=true;syncPick();}
+    function setTask(id){
+      if(!TASK[id]){
+        wait.hidden=false;
+        wait.querySelector('.big').textContent='網頁還是舊版本！';
+        wait.querySelector('.small').textContent='請點下方按鈕重新整理；若重整後還是一樣，請告訴老師「學生網站還沒更新上線」。';
+        var rb=wait.querySelector('.rejoin');
+        rb.textContent='🔄 重新整理最新版網頁';
+        rb.onclick=function(){location.replace(location.pathname+'?v='+Date.now()+location.hash);};
+        return;
+      }
+      if(ws.id!==id)ws.setTask(id);ttl.textContent=TASK[id].title+'　'+TASK[id].sub;wait.hidden=true;syncPick();
+    }
     /* 個別頁面：老師限定這個孩子可以翻的頁 */
     function setPick(pk){var key=pk?pk.join(','):'';if(key!==pickKey){pickKey=key;picksEl.innerHTML='';picksEl.hidden=!pk;
       if(pk){picksEl.appendChild(h('span',{class:'pl'},'可以翻的頁：'));pk.forEach(function(id){var b=h('button',{type:'button',title:TASK[id].sub},esc(TASK[id].title));b.dataset.id=id;b.addEventListener('click',function(){if(ws.locked)return;setTask(id);});picksEl.appendChild(b);});}}
@@ -8049,7 +9141,7 @@ function StudentApp(){
       if(rcBuf.p[i]==null){rcBuf.p[i]=d.d;rcBuf.got++;}if(rcBuf.got<rcBuf.n)return;
       var s2=null;try{s2=JSON.parse(rcBuf.p.join(''));}catch(e){}rcBuf=null;rcV=v;
       var cur=states[ws.id];if(!s2||s2.id!==ws.id||!cur||s2.k!==cur.k)return;
-      states[s2.id]=s2;if(s2.k==='dv'){if(ws.dv)ws.dv.load();}else if(s2.k==='bs'){if(ws.bs)ws.bs.load();}else if(s2.k==='vt'){if(ws.vt)ws.vt.load();}else if(s2.k==='rm'){if(ws.rm)ws.rm.load();}else if(s2.k==='ap'){if(ws.ap)ws.ap.load();}else if(s2.k==='fr'){if(ws.fr)ws.fr.load();}else if(s2.k==='ml'){if(ws.ml)ws.ml.load();}else{ws.scene.load(s2);ws.updateAns();ws.updateCount();}dirty=true;lsSet(skey,states);
+      states[s2.id]=s2;if(s2.k==='dv'){if(ws.dv)ws.dv.load();}else if(s2.k==='bs'){if(ws.bs)ws.bs.load();}else if(s2.k==='vt'){if(ws.vt)ws.vt.load();}else if(s2.k==='rm'){if(ws.rm)ws.rm.load();}else if(s2.k==='ap'){if(ws.ap)ws.ap.load();}else if(s2.k==='fr'){if(ws.fr)ws.fr.load();}else if(s2.k==='ml'){if(ws.ml)ws.ml.load();}else if(s2.k==='zf'){if(ws.zf)ws.zf.load();}else{ws.scene.load(s2);ws.updateAns();ws.updateCount();}dirty=true;lsSet(skey,states);
     }
     function lightG(){var t=ws&&ws.id&&TASK[ws.id];if(t&&t.subj==='zh')return '做得好！拿出國語課本，自己做做看。';if(t&&t.subj==='soc')return '做得好！拿出社會習作，自己做做看。';if(t&&/angle/.test(t.unit||''))return '做得好！拿出習作，用真的三角板做做看。';return '做得好！拿出習作，自己做做看。';}
     function setLight(l){light.hidden=!l;light.className='light '+(l||'');lt.textContent=l==='g'?lightG():l==='r'?'請帶著 Chromebook 到老師那裡。':'';}
@@ -8094,7 +9186,7 @@ function StudentApp(){
     function newPeer(){
       try{if(peer)peer.destroy();}catch(e){}
       var p=new Peer({debug:0});peer=p;
-      p.on('open',function(){if(peer!==p)return;if(!p._jiao){p._jiao=1;p.socket.on('message',onMsg);}if(!linked())setNet('','找老師中…');lastSend=Date.now();tx({t:'hello',seat:seat});});
+      p.on('open',function(){if(peer!==p)return;if(!p._jiao){p._jiao=1;p.socket.on('message',onMsg);}if(!linked())setNet('','找老師中…');lastSend=Date.now();tx({t:'hello',seat:seat,bv:BUILD_VER});});
       p.on('disconnected',function(){if(peer!==p)return;setNet('','重新連線中…');setTimeout(function(){if(peer!==p)return;try{p.reconnect();}catch(e){newPeer();}},1500);});
       p.on('error',function(err){
         if(peer!==p)return;
@@ -8104,7 +9196,7 @@ function StudentApp(){
     }
     /* workbook page images come from the teacher in small pieces */
     var imgBuf={},imgReqT={},lastChunk=0;
-    function curPage(){var t=ws.id&&TASK[ws.id];return t&&t.page;}
+    function curPage(){var t=ws.id&&TASK[ws.id],st=ws.state();return t&&((st&&st.orig&&t.altPage)?t.altPage:t.page);}
     function requestPage(pg){
       if(PAGE_URL[pg]||!linked())return;var now=Date.now();if(imgReqT[pg]&&now-imgReqT[pg]<6000)return;imgReqT[pg]=now;
       var b=imgBuf[pg],miss=null;if(b){miss=[];for(var i=0;i<b.n;i++)if(b.parts[i]==null)miss.push(i);}
@@ -8129,9 +9221,9 @@ function StudentApp(){
     setInterval(function(){
       var now=Date.now(),L=linked();
       if(wasLinked&&!L)setNet('','和老師斷線，重新連線中…');wasLinked=L;
-      if(!L){if(now-lastSend>3000){lastSend=now;tx({t:'hello',seat:seat});}return;}
+      if(!L){if(now-lastSend>3000){lastSend=now;tx({t:'hello',seat:seat,bv:BUILD_VER});}return;}
       if(!ws.id)return;
-      if((dirty&&now-lastSend>350)||now-lastSend>4000){dirty=false;lastSend=now;tx({t:'st',seat:seat,tv:lastTv,st:fitWire(ws.state())});}
+      if((dirty&&now-lastSend>350)||now-lastSend>4000){dirty=false;lastSend=now;tx({t:'st',seat:seat,tv:lastTv,bv:BUILD_VER,st:fitWire(ws.state())});}
     },150);
     setInterval(function(){dropLost(peer);},5000);
     newPeer();
@@ -8157,7 +9249,7 @@ function TeacherApp(){
   function tFor(n){var I=assignedPages(n);return I?I.c:task;}
   function nIndiv(){return Object.keys(indiv).filter(function(k){return !indiv[k].away;}).length;}
   root.innerHTML=
-    '<div class="t-head"><h1>301線上教室・老師</h1><div class="code">班級代碼 <b class="codev"></b></div><button class="btn showqr" type="button">學生 QR code</button><span class="net">連線中…</span>'+
+    '<div class="t-head"><h1>301線上教室・老師</h1><div class="code">班級代碼 <b class="codev"></b></div><button class="btn showqr" type="button">學生 QR code</button><span class="net">連線中…</span><span class="verwarn" hidden style="background:#d3392a;color:#fff;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:800"></span>'+
     '<span style="flex-basis:100%;height:0"></span>'+
     '<button class="btn vgrid on" type="button">全班畫面</button><button class="btn vdemo" type="button">老師示範（投影）</button><button class="btn frz" type="button">全班看老師</button><button class="btn clrall" type="button">清除全部燈號</button><button class="btn zibtn" type="button">造字審核<b class="zin">0</b></button><button class="btn indall" type="button" hidden></button><button class="btn recbtn" type="button">⏺ 錄影</button><span class="recst"></span></div>'+
     '<div class="t-tasks"><span class="lead">派題：</span></div>'+
@@ -8208,12 +9300,12 @@ function TeacherApp(){
     t.classList.toggle('lg-g',s.light==='g');t.classList.toggle('lg-r',s.light==='r');
     t.querySelector('.gbtn').classList.toggle('on',s.light==='g');t.querySelector('.rbtn').classList.toggle('on',s.light==='r');
     var off=t.querySelector('.off');off.hidden=!!s.st&&on;off.textContent=s.st?'連線中斷':'還沒連線';
-    var isZi=!!s.st&&s.st.k==='zi',isDv=!!s.st&&s.st.k==='dv',isBh=!!s.st&&(s.st.k==='bh'||s.st.k==='bs'||s.st.k==='vt'||s.st.k==='rm'||s.st.k==='ap'||s.st.k==='fr'||s.st.k==='ml'||s.st.k==='km');s.tz.hidden=!(isZi||isDv||isBh);s.tz.classList.toggle('dvbox',isDv);s.tz.classList.toggle('bhbox',isBh);s.scene.svg.style.visibility=(isZi||isDv||isBh)?'hidden':'';
+    var isZi=!!s.st&&s.st.k==='zi',isDv=!!s.st&&s.st.k==='dv',isBh=!!s.st&&(s.st.k==='bh'||s.st.k==='bs'||s.st.k==='vt'||s.st.k==='rm'||s.st.k==='ap'||s.st.k==='fr'||s.st.k==='ml'||s.st.k==='km'||s.st.k==='zf');s.tz.hidden=!(isZi||isDv||isBh);s.tz.classList.toggle('dvbox',isDv);s.tz.classList.toggle('bhbox',isBh);s.scene.svg.style.visibility=(isZi||isDv||isBh)?'hidden':'';
     var I=assignedPages(n),ind=t.querySelector('.ind');t.classList.toggle('indv',!!I);ind.hidden=!I&&!s.ctl;ind.classList.toggle('rc',!!s.ctl);ind.textContent=s.ctl?'老師操作中':I?((I.away?'別的教室・':'個別 ')+I.p.length+' 頁'):'';ind.classList.toggle('away',!!(I&&I.away)&&!s.ctl);t.classList.toggle('away',!!(I&&I.away));
     if(n!==8)t.querySelector('.pbtn2').hidden=isVtQuiz(task);
     var sum='';if(s.st){sum=isZi?Z.summary(n,s.st):summary(s.st);var tg=tFor(n);if(s.st.id!==tg)sum='<span class="warn">還在 '+esc(TASK[s.st.id]?TASK[s.st.id].title:'')+'</span>・'+sum;else if(I)sum='<b>'+esc(TASK[tg].title)+'</b>・'+sum;}
     t.querySelector('.tile-sum').innerHTML=sum;t.querySelector('.dots').innerHTML=dotsHTML(s.st);
-    if(s.dirty&&s.st){if(isZi)ziTile(s.tz,s.st);else if(isDv)dvTile(s.tz,s.st);else if(isBh){if(s.st.k==='bh')bhTile(s.tz,s.st,false,n);else if(s.st.k==='km')kmTile(s.tz,s.st,false,n);else if(s.st.k==='vt')vtTile(s.tz,s.st,false);else if(s.st.k==='rm')rmTile(s.tz,s.st,false);else if(s.st.k==='ap')apTile(s.tz,s.st,false);else if(s.st.k==='fr')frTile(s.tz,s.st,false);else if(s.st.k==='ml')mlTile(s.tz,s.st,false);else bsTile(s.tz,s.st,false);}else try{s.scene.load(s.st);}catch(e){}s.dirty=false;}
+    if(s.dirty&&s.st){if(isZi)ziTile(s.tz,s.st);else if(isDv)dvTile(s.tz,s.st);else if(isBh){if(s.st.k==='bh')bhTile(s.tz,s.st,false,n);else if(s.st.k==='km')kmTile(s.tz,s.st,false,n);else if(s.st.k==='vt')vtTile(s.tz,s.st,false);else if(s.st.k==='rm')rmTile(s.tz,s.st,false);else if(s.st.k==='ap')apTile(s.tz,s.st,false);else if(s.st.k==='fr')frTile(s.tz,s.st,false);else if(s.st.k==='ml')mlTile(s.tz,s.st,false);else if(s.st.k==='zf')zfTile(s.tz,s.st,false);else bsTile(s.tz,s.st,false);}else try{s.scene.load(s.st);}catch(e){}s.dirty=false;}
   }
   function renderAllTiles(){for(var n in seats)renderTile(+n);}
   /* modal */
@@ -8243,8 +9335,8 @@ function TeacherApp(){
     var rb=modal.querySelector('.rcbtn');rb.hidden=n===8||!s.st||s.st.k==='zi'||s.st.k==='bh'||s.st.k==='km';rb.classList.toggle('on',!!(c&&c.ok));rb.classList.toggle('wait',!!(c&&!c.ok));rb.textContent=!c?'✋ 我來操作':c.ok?'👉 換他自己做':'等 '+n+' 號的畫面傳過來…（按這裡取消）';
     modal.querySelector('.pbtn').hidden=n===8||isVtQuiz(task);
     var mp=modal.querySelector('.mpages'),key=I?I.p.join(',')+'|'+I.c:'';if(key!==mpKey||full){mpKey=key;mp.innerHTML='';mp.hidden=!I;if(I){mp.appendChild(h('span',{class:'pl'},'可以翻的頁（點了就幫他換頁）：'));I.p.forEach(function(id){var b=h('button',{type:'button'},esc(TASK[id].title));b.classList.toggle('on',id===I.c);b.addEventListener('click',function(){rcGoPage(n,id);});mp.appendChild(b);});}}
-    var dvm=!!s.st&&(s.st.k==='dv'||s.st.k==='bh'||s.st.k==='bs'||s.st.k==='vt'||s.st.k==='rm'||s.st.k==='ap'||s.st.k==='fr'||s.st.k==='ml'||s.st.k==='km');mdv.hidden=!dvm||!!(c&&c.ok);if(!(c&&c.ok))mstage.hidden=dvm;
-    if(c&&c.ok)return;if(s.st&&(full||s.mdirty)){if(dvm){if(s.st.k==='bh')bhTile(mdv,s.st,true,n);else if(s.st.k==='km')kmTile(mdv,s.st,true,n);else if(s.st.k==='bs')bsTile(mdv,s.st,true);else if(s.st.k==='vt')vtTile(mdv,s.st,true);else if(s.st.k==='rm')rmTile(mdv,s.st,true);else if(s.st.k==='ap')apTile(mdv,s.st,true);else if(s.st.k==='fr')frTile(mdv,s.st,true);else if(s.st.k==='ml')mlTile(mdv,s.st,true);else dvTile(mdv,s.st,true);}else try{mScene.load(s.st);}catch(e){}s.mdirty=false;}}
+    var dvm=!!s.st&&(s.st.k==='dv'||s.st.k==='bh'||s.st.k==='bs'||s.st.k==='vt'||s.st.k==='rm'||s.st.k==='ap'||s.st.k==='fr'||s.st.k==='ml'||s.st.k==='km'||s.st.k==='zf');mdv.hidden=!dvm||!!(c&&c.ok);if(!(c&&c.ok))mstage.hidden=dvm;
+    if(c&&c.ok)return;if(s.st&&(full||s.mdirty)){if(dvm){if(s.st.k==='bh')bhTile(mdv,s.st,true,n);else if(s.st.k==='km')kmTile(mdv,s.st,true,n);else if(s.st.k==='bs')bsTile(mdv,s.st,true);else if(s.st.k==='vt')vtTile(mdv,s.st,true);else if(s.st.k==='rm')rmTile(mdv,s.st,true);else if(s.st.k==='ap')apTile(mdv,s.st,true);else if(s.st.k==='fr')frTile(mdv,s.st,true);else if(s.st.k==='ml')mlTile(mdv,s.st,true);else if(s.st.k==='zf')zfTile(mdv,s.st,true);else dvTile(mdv,s.st,true);}else try{mScene.load(s.st);}catch(e){}s.mdirty=false;}}
   /* 選頁面：讓孩子各自訂正 */
   var pp=h('div',{class:'pp'});pp.hidden=true;
   pp.innerHTML='<div class="pp-card"><header>選頁面：讓孩子各自訂正</header><div class="pp-body"><div class="pp-row ppseats"></div><div class="pp-row ppsubj"></div><div class="pplist"></div><label class="pp-away"><input type="checkbox" class="ppawayc"> 在別的教室（例如學習教室）：不受「全班看老師」影響，按「全部回到全班」也不會被拉回來</label></div><footer><span class="sp"></span><button class="btn ppoff" type="button">取消個別（回到全班）</button><button class="btn ppcancel" type="button">關閉</button><button class="btn ppok" type="button">設定</button></footer></div>';
@@ -8299,12 +9391,16 @@ function TeacherApp(){
   qrBox.querySelector('.qrsave').addEventListener('click',function(){lsSet('jiao.t.surl',qrBox.querySelector('.qrin').value.trim());showQR();});
   /* network */
   var peer=null,tries=0;
-  function sendCmd(n){var s=seats[n];if(!s.pid)return;var I=assignedPages(n);relay(peer,s.pid,{t:'cmd',rec:n===8?(recId||null):undefined,task:I?I.c:task,vr:isVtQuiz(task)?quizRun:undefined,pick:I?I.p:undefined,tv:I?I.tv:undefined,ctl:s.ctl?{k:s.ctl.k,id:s.ctl.id,ok:s.ctl.ok}:undefined,freeze:(n===8||(I&&I.away))?false:freeze,light:n===8?null:(s.light||null),zi:Z?Z.cmdFor(n):undefined,zr:Z?Z.roundFor(task):null,zw:(n===8&&Z)?Z.wallFor(task):undefined,bh:BT?BT.cmdFor(n,I?I.c:task):undefined,km:KT?KT.cmdFor(n,I?I.c:task):undefined});s.zt=Date.now();}
+  function sendCmd(n){var s=seats[n];if(!s.pid)return;var I=assignedPages(n);relay(peer,s.pid,{t:'cmd',bv:BUILD_VER,rec:n===8?(recId||null):undefined,task:I?I.c:task,vr:isVtQuiz(task)?quizRun:undefined,pick:I?I.p:undefined,tv:I?I.tv:undefined,ctl:s.ctl?{k:s.ctl.k,id:s.ctl.id,ok:s.ctl.ok}:undefined,freeze:(n===8||(I&&I.away))?false:freeze,light:n===8?null:(s.light||null),zi:Z?Z.cmdFor(n):undefined,zr:Z?Z.roundFor(task):null,zw:(n===8&&Z)?Z.wallFor(task):undefined,bh:BT?BT.cmdFor(n,I?I.c:task):undefined,km:KT?KT.cmdFor(n,I?I.c:task):undefined});s.zt=Date.now();}
   function broadcast(){for(var n in seats)sendCmd(+n);}
+  function checkVerWarn(){
+    var old=0;for(var k in seats){var s=seats[k];if(online(s)&&s.bv&&s.bv!==BUILD_VER)old++;}
+    var vw=$('.verwarn');if(vw){vw.hidden=!old;if(old)vw.textContent='⚠️ 有 '+old+' 位學生是舊版網頁（請確認網站已上線，或請學生重整）';}
+  }
   function onMsg(m){
     if(!m||!m.src||!m.payload||typeof m.payload.jiao!=='object')return;
     var d=m.payload.jiao;if(!d)return;var n=parseInt(d.seat,10);if(!(n>=1&&n<=8))return;var s=seats[n];
-    var fresh=s.pid!==m.src||!online(s);s.pid=m.src;s.last=Date.now();
+    var fresh=s.pid!==m.src||!online(s);s.pid=m.src;s.last=Date.now();if(d.bv)s.bv=d.bv;else if(d.t==='hello'||d.t==='st')s.bv='old';checkVerWarn();
     if(d.t==='hello'||fresh)sendCmd(n);
     if(d.t==='img?')queueImg(m.src,String(d.page),Array.isArray(d.miss)?d.miss:null);
     if(d.t==='rec'&&n===8&&typeof d.s==='string'){rec8=d.s;recLabel();}
