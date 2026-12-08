@@ -295,7 +295,7 @@ var PAGES={};
 var LITE=true;
 var STUDENT_URL='https://alanhuangz.github.io/jiao-classroom/';
 var PAGE_IDS=["59","60","61","62","63","66","67","69","70","71","72","73","74","75","76","77","78","79","80","81","82","83","84","85","86","87","89","90","91","92","93","94","95","96","97","98","99","100","101","103","104","105","106","107","108","109","110","111","112","113","b86","b87","b88","b89","b90","b91","b92","b93","b94","b95","b96","b97","b76","b77","b78","b79","b80","b81","b82","b83","z76","z77","z78","z79","z80","z81","z82","z83","z84","z85","z86","z87","z88","z89","z90","z91","z92","z93","z94","z95","z96","z97","z98","z99","z108","z109","z110","z111","z112","z113","z114","z115","z116","z117","z118","z119","z120","z121","z122","z123","z124","z125","z126","z127","z128","z129","z130","z131","b98","b99","b100","b101","b102","b103","b104","b105","b106","b107","b108","b109","b110","b111","s68","s69","s70","s71","s72","s73","s74","s75","s76","s77","s78","sw18","sw19","sw20","sw21","b112","b113","b114","b115","b116","b117","b118","b119","b120","b121","b122","b123","b124","b125","b126","b127","b128","b129","b130","b131","b132","b133","b134","b135","b136","b137","b138","b139","bp126","bp127","bp128","bp129","bp130","bp131","bp132","bp133","bp134","bp135","bp136","bp137","bp138","bp139","wp103","wp104","wp105","wp106","wp107","wp108","wp109","wp110","wp111","wp112","wp113"];
-var BUILD_VER='20261208-141856';
+var BUILD_VER='20261208-142703';
 var PREFIX='jiao3-wk-';
 var CLASS_CODE='0301';
 var ROSTER={};
@@ -8311,24 +8311,70 @@ MrDesk.prototype.renderPalette=function(){
   list.innerHTML='';
   MR_PARTS.filter(function(p){return p.cat===self.cat;}).forEach(function(m){
     var used=mrCountUsed(B.parts,m.lim),max=lim[m.lim]||99,left=Math.max(0,max-used);
-    var b=h('button',{class:'mr-pbtn'+(left<=0?' out':''),type:'button',draggable:left>0&&self.canEdit()?'true':'false',title:m.desc},
+    var b=h('button',{class:'mr-pbtn'+(left<=0?' out':''),type:'button',title:m.desc},
       '<span class="mr-pico">'+mrPartIcon(m.t)+'</span>'+
       '<span class="mr-pname">'+esc(m.n)+'</span>'+
       '<span class="mr-pcnt">'+(left<=0?'用完了':('剩 '+left+'/'+max))+'</span>');
     b.disabled=left<=0||!self.canEdit();
-    b.ondragstart=function(e){e.dataTransfer.setData('text/mr-part',m.t);};
-    b.onclick=function(){
+    // 統一 Pointer 拖曳＋單點放置（滑鼠、Chromebook 觸控板、觸控螢幕全都流暢支援！）
+    b.addEventListener('pointerdown',function(e){
+      if(e.button&&e.button!==0)return;
       if(!self.canEdit()||left<=0)return;
-      if(m.t==='pin'){
-        // 智慧放圖釘：自動對齊釘在未固定好的紙管頭尾！
-        var sp=mrSuggestPinSpot(B.parts,self.selId,B.cfg);
-        self.sendAct({a:'add',tp:'pin',x:sp.x,y:sp.y,ang:sp.ang,o:0});
-        return;
+      e.preventDefault();
+      var sx=e.clientX,sy=e.clientY,moved=false,ghost=null;
+      function onMove(ev){
+        if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>8){
+          moved=true;
+          ghost=h('div',{class:'mr-ghost'},'<span class="mr-pico">'+mrPartIcon(m.t)+'</span><b>'+esc(m.n)+'</b>');
+          document.body.appendChild(ghost);
+        }
+        if(ghost){
+          ghost.style.left=ev.clientX+'px';
+          ghost.style.top=ev.clientY+'px';
+          var cr=self.cv.getBoundingClientRect();
+          var over=ev.clientX>=cr.left&&ev.clientX<=cr.right&&ev.clientY>=cr.top&&ev.clientY<=cr.bottom;
+          ghost.classList.toggle('over',over);
+        }
       }
-      var jx=(Math.random()-0.5)*16,jy=(Math.random()-0.5)*12;
-      var x=Math.round((B.cfg.w/2+jx)*2)/2,y=Math.round((B.cfg.h/2+jy)*2)/2;
-      self.sendAct({a:'add',tp:m.t,x:x,y:y,ang:(m.t==='tube'||m.t==='hole'||m.t==='ramp')?15:0,o:m.defOpt});
-    };
+      function onUp(ev){
+        window.removeEventListener('pointermove',onMove);
+        window.removeEventListener('pointerup',onUp);
+        window.removeEventListener('pointercancel',onUp);
+        if(ghost){ghost.remove();ghost=null;}
+        if(!self.canEdit())return;
+        var curB=self.getBoard();
+        if(moved){
+          var cr=self.cv.getBoundingClientRect();
+          if(ev.clientX>=cr.left&&ev.clientX<=cr.right&&ev.clientY>=cr.top&&ev.clientY<=cr.bottom){
+            var w=self.clientToWorld(ev.clientX,ev.clientY);
+            var x=Math.max(6,Math.min(curB.cfg.w-6,Math.round(w.x*2)/2));
+            var y=Math.max(6,Math.min(curB.cfg.h-6,Math.round(w.y*2)/2));
+            var ang=(m.t==='tube'||m.t==='hole'||m.t==='ramp')?15:0;
+            if(m.t==='pin'){
+              var psn=mrSnapPinToTube(x,y,curB.parts);
+              if(psn){x=psn.x;y=psn.y;ang=psn.ang;}
+            }else if(mrNeedsPins(m.t)&&self.portSnap){
+              var sn=self.snapTubePort({id:-1,t:m.t,o:m.defOpt},x,y,ang,curB.parts);
+              x=Math.round(sn.x*10)/10;y=Math.round(sn.y*10)/10;
+            }
+            self.sendAct({a:'add',tp:m.t,x:x,y:y,ang:ang,o:m.defOpt});
+          }
+          return;
+        }
+        // 沒拖曳（單點一下）：直接加入畫布（圖釘自動釘到未固定的紙管！）
+        if(m.t==='pin'){
+          var sp=mrSuggestPinSpot(curB.parts,self.selId,curB.cfg);
+          self.sendAct({a:'add',tp:'pin',x:sp.x,y:sp.y,ang:sp.ang,o:0});
+          return;
+        }
+        var jx=(Math.random()-0.5)*16,jy=(Math.random()-0.5)*12;
+        var x2=Math.round((curB.cfg.w/2+jx)*2)/2,y2=Math.round((curB.cfg.h/2+jy)*2)/2;
+        self.sendAct({a:'add',tp:m.t,x:x2,y:y2,ang:(m.t==='tube'||m.t==='hole'||m.t==='ramp')?15:0,o:m.defOpt});
+      }
+      window.addEventListener('pointermove',onMove);
+      window.addEventListener('pointerup',onUp);
+      window.addEventListener('pointercancel',onUp);
+    });
     list.appendChild(b);
   });
 };
@@ -8781,7 +8827,9 @@ function mrTile(el,st,big,seat){
   '.mr-tabs{display:flex;gap:4px}.mr-tab{flex:1;cursor:pointer;padding:6px 4px;border-radius:8px;border:2px solid #CBB89A;background:#FAF4E8;font:700 14px "Microsoft JhengHei",sans-serif;color:#5A4938}'+
   '.mr-tab.on{background:#8C5E32;color:#fff;border-color:#6B4521}'+
   '.mr-plist{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px}'+
-  '.mr-pbtn{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:12px;border:2px solid #D3C2A6;background:#FFFDF8;cursor:pointer;text-align:left;transition:transform .1s}'+
+  '.mr-pbtn{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:12px;border:2px solid #D3C2A6;background:#FFFDF8;cursor:grab;text-align:left;transition:transform .1s;touch-action:none;user-select:none}'+
+  '.mr-ghost{position:fixed;z-index:90;pointer-events:none;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:14px;background:rgba(255,253,248,.96);border:3px solid #8C5E32;box-shadow:0 12px 28px rgba(0,0,0,.32);font:800 15px "Microsoft JhengHei",sans-serif;color:#2A221A}'+
+  '.mr-ghost.over{border-color:#2F9E44;background:#F2FFF5}'+
   '.mr-pbtn:hover:not(:disabled){transform:translateY(-1px);border-color:#1971C2}'+
   '.mr-pbtn.out{opacity:.45;background:#EAE2D6}'+
   '.mr-pico{width:40px;height:26px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}.mr-pico svg{width:40px;height:26px}'+
