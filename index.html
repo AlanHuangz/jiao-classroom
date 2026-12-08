@@ -295,7 +295,7 @@ var PAGES={};
 var LITE=true;
 var STUDENT_URL='https://alanhuangz.github.io/jiao-classroom/';
 var PAGE_IDS=["59","60","61","62","63","66","67","69","70","71","72","73","74","75","76","77","78","79","80","81","82","83","84","85","86","87","89","90","91","92","93","94","95","96","97","98","99","100","101","103","104","105","106","107","108","109","110","111","112","113","b86","b87","b88","b89","b90","b91","b92","b93","b94","b95","b96","b97","b76","b77","b78","b79","b80","b81","b82","b83","z76","z77","z78","z79","z80","z81","z82","z83","z84","z85","z86","z87","z88","z89","z90","z91","z92","z93","z94","z95","z96","z97","z98","z99","z108","z109","z110","z111","z112","z113","z114","z115","z116","z117","z118","z119","z120","z121","z122","z123","z124","z125","z126","z127","z128","z129","z130","z131","b98","b99","b100","b101","b102","b103","b104","b105","b106","b107","b108","b109","b110","b111","s68","s69","s70","s71","s72","s73","s74","s75","s76","s77","s78","sw18","sw19","sw20","sw21","b112","b113","b114","b115","b116","b117","b118","b119","b120","b121","b122","b123","b124","b125","b126","b127","b128","b129","b130","b131","b132","b133","b134","b135","b136","b137","b138","b139","bp126","bp127","bp128","bp129","bp130","bp131","bp132","bp133","bp134","bp135","bp136","bp137","bp138","bp139","wp103","wp104","wp105","wp106","wp107","wp108","wp109","wp110","wp111","wp112","wp113"];
-var BUILD_VER='20261208-130406';
+var BUILD_VER='20261208-132511';
 var PREFIX='jiao3-wk-';
 var CLASS_CODE='0301';
 var ROSTER={};
@@ -7392,24 +7392,26 @@ function mrDrawBoard(ctx,wPx,hPx,cfg,parts,opt){
     ctx.restore();
   }
 
-  // 選取時的旋轉把手＋斜度標示
+  // 選取時的旋轉把手＋坡度標示（大圓把手，容易拖曳旋轉）
   if(opt.selId&&!opt.mini&&!opt.print&&!sim){
     var sp=parts.filter(function(x){return x.id===opt.selId;})[0];
     if(sp&&MR_PMAP[sp.t]&&MR_PMAP[sp.t].rot){
-      var hDist=mrPartLen(sp)/2+5.2;
+      var hDist=mrPartLen(sp)/2+6.0;
       var hp=mrToWorld(sp,hDist,0);
       ctx.save();
-      ctx.strokeStyle='#1971C2';ctx.lineWidth=0.45;ctx.setLineDash([0.8,0.6]);
+      ctx.strokeStyle='#1971C2';ctx.lineWidth=0.55;ctx.setLineDash([0.9,0.6]);
       ctx.beginPath();ctx.moveTo(sp.x,sp.y);ctx.lineTo(hp.x,hp.y);ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillStyle='#1971C2';ctx.beginPath();ctx.arc(hp.x,hp.y,2.2,0,Math.PI*2);ctx.fill();
-      ctx.strokeStyle='#fff';ctx.lineWidth=0.45;ctx.stroke();
-      // 斜度角度標籤
-      var slope=Math.abs(Math.round(sp.a||0));if(slope>90)slope=180-slope;
-      ctx.fillStyle='rgba(25,113,194,0.92)';
-      ctx.fillRect(hp.x-6.2,hp.y-6.4,12.4,3.8);
-      ctx.fillStyle='#fff';ctx.font='bold 2.4px sans-serif';ctx.textAlign='center';
-      ctx.fillText('斜度 '+slope+'°',hp.x,hp.y-3.7);
+      ctx.fillStyle='#1971C2';ctx.beginPath();ctx.arc(hp.x,hp.y,2.9,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle='#fff';ctx.lineWidth=0.55;ctx.stroke();
+      ctx.fillStyle='#fff';ctx.font='bold 2.8px sans-serif';ctx.textAlign='center';ctx.fillText('↻',hp.x,hp.y+1.0);
+      // 坡度角度標籤
+      var rawAng=Math.round(sp.a||0);
+      var slope=Math.abs(rawAng);if(slope>90)slope=180-slope;
+      ctx.fillStyle='rgba(25,113,194,0.95)';
+      ctx.fillRect(hp.x-7.2,hp.y-7.4,14.4,4.0);
+      ctx.fillStyle='#fff';ctx.font='bold 2.5px sans-serif';ctx.textAlign='center';
+      ctx.fillText('坡度 '+slope+'°',hp.x,hp.y-4.6);
       ctx.restore();
     }
   }
@@ -7664,6 +7666,8 @@ function MrDesk(root,ws){
   this.selId=null;
   this.drag=null;
   this.snapPt=null;
+  this.portSnap=true;
+  this.angStep=5; // 5° 吸附 或 1° 自由微調
   this.cat=0; // 0 基本材料 | 1 挑戰零件
   this.sim=null;
   this.slow=false;
@@ -7815,6 +7819,7 @@ MrDesk.prototype.buildUI=function(){
     '</div>'+
     '<div class="mr-body">'+
       '<aside class="mr-pal">'+
+        '<div class="mr-palhd">🧰 材料工具箱<small>點一下加入，或拖到佈告欄</small></div>'+
         '<div class="mr-tabs"><button class="mr-tab on" data-c="0" type="button">基本材料</button><button class="mr-tab" data-c="1" type="button">挑戰零件</button></div>'+
         '<div class="mr-plist"></div>'+
         '<div class="mr-legend"><span>慢</span><i style="background:#2B74C7"></i><i style="background:#2FA35B"></i><i style="background:#F08C00"></i><i style="background:#E03131"></i><span>快</span></div>'+
@@ -7822,14 +7827,26 @@ MrDesk.prototype.buildUI=function(){
       '<div class="mr-main">'+
         '<div class="mr-cwrap"><canvas class="mr-cv"></canvas></div>'+
         '<div class="mr-actbar">'+
-          '<span class="mr-selinfo">點一下零件就能移動或旋轉；紙管頭尾要釘 2 個圖釘！</span>'+
-          '<button class="mr-btn sm b-len" type="button" hidden>切換 15/30 公分</button>'+
+          '<span class="mr-selinfo">點左邊「材料工具箱」拿紙管或零件；點畫布零件就能拖曳、旋轉、設坡度！</span>'+
+          '<div class="mr-angbox" hidden>'+
+            '<span class="mr-anglbl">坡度 <b>0°</b></span>'+
+            '<input class="mr-angsl" type="range" min="-75" max="75" step="1" value="0" aria-label="坡度調整">'+
+            '<button class="mr-btn xs b-p0" type="button" title="水平">0°</button>'+
+            '<button class="mr-btn xs b-p10" type="button" title="緩坡">10°</button>'+
+            '<button class="mr-btn xs b-p20" type="button" title="中坡">20°</button>'+
+            '<button class="mr-btn xs b-p35" type="button" title="陡坡">35°</button>'+
+            '<button class="mr-btn xs b-p45" type="button" title="急坡">45°</button>'+
+            '<button class="mr-btn xs b-inv" type="button" title="改成反方向斜坡">⇄反向</button>'+
+            '<button class="mr-btn xs b-rl" type="button">↺-5°</button>'+
+            '<button class="mr-btn xs b-rr" type="button">+5°↻</button>'+
+          '</div>'+
+          '<button class="mr-btn sm b-len" type="button" hidden>切換 15/30cm</button>'+
           '<button class="mr-btn sm b-flip" type="button" hidden>⇄ 左右翻轉</button>'+
-          '<button class="mr-btn sm b-rl" type="button" hidden>↺ -5°</button>'+
-          '<button class="mr-btn sm b-rr" type="button" hidden>+5° ↻</button>'+
           '<button class="mr-btn sm b-dup" type="button" hidden>📋 複製</button>'+
           '<button class="mr-btn sm bad b-del" type="button" hidden>🗑 刪除</button>'+
           '<span style="flex:1"></span>'+
+          '<button class="mr-btn sm on b-snap" type="button" title="紙管頭尾靠近自動吸在一起">🧲 吸附:開</button>'+
+          '<button class="mr-btn sm b-fine" type="button" title="切換旋轉精度：5°吸附或1°自由轉">📐 5°吸附</button>'+
           '<button class="mr-btn sm b-undo" type="button">↩ 上一步</button>'+
           '<button class="mr-btn sm b-redo" type="button">↪ 下一步</button>'+
           '<button class="mr-btn sm b-print" type="button">🖨 列印圖</button>'+
@@ -7852,8 +7869,38 @@ MrDesk.prototype.buildUI=function(){
   $('.b-print').onclick=function(){var B=self.getBoard();mrPrintBlueprint((B.gno?'第 '+B.gno+' 組':'自練')+'・彈珠軌道施工設計圖',B.cfg,B.parts);};
   $('.b-len').onclick=function(){self.editSel(function(p){return {o:p.o===15?30:15};});};
   $('.b-flip').onclick=function(){self.editSel(function(p){return {o:(p.o===-1?1:-1)};});};
-  $('.b-rl').onclick=function(){self.editSel(function(p){return {ang:Math.round(((p.a||0)-5)/5)*5};});};
-  $('.b-rr').onclick=function(){self.editSel(function(p){return {ang:Math.round(((p.a||0)+5)/5)*5};});};
+  $('.b-rl').onclick=function(){self.editSel(function(p){var st=self.angStep;return {ang:Math.max(-85,Math.min(85,Math.round(((p.a||0)-st)/st)*st))};});};
+  $('.b-rr').onclick=function(){self.editSel(function(p){var st=self.angStep;return {ang:Math.max(-85,Math.min(85,Math.round(((p.a||0)+st)/st)*st))};});};
+  $('.b-inv').onclick=function(){self.editSel(function(p){return {ang:-(p.a||0)};});};
+  [0,10,20,35,45].forEach(function(deg){
+    var btn=$('.b-p'+deg);
+    if(btn)btn.onclick=function(){self.editSel(function(p){var sgn=(p.a||0)<0?-1:1;return {ang:deg===0?0:deg*sgn};});};
+  });
+  var angSl=$('.mr-angsl');
+  if(angSl){
+    angSl.oninput=function(){
+      var v=parseInt(angSl.value,10)||0;
+      var lb=$('.mr-anglbl b');if(lb)lb.textContent=Math.abs(v)+'°';
+      self.editSel(function(){return {ang:v};});
+    };
+  }
+  $('.b-snap').onclick=function(){self.portSnap=!self.portSnap;this.classList.toggle('on',self.portSnap);this.textContent=self.portSnap?'🧲 吸附:開':'🧲 吸附:關';};
+  $('.b-fine').onclick=function(){self.angStep=self.angStep===5?1:5;this.classList.toggle('on',self.angStep===1);this.textContent=self.angStep===1?'📐 1°自由轉':'📐 5°吸附';};
+  if(!this._kdBound){
+    this._kdBound=true;
+    document.addEventListener('keydown',function(e){
+      if(self.root._owner!==self||!self.canEdit()||!self.selId)return;
+      if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+      var p=self.getSelPart();if(!p)return;
+      if(e.key==='ArrowLeft'){e.preventDefault();self.editSel(function(x){return {x:Math.max(4,x.x-1)};});}
+      else if(e.key==='ArrowRight'){e.preventDefault();self.editSel(function(x){return {x:Math.min(self.getBoard().cfg.w-4,x.x+1)};});}
+      else if(e.key==='ArrowUp'){e.preventDefault();self.editSel(function(x){return {y:Math.max(4,x.y-1)};});}
+      else if(e.key==='ArrowDown'){e.preventDefault();self.editSel(function(x){return {y:Math.min(self.getBoard().cfg.h-4,x.y+1)};});}
+      else if(e.key==='['){e.preventDefault();self.editSel(function(x){return {ang:Math.max(-85,(x.a||0)-self.angStep)};});}
+      else if(e.key===']'){e.preventDefault();self.editSel(function(x){return {ang:Math.min(85,(x.a||0)+self.angStep)};});}
+      else if((e.key==='Delete'||e.key==='Backspace')&&p.t!=='start'){e.preventDefault();self.sendAct({a:'del',id:p.id});self.selId=null;self.renderAll();}
+    });
+  }
   $('.b-dup').onclick=function(){
     if(!self.canEdit())return;
     var p=self.getSelPart();if(!p||p.t==='start')return;
@@ -7914,8 +7961,8 @@ MrDesk.prototype.hitTest=function(wx,wy,parts){
   if(this.selId){
     var sp=parts.filter(function(x){return x.id===this.selId;}.bind(this))[0];
     if(sp&&MR_PMAP[sp.t]&&MR_PMAP[sp.t].rot){
-      var hp=mrToWorld(sp,mrPartLen(sp)/2+5.2,0);
-      if(Math.hypot(wx-hp.x,wy-hp.y)<4.2)return {kind:'rot',p:sp};
+      var hp=mrToWorld(sp,mrPartLen(sp)/2+6.0,0);
+      if(Math.hypot(wx-hp.x,wy-hp.y)<5.0)return {kind:'rot',p:sp};
     }
   }
   // 2. 從上層往下層點選（圖釘優先於紙管）
@@ -7929,7 +7976,7 @@ MrDesk.prototype.hitTest=function(wx,wy,parts){
 };
 
 MrDesk.prototype.snapTubePort=function(p,nx,ny,ang,parts){
-  if(!mrNeedsPins(p.t))return {x:nx,y:ny,snap:null};
+  if(!this.portSnap||!mrNeedsPins(p.t))return {x:nx,y:ny,snap:null};
   var tmp={id:p.id,t:p.t,x:nx,y:ny,a:ang,o:p.o};
   var myPorts=mrTubePorts(tmp),bestD=4.8,bestDx=0,bestDy=0,snapPt=null;
   for(var i=0;i<parts.length;i++){
@@ -7969,7 +8016,8 @@ MrDesk.prototype.bindCanvasEvents=function(){
     var B=self.getBoard(),w=self.clientToWorld(e.clientX,e.clientY),D=self.drag;
     if(D.kind==='rot'){
       var raw=Math.atan2(w.y-D.p.y,w.x-D.p.x)*180/Math.PI;
-      D.p.a=Math.round(raw/5)*5;
+      var stp=self.angStep||5;
+      D.p.a=Math.max(-85,Math.min(85,Math.round(raw/stp)*stp));
       self.snapPt=null;
     }else{
       var nx=Math.max(4,Math.min(B.cfg.w-4,Math.round((w.x-D.ox)*2)/2));
@@ -8174,17 +8222,22 @@ MrDesk.prototype.renderActBar=function(){
   var $=function(s){return this.root.querySelector(s);}.bind(this);
   var info=$('.mr-selinfo');if(!info)return;
   var edit=this.canEdit();
+  var rotOk=!!(edit&&p&&MR_PMAP[p.t]&&MR_PMAP[p.t].rot);
   if(p){
     var m=MR_PMAP[p.t]||{n:p.t};
-    var slope=Math.abs(Math.round(p.a||0));if(slope>90)slope=180-slope;
-    info.textContent='已選：'+m.n+(p.t==='tube'?'（'+(p.o===15?15:30)+'cm）':'')+(m.rot?'・斜度 '+slope+'°':'');
+    var rawA=Math.round(p.a||0),slope=Math.abs(rawA);if(slope>90)slope=180-slope;
+    info.textContent='已選：'+m.n+(p.t==='tube'?'（'+(p.o===15?15:30)+'cm）':'');
+    var ab=$('.mr-angbox');if(ab)ab.hidden=!rotOk;
+    if(rotOk){
+      var sl=$('.mr-angsl');if(sl&&document.activeElement!==sl)sl.value=String(Math.max(-75,Math.min(75,rawA)));
+      var lb=$('.mr-anglbl b');if(lb)lb.textContent=slope+'°'+(rawA<0?' ↙':rawA>0?' ↘':' —');
+    }
   }else{
-    info.textContent=this.sim?'模擬中…':(this.getBoard().open?'點左邊拿材料，點畫布零件拖曳或轉動！':'老師暫停設計中');
+    info.textContent=this.sim?'模擬中…':(this.getBoard().open?'點左邊「材料工具箱」拿紙管或零件；點畫布零件就能拖曳、旋轉、設坡度！':'老師暫停設計中');
+    var ab2=$('.mr-angbox');if(ab2)ab2.hidden=true;
   }
   $('.b-len').hidden=!(edit&&p&&p.t==='tube');
   $('.b-flip').hidden=!(edit&&p&&(p.t==='hole'||p.t==='ramp'||p.t==='pad'||p.t==='spiral'));
-  $('.b-rl').hidden=!(edit&&p&&MR_PMAP[p.t]&&MR_PMAP[p.t].rot);
-  $('.b-rr').hidden=!(edit&&p&&MR_PMAP[p.t]&&MR_PMAP[p.t].rot);
   $('.b-dup').hidden=!(edit&&p&&p.t!=='start');
   $('.b-del').hidden=!(edit&&p&&p.t!=='start');
 };
@@ -8230,11 +8283,12 @@ function mrTeacher(o){
   var M=lsGet('jiao.t.mr',null);
   if(!M||!M.mid||!M.g||!M.g[1]||!M.g[2])M=mrFreshMaster();
   if(!M.ack)M.ack={};
-  var bar=o.bar,saveT=null,bcT=null,on=false;
+  var bar=o.bar,saveT=null,bcT=null,on=false,curView='grid';
   bar.className='mr-tbar';bar.hidden=true;
   bar.innerHTML=
     '<div class="mr-tr">'+
       '<b class="mr-thd">🎯 彈珠軌道設計室・老師控台</b>'+
+      '<button class="btn mr-demo" type="button" style="background:#1971C2;color:#fff;border-color:#135391;font-weight:800">🧰 開啟設計工具台（老師試畫／示範）</button>'+
       '<button class="btn mr-open on" type="button">🔓 開放設計</button>'+
       '<button class="btn mr-rand" type="button">🎲 隨機分兩組</button>'+
       '<button class="btn mr-p1" type="button">📺 投第 1 組</button>'+
@@ -8368,6 +8422,7 @@ function mrTeacher(o){
   }
 
   // 老師按鈕事件
+  $('.mr-demo').onclick=function(){if(o.onDemo)o.onDemo();};
   $('.mr-open').onclick=function(){M.open=M.open?0:1;changed();};
   $('.mr-rand').onclick=function(){
     var pool=[];
@@ -8449,9 +8504,11 @@ function mrTeacher(o){
     });
   }
 
-  function setTask(id){on=id==='mr1';bar.hidden=!on;if(on)render();}
-  setInterval(function(){if(on)render();},900);
-  return {merge:merge,cmdFor:cmdFor,setTask:setTask,_M:function(){return M;}};
+  function syncBarVis(){bar.hidden=!(on&&curView==='grid');}
+  function setTask(id){on=id==='mr1';syncBarVis();if(on&&curView==='grid')render();}
+  function setView(v){curView=v||'grid';syncBarVis();if(on&&curView==='grid')render();}
+  setInterval(function(){if(on&&curView==='grid')render();},900);
+  return {merge:merge,cmdFor:cmdFor,setTask:setTask,setView:setView,_M:function(){return M;}};
 }
 
 /* ---------- 老師格子縮圖與摘要 ---------- */
@@ -8478,10 +8535,15 @@ function mrTile(el,st,big,seat){
   '.mr-btn.go{background:#2F9E44;color:#fff;border-color:#237A34;font-size:16px;padding:6px 15px}'+
   '.mr-btn.go2{background:#1971C2;color:#fff;border-color:#135391;font-size:15px}'+
   '.mr-btn.bad{background:#FFF0EE;color:#C92A2A;border-color:#E07A70}'+
-  '.mr-btn.sm{font-size:14px;padding:5px 10px}'+
+  '.mr-btn.sm{font-size:14px;padding:5px 10px}.mr-btn.xs{font-size:13px;padding:3px 7px;border-radius:7px}'+
   '.mr-time{font-size:15px;font-weight:700;color:#F7D794;padding:0 6px}.mr-res{font-size:15px;font-weight:800;color:#B2F2BB}'+
   '.mr-body{flex:1;min-height:0;display:flex;gap:0}'+
-  '.mr-pal{width:196px;flex-shrink:0;background:#EFE5D4;border-right:2px solid #D3C2A6;display:flex;flex-direction:column;padding:8px;gap:8px}'+
+  '.mr-pal{width:222px;flex-shrink:0;background:#EFE5D4;border-right:2px solid #D3C2A6;display:flex;flex-direction:column;padding:8px;gap:7px}'+
+  '.mr-palhd{font:800 16px "Microsoft JhengHei",sans-serif;color:#5C3A16;line-height:1.25;padding:4px 6px;background:#F9EBD2;border:2px solid #DFC28F;border-radius:10px}'+
+  '.mr-palhd small{display:block;font-size:12px;font-weight:600;color:#7A562C;margin-top:2px}'+
+  '.mr-angbox{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;background:#E8F2FC;border:2px solid #8CB8E8;border-radius:10px;flex-wrap:wrap}'+
+  '.mr-anglbl{font:800 14px "Microsoft JhengHei",sans-serif;color:#144A85;min-width:78px}'+
+  '.mr-angsl{width:130px;accent-color:#1971C2;cursor:pointer}'+
   '.mr-tabs{display:flex;gap:4px}.mr-tab{flex:1;cursor:pointer;padding:6px 4px;border-radius:8px;border:2px solid #CBB89A;background:#FAF4E8;font:700 14px "Microsoft JhengHei",sans-serif;color:#5A4938}'+
   '.mr-tab.on{background:#8C5E32;color:#fff;border-color:#6B4521}'+
   '.mr-plist{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px}'+
@@ -10822,7 +10884,7 @@ function dotsHTML(st){if(!st||st.k==='wb')return '';return (st.res||[]).map(func
 function StudentApp(){
   var root=document.getElementById('root');
   var seat=lsGet('jiao.s.seat',0),code=lsGet('jiao.s.code','');
-  var hm=/^#?(\d{4})(?:-(\d))?/.exec(location.hash||''),autoSeat=0;if(hm){code=hm[1];if(hm[2]&&+hm[2]>=1&&+hm[2]<=8)autoSeat=+hm[2];}if(!/^\d{4}$/.test(code||''))code=CLASS_CODE;
+  var hm=/^#?(\d{4})(?:-(\d))?(?:-([a-z0-9_]+))?/i.exec(location.hash||''),autoSeat=0,autoTask='';if(hm){code=hm[1];if(hm[2]&&+hm[2]>=1&&+hm[2]<=8)autoSeat=+hm[2];if(hm[3])autoTask=hm[3];}if(!/^\d{4}$/.test(code||''))code=CLASS_CODE;
   var join=h('div',{class:'join'});
   join.innerHTML='<div class="join-card"><h1>301線上教室</h1><div class="lbl">1. 點你的座號</div><div class="seats"></div><div class="lbl">2. 輸入老師螢幕上的「班級代碼」</div><input class="codein" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="班級代碼"><button class="go" type="button">進入</button></div>';
   document.body.appendChild(join);
@@ -10914,8 +10976,10 @@ function StudentApp(){
     function setNet(cls,t){net.className='net '+cls;net.textContent=t;var wn=wait.querySelector('.wnet');wn.className='wnet net '+cls;wn.textContent=t;}
     if(offline){
       setNet('bad','自己練習（沒有連線）');tp.hidden=false;
-      TASKS.forEach(function(t){var b=h('button',{class:'btn',type:'button',style:'padding:4px 8px;font-size:14px'},esc(t.title));b.addEventListener('click',function(){setTask(t.id);});tp.appendChild(b);});
-      setTask('p59a');return;
+      // 把最新的「彈珠軌道設計室」置頂並高亮，方便離線直接點開
+      var ordered=TASKS.slice().sort(function(a,b){return (b.id==='mr1'?1:0)-(a.id==='mr1'?1:0);});
+      ordered.forEach(function(t){var b=h('button',{class:'btn'+(t.id==='mr1'?' on':''),type:'button',style:'padding:4px 10px;font-size:14px;font-weight:'+(t.id==='mr1'?'800':'600')},esc(t.id==='mr1'?'🎯 '+t.title:t.title));b.addEventListener('click',function(){setTask(t.id);});tp.appendChild(b);});
+      setTask(autoTask&&TASK[autoTask]?autoTask:'mr1');return;
     }
     if(typeof Peer==='undefined'){setNet('bad','連線元件載入失敗');wait.querySelector('.small').textContent='請舉手告訴老師';return;}
     var peer=null,lastSend=0,lastHeard=0,TID=PREFIX+code;
@@ -11132,8 +11196,8 @@ function TeacherApp(){
   var kmbar=h('div',{});$('.t-main').insertBefore(kmbar,$('.grid'));
   var KT=kmTeacher({bar:kmbar,seats:seats,names:names,online:online,broadcast:function(){broadcast();},render:function(){for(var k in seats){var ss=seats[k];if(ss.st&&ss.st.k==='km'){ss.dirty=true;ss.mdirty=true;}}renderAllTiles();if(modalSeat!=null)renderModal();}});
   var mrbar=h('div',{});$('.t-main').insertBefore(mrbar,$('.grid'));
-  var MT=mrTeacher({bar:mrbar,seats:seats,names:names,online:online,broadcast:function(){broadcast();},render:function(){for(var k in seats){var ss=seats[k];if(ss.st&&ss.st.k==='mr'){ss.dirty=true;ss.mdirty=true;}}renderAllTiles();if(modalSeat!=null)renderModal();}});
-  function setView(v){view=v;$('.grid').hidden=v!=='grid';$('.legend').hidden=v!=='grid';$('.demo').hidden=v!=='demo';$('.vgrid').classList.toggle('on',v==='grid');$('.vdemo').classList.toggle('on',v==='demo');if(v==='demo')demo.scene.view();}
+  var MT=mrTeacher({bar:mrbar,seats:seats,names:names,online:online,onDemo:function(){setView('demo');},broadcast:function(){broadcast();},render:function(){for(var k in seats){var ss=seats[k];if(ss.st&&ss.st.k==='mr'){ss.dirty=true;ss.mdirty=true;}}renderAllTiles();if(modalSeat!=null)renderModal();}});
+  function setView(v){view=v;$('.grid').hidden=v!=='grid';$('.legend').hidden=v!=='grid';$('.demo').hidden=v!=='demo';if(MT&&MT.setView)MT.setView(v);$('.vgrid').classList.toggle('on',v==='grid');$('.vdemo').classList.toggle('on',v==='demo');if(v==='demo'){demo.scene.view();if(demo.mr)setTimeout(function(){demo.mr.resizeCanvas();},40);}}
   $('.vgrid').addEventListener('click',function(){setView('grid');});
   $('.vdemo').addEventListener('click',function(){setView('demo');});
   $('.frz').addEventListener('click',function(){freeze=!freeze;$('.frz').classList.toggle('on',freeze);$('.frz').textContent=freeze?'解除：讓學生繼續':'全班看老師';broadcast();});
