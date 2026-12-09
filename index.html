@@ -294,8 +294,8 @@ var ROLE='student';
 var PAGES={};
 var LITE=true;
 var STUDENT_URL='https://alanhuangz.github.io/jiao-classroom/';
-var PAGE_IDS=["59","60","61","62","63","66","67","69","70","71","72","73","74","75","76","77","78","79","80","81","82","83","84","85","86","87","89","90","91","92","93","94","95","96","97","98","99","100","101","103","104","105","106","107","108","109","110","111","112","113","b86","b87","b88","b89","b90","b91","b92","b93","b94","b95","b96","b97","b76","b77","b78","b79","b80","b81","b82","b83","z76","z77","z78","z79","z80","z81","z82","z83","z84","z85","z86","z87","z88","z89","z90","z91","z92","z93","z94","z95","z96","z97","z98","z99","z108","z109","z110","z111","z112","z113","z114","z115","z116","z117","z118","z119","z120","z121","z122","z123","z124","z125","z126","z127","z128","z129","z130","z131","b98","b99","b100","b101","b102","b103","b104","b105","b106","b107","b108","b109","b110","b111","s68","s69","s70","s71","s72","s73","s74","s75","s76","s77","s78","sw18","sw19","sw20","sw21","b112","b113","b114","b115","b116","b117","b118","b119","b120","b121","b122","b123","b124","b125","b126","b127","b128","b129","b130","b131","b132","b133","b134","b135","b136","b137","b138","b139","bp126","bp127","bp128","bp129","bp130","bp131","bp132","bp133","bp134","bp135","bp136","bp137","bp138","bp139","wp103","wp104","wp105","wp106","wp107","wp108","wp109","wp110","wp111","wp112","wp113"];
-var BUILD_VER='20261208-142703';
+var PAGE_IDS=["59", "60", "61", "62", "63", "69", "70", "71", "72", "73", "74", "75", "b86", "b87", "b88", "b89", "b90", "b91", "b92", "b93", "b94", "b95", "b96", "b97", "b76", "b77", "b78", "b79", "b80", "b81", "b82", "b83", "z76", "z77", "z78", "z79", "z80", "z81", "z82", "z83", "z84", "z85", "z86", "z87", "z88", "z89", "z90", "z91", "z92", "z93", "z94", "z95", "z96", "z97", "z98", "z99", "z108", "z109", "z110", "z111", "z112", "z113", "z114", "z115", "z116", "z117", "z118", "z119", "z120", "z121", "z122", "z123", "z124", "z125", "z126", "z127", "z128", "z129", "z130", "z131", "66", "67", "b98", "b99", "b100", "b101", "b102", "b103", "b104", "b105", "b106", "b107", "b108", "b109", "b110", "b111", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "s68", "s69", "s70", "s71", "s72", "s73", "s74", "s75", "s76", "s77", "s78", "sw18", "sw19", "sw20", "sw21", "b112", "b113", "b114", "b115", "b116", "b117", "b118", "b119", "b120", "b121", "b122", "b123", "b124", "b125", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "b126", "b127", "b128", "b129", "b130", "b131", "b132", "b133", "b134", "b135", "b136", "b137", "b138", "b139", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "bp126", "bp127", "bp128", "bp129", "bp130", "bp131", "bp132", "bp133", "bp134", "bp135", "bp136", "bp137", "bp138", "bp139", "wp103", "wp104", "wp105", "wp106", "wp107", "wp108", "wp109", "wp110", "wp111", "wp112", "wp113"];
+var BUILD_VER='20261209-191020';
 var PREFIX='jiao3-wk-';
 var CLASS_CODE='0301';
 var ROSTER={};
@@ -11204,13 +11204,37 @@ function StudentApp(){
 
   function start(){
     var offline=code==='0000';
-    root.innerHTML='<div class="bar"><span class="seat">'+(seat===8?'8 號・老師投影':seat+' 號')+'</span><button class="btn chseat" type="button">換座號</button><span class="ttl"></span><span class="taskpick" hidden></span><span class="picks" hidden></span><span class="net">連線中…</span></div><div class="light" hidden><span class="bulb"></span><span class="lt"></span></div><div class="rcbar" hidden>👀 老師正在你的畫面上教你，先看老師怎麼做</div><div class="wsroot" style="flex:1;min-height:0;display:flex;flex-direction:column"></div>';
+    root.innerHTML='<div class="bar"><span class="seat">'+(seat===8?'8 號・老師投影':seat+' 號')+'</span><button class="btn chseat" type="button">換座號</button><span class="ttl"></span><span class="taskpick" hidden></span><span class="picks" hidden></span><span class="net">連線中…</span><button class="btn verupd" type="button" hidden style="background:#d3392a;color:#fff;border-color:#d3392a;padding:3px 10px;font-size:13px;font-weight:800">🔄 更新最新版</button></div><div class="light" hidden><span class="bulb"></span><span class="lt"></span></div><div class="rcbar" hidden>👀 老師正在你的畫面上教你，先看老師怎麼做</div><div class="wsroot" style="flex:1;min-height:0;display:flex;flex-direction:column"></div>';
     root.querySelector('.chseat').addEventListener('click',function(){if(!confirm('要換座號嗎？（'+seat+' 號）'))return;lsSet('jiao.s.seat',0);location.hash='#'+code;location.reload();});
-    var ttl=root.querySelector('.ttl'),net=root.querySelector('.net'),light=root.querySelector('.light'),lt=light.querySelector('.lt'),tp=root.querySelector('.taskpick');
+    var ttl=root.querySelector('.ttl'),net=root.querySelector('.net'),verBtn=root.querySelector('.verupd'),light=root.querySelector('.light'),lt=light.querySelector('.lt'),tp=root.querySelector('.taskpick');
     var picksEl=root.querySelector('.picks'),pickKey='',lastTv=null,rcbar=root.querySelector('.rcbar'),wsroot=root.querySelector('.wsroot'),rc=null,rcV=0,rcBuf=null,rcFsT=0;
     var skey='jiao.s.states.'+seat,states=lsGet(skey,{})||{};
     var dirty=true,saveT=null;
     function saveStates(){clearTimeout(saveT);saveT=null;lsSet(skey,states);}
+    var verReloading=false,VER_KEY='jiao.s.autoUpd';
+    function isStdVer(v){return typeof v==='string'&&/^\d{8}-\d{6}$/.test(v);}
+    function updGet(){
+      try{var s=sessionStorage.getItem(VER_KEY);if(s)return JSON.parse(s);}catch(e){}
+      var l=lsGet(VER_KEY,null);if(l&&Date.now()-(+l.at||0)<120000)return l;
+      return null;
+    }
+    function updSet(o){
+      var ok=false;try{sessionStorage.setItem(VER_KEY,JSON.stringify(o));ok=true;}catch(e){}
+      if(!ok)lsSet(VER_KEY,o);
+    }
+    function updDel(){
+      try{sessionStorage.removeItem(VER_KEY);}catch(e){}
+      try{localStorage.removeItem(VER_KEY);}catch(e){}
+    }
+    function reloadLatest(targetVer){
+      saveStates();
+      lsSet('jiao.s.seat',seat);lsSet('jiao.s.code',code);
+      var base=location.href.split('#')[0].split('?')[0];
+      var hsh='#'+code+'-'+seat+(autoTask?'-'+autoTask:'');
+      var tag=(targetVer?encodeURIComponent(targetVer)+'_':'')+Date.now();
+      location.replace(base+'?v='+tag+hsh);
+    }
+    verBtn.addEventListener('click',function(){updDel();reloadLatest('');});
     var ws=new Workspace(root.querySelector('.wsroot'),{states:states,canRestart:true,onZiSubmit:function(sub,task){ziSend(sub,task);},onChange:function(fin){
       dirty=true;if(!fin)return;
       clearTimeout(saveT);
@@ -11218,7 +11242,8 @@ function StudentApp(){
     }});ws.seat=seat;
     window.addEventListener('pagehide',function(){if(saveT)saveStates();});
     var wait=h('div',{class:'overlay'},'<div class="big">等老師派題…</div><div class="small">'+seat+' 號・班級代碼 '+esc(code)+'</div><div class="wnet">連線中…</div><button class="btn rejoin" type="button">重新輸入座號和代碼</button>');
-    wait.querySelector('.rejoin').addEventListener('click',function(){location.reload();});
+    var waitRejoin=wait.querySelector('.rejoin');
+    waitRejoin.onclick=function(){location.reload();};
     var freeze=h('div',{class:'overlay'},'<div class="big">請看老師</div><div class="small">先把手離開鍵盤和觸控板</div>');freeze.hidden=true;
     document.body.appendChild(wait);document.body.appendChild(freeze);
     function setTask(id){
@@ -11226,9 +11251,9 @@ function StudentApp(){
         wait.hidden=false;
         wait.querySelector('.big').textContent='網頁還是舊版本！';
         wait.querySelector('.small').textContent='請點下方按鈕重新整理；若重整後還是一樣，請告訴老師「學生網站還沒更新上線」。';
-        var rb=wait.querySelector('.rejoin');
-        rb.textContent='🔄 重新整理最新版網頁';
-        rb.onclick=function(){location.replace(location.pathname+'?v='+Date.now()+location.hash);};
+        waitRejoin.hidden=false;
+        waitRejoin.textContent='🔄 重新整理最新版網頁';
+        waitRejoin.onclick=function(){updDel();reloadLatest('');};
         return;
       }
       if(ws.id!==id)ws.setTask(id);ttl.textContent=TASK[id].title+'　'+TASK[id].sub;wait.hidden=true;syncPick();
@@ -11296,6 +11321,25 @@ function StudentApp(){
       if(d.t==='img'){gotChunk(d);return;}
       if(d.t==='rs'){lastHeard=Date.now();rcGot(d);return;}
       if(d.t!=='cmd')return;
+      if(verReloading)return;
+      if(typeof d.bv==='string'&&d.bv){
+        if(d.bv===BUILD_VER){updDel();verBtn.hidden=true;}
+        else if(!(isStdVer(d.bv)&&isStdVer(BUILD_VER)&&BUILD_VER>d.bv)){
+          var tried=updGet();
+          if(!recR&&!(tried&&tried.want===d.bv&&tried.from===BUILD_VER)){
+            verReloading=true;
+            updSet({want:d.bv,from:BUILD_VER,at:Date.now()});
+            wait.hidden=false;
+            wait.querySelector('.big').textContent='正在更新成最新版…';
+            wait.querySelector('.small').textContent='偵測到老師使用新版本，馬上自動重新整理（進度會保留）';
+            wait.querySelector('.wnet').textContent='版本同步中…';
+            waitRejoin.hidden=true;
+            setTimeout(function(){try{if(peer)peer.destroy();}catch(e){}reloadLatest(d.bv);},600);
+            return;
+          }
+          verBtn.hidden=false;
+        }
+      }
       if(d.bh&&typeof d.bh==='object')BH.set(d.bh);
       if(d.km&&typeof d.km==='object')KM.set(d.km);
       if(d.mr&&typeof d.mr==='object')MR.set(d.mr);
@@ -11525,8 +11569,23 @@ function TeacherApp(){
   function sendCmd(n){var s=seats[n];if(!s.pid)return;var I=assignedPages(n);relay(peer,s.pid,{t:'cmd',bv:BUILD_VER,rec:n===8?(recId||null):undefined,task:I?I.c:task,vr:isVtQuiz(task)?quizRun:undefined,pick:I?I.p:undefined,tv:I?I.tv:undefined,ctl:s.ctl?{k:s.ctl.k,id:s.ctl.id,ok:s.ctl.ok}:undefined,freeze:(n===8||(I&&I.away))?false:freeze,light:n===8?null:(s.light||null),zi:Z?Z.cmdFor(n):undefined,zr:Z?Z.roundFor(task):null,zw:(n===8&&Z)?Z.wallFor(task):undefined,bh:BT?BT.cmdFor(n,I?I.c:task):undefined,km:KT?KT.cmdFor(n,I?I.c:task):undefined,mr:MT?MT.cmdFor(n,I?I.c:task):undefined});s.zt=Date.now();}
   function broadcast(){for(var n in seats)sendCmd(+n);}
   function checkVerWarn(){
-    var old=0;for(var k in seats){var s=seats[k];if(online(s)&&s.bv&&s.bv!==BUILD_VER)old++;}
-    var vw=$('.verwarn');if(vw){vw.hidden=!old;if(old)vw.textContent='⚠️ 有 '+old+' 位學生是舊版網頁（請確認網站已上線，或請學生重整）';}
+    var old=0,newer=0,std=/^\d{8}-\d{6}$/;
+    for(var k in seats){
+      var s=seats[k];
+      if(!online(s)||!s.bv||s.bv===BUILD_VER)continue;
+      if(std.test(s.bv)&&std.test(BUILD_VER)&&s.bv>BUILD_VER)newer++;
+      else old++;
+    }
+    var vw=$('.verwarn');
+    if(vw){
+      vw.hidden=!(old||newer);
+      if(old||newer){
+        var parts=[];
+        if(old)parts.push('有 '+old+' 位學生還是舊版（系統已自動通知重整；若持續顯示，請確認學生網站已推上線）');
+        if(newer)parts.push('有 '+newer+' 位學生比這份老師版還新（請關閉重開最新的老師版.html）');
+        vw.textContent='⚠️ '+parts.join('；');
+      }
+    }
   }
   function onMsg(m){
     if(!m||!m.src||!m.payload||typeof m.payload.jiao!=='object')return;
@@ -11561,7 +11620,7 @@ function TeacherApp(){
       else if(['network','server-error','socket-error','socket-closed','browser-incompatible'].indexOf(err.type)>=0){setNet('bad','連不上連線伺服器，5 秒後重試（請確認這台電腦有網路）');try{p.destroy();}catch(e){}setTimeout(startPeer,5000);}
     });
   }
-  setInterval(function(){renderAllTiles();if(modalSeat!=null&&!modal.hidden)renderModal();},300);
+  setInterval(function(){renderAllTiles();checkVerWarn();if(modalSeat!=null&&!modal.hidden)renderModal();},300);
   setInterval(broadcast,4000);
   setInterval(function(){dropLost(peer);},5000);
   /* 錄影：錄這台筆電的畫面＋老師的聲音；同時叫 8 號投影也錄 */
