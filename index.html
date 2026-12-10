@@ -295,7 +295,7 @@ var PAGES={};
 var LITE=true;
 var STUDENT_URL='https://alanhuangz.github.io/jiao-classroom/';
 var PAGE_IDS=["59", "60", "61", "62", "63", "69", "70", "71", "72", "73", "74", "75", "b86", "b87", "b88", "b89", "b90", "b91", "b92", "b93", "b94", "b95", "b96", "b97", "b76", "b77", "b78", "b79", "b80", "b81", "b82", "b83", "z76", "z77", "z78", "z79", "z80", "z81", "z82", "z83", "z84", "z85", "z86", "z87", "z88", "z89", "z90", "z91", "z92", "z93", "z94", "z95", "z96", "z97", "z98", "z99", "z108", "z109", "z110", "z111", "z112", "z113", "z114", "z115", "z116", "z117", "z118", "z119", "z120", "z121", "z122", "z123", "z124", "z125", "z126", "z127", "z128", "z129", "z130", "z131", "66", "67", "b98", "b99", "b100", "b101", "b102", "b103", "b104", "b105", "b106", "b107", "b108", "b109", "b110", "b111", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "s68", "s69", "s70", "s71", "s72", "s73", "s74", "s75", "s76", "s77", "s78", "sw18", "sw19", "sw20", "sw21", "b112", "b113", "b114", "b115", "b116", "b117", "b118", "b119", "b120", "b121", "b122", "b123", "b124", "b125", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "b126", "b127", "b128", "b129", "b130", "b131", "b132", "b133", "b134", "b135", "b136", "b137", "b138", "b139", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "bp126", "bp127", "bp128", "bp129", "bp130", "bp131", "bp132", "bp133", "bp134", "bp135", "bp136", "bp137", "bp138", "bp139", "wp103", "wp104", "wp105", "wp106", "wp107", "wp108", "wp109", "wp110", "wp111", "wp112", "wp113"];
-var BUILD_VER='20261210-100454';
+var BUILD_VER='20261210-104626';
 var PREFIX='jiao3-wk-';
 var CLASS_CODE='0301';
 var ROSTER={};
@@ -4707,6 +4707,565 @@ function fqtTile(box,st,big){
   '.fq-tct{color:var(--muted)}.fq-ter{display:flex;gap:4px;flex-wrap:wrap}.fq-ter span{background:#fdecea;color:#a1302a;border-radius:6px;padding:0 5px;font-size:11px}.fq-tnow{font-weight:700}'+
   '.fq-tlog div{border-left:3px solid #3aa76d;padding-left:4px;margin:1px 0}.fq-tlog div.no{border-color:#d9534f;background:#fff5f4}.fq-tlog div.ev{border:0;color:#1e4f86;font-weight:700}'+
   '.fqt-tile.big{font-size:16px}.fqt-tile.big .fq-tstg span,.fqt-tile.big .fq-ter span{font-size:15px;padding:2px 8px}.fqt-tile.big .fq-svg{max-width:420px;margin:6px 0}';
+  var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
+})();
+/* ================= 標點符號闖關（pq，五關）＋標點符號後測卷（pqt）  2026-12-10 =================
+   老師的目標：孩子會搞混破折號、冒號、頓號（還有上引號、下引號、逗號、句號），要有明確的規則和語感，
+   自己判斷這個時候要用什麼符號。規則一律照康軒三上課本（標點符號表 p.145–147、破折號 p.98、學習地圖三 p.101、習作 p.74）。
+   五關：①頓號還是逗號 ②說話：冒號和引號 ③舉例的冒號 ④破折號三種用法 ⑤全部混合。
+   機制同分數單位練功：每關先「練習」——黃色格子要先想「這一格是什麼情況」才能放標點，錯了有針對性的提示；
+   練習答對 4 題 → 「過關考」（沒有提示，連續答對 6 題，且每種題型都要有；第 5 關連續 8 題、六種標點都要出現）；
+   過關考連錯 2 題退回練習；本關錯 8 題或退回 2 次 → 卡關，提醒老師個別教。一直錯不會跳關。
+   第 1 關同一個情境會出兩種寫法（詞語並排用頓號／一小句一小句用逗號），確定孩子真的分得出來。
+   老師格子：每種標點第一次就放對的比例、搞混的組合（該用頓號寫成逗號…）、每題孩子放了什麼。
+   後測卷 pqt：12 題放標點＋4 題說出用法，不提示，老師看結果。
+   共用 kind 'fr'（同 fq.js 的接法），在檔案最後把 pq 開頭的題號轉給這裡。
+   連線狀態只存題目編號＋選到的詞語編號，句子由兩邊的程式自己組回來，狀態很小。 */
+TASKS.push(
+  {id:'pq',kind:'fr',subj:'zh',unit:'zhpq',title:'標點符號闖關（五關）',sub:'頓號・逗號・冒號・引號・破折號'},
+  {id:'pqt',kind:'fr',subj:'zh',unit:'zhpq',title:'標點符號後測卷',sub:'16 題・不提示・老師看結果'}
+);
+
+/* 格子代號 → 標點（─ 代表破折號「──」，占兩格） */
+var PQ_G={d:'、',c:'，',j:'。',m:'：',e:'：',q:'「',Q:'」',s:'─',l:'─',t:'─'};
+var PQ_TILES=['，','。','、','：','「','」','─'];
+var PQ_NM={'，':'逗號','。':'句號','、':'頓號','：':'冒號','「':'上引號','」':'下引號','─':'破折號'};
+function pqShow(g){return g==='─'?'──':g;}
+/* 每種格子的「情況」（孩子要先判斷的） */
+var PQ_SIT={
+  d:'前後都是詞語（東西的名字），並排在一起',
+  c:'一句話還沒說完，中間停一下',
+  j:'一句話完整說完了',
+  m:'後面要說出他說的話（有話要說）',
+  e:'前面先說「很多、幾樣」，後面舉例說清楚',
+  q:'說的話（或特別的名稱）從這裡開始',
+  Q:'說的話（或特別的名稱）到這裡結束',
+  s:'後面補充說明，前面說的那一個是什麼',
+  l:'聲音拉長（像喊口令）',
+  t:'意思忽然轉變（以為……原來……）'
+};
+var PQ_LB={d:'詞語並排',c:'停一下',j:'說完了',m:'要說話了',e:'要舉例了',q:'開始',Q:'結束',s:'補充說明',l:'聲音拉長',t:'意思轉變'};
+var PQ_KN={d:'、頓號',c:'，逗號',j:'。句號',m:'：冒號（說話）',e:'：冒號（舉例）',q:'「上引號',Q:'」下引號',s:'──破折號（補充）',l:'──破折號（拉長）',t:'──破折號（轉變）'};
+var PQ_CF={d:['c','j'],c:['d','j'],j:['c','d'],m:['e','s'],e:['m','s'],q:['Q','m'],Q:['q','j'],s:['e','t','l'],l:['s','t'],t:['s','l','c']};
+var PQ_GRP={d:'d',c:'c',m:'m',e:'e',q:'q',Q:'q',s:'D',l:'D',t:'D'};
+var PQ_STG=['頓號還是逗號','說話：冒號和引號','舉例的冒號','破折號三種用法','全部混合挑戰'];
+var PQ_NEED=[6,6,6,6,8];
+var PQ_STRIP=[['d','c','j'],['m','q','Q','j'],['m','e','d','c'],['s','l','t','e']];
+function pqH(g){return '<b class="pq-hl">'+g+'</b>';}
+var PQ_RULE=[
+  pqH('、')+' <b>頓號</b>：並排在一起的<b>詞語</b>（東西的名字）中間，停一下下。<br>　例：冰箱裡有蘋果'+pqH('、')+'香蕉和葡萄。<br>'+
+  pqH('，')+' <b>逗號</b>：一句話還沒說完，中間停一下。<br>　例：弟弟先洗手'+pqH('，')+'再吃點心'+pqH('，')+'最後去寫功課。<br>'+
+  pqH('。')+' <b>句號</b>：一句話完整說完了。<br>'+
+  '<small>小祕訣：格子前後如果只是<b>東西的名字</b>，用頓號；如果是<b>一小句話</b>（誰在做什麼），用逗號。<br>「有人在跑步，有人在溜狗」每一段都是一小句話，所以用逗號。</small>',
+  pqH('：')+' <b>冒號</b>（有話要說）：說、喊、回答、提醒……的後面，接著要說出他說的話。<br>'+
+  pqH('「')+' <b>上引號</b>：說的話從這裡開始。　'+pqH('」')+' <b>下引號</b>：說的話到這裡結束。<br>　例：老師說'+pqH('：「')+'明天要帶水壺'+pqH('。」')+'<br>'+
+  '<small>說的話說完了，句號放在下引號<b>前面</b>：「……。」<br>特別的名稱也用引號框起來，例：我們班的小烏龜叫做「豆豆」。</small>',
+  pqH('：')+' <b>冒號</b>（舉例說明）：前面先說「很多、許多、三樣、好幾種」，後面一個一個說清楚。<br>　例：我的書包裡有三樣東西'+pqH('：')+'課本、鉛筆盒和水壺。<br>　例：裡面放著許多文物'+pqH('：')+'有過往的史料，有古城的模型，還有地圖和照片。（課本 p.101）<br>'+
+  '<small>冒號有兩種工作：①後面要說話（說：「……」）②後面要舉例。<br>冒號後面舉的例子：是詞語就用頓號，是一小句話就用逗號。</small>',
+  pqH('──')+' <b>破折號</b>占兩格。課本口訣：兩格直線用法多，補充說明就出現。聲音延長它表現，清楚看出意思變。<br>'+
+  '①補充說明：這就是「巴拉告」'+pqH('──')+'阿美族語所指的魚屋。<br>②聲音延長：班長大聲喊：「齊步'+pqH('──')+'走。」<br>③意思忽然轉變：我以為自己揮出了全壘打'+pqH('──')+'後來發現只是一場夢。<br>'+
+  '<small>分清楚：前面說「<b>一個</b>」東西，後面說出它是什麼 → 破折號；前面說「<b>很多</b>」，後面舉好幾個例子 → 冒號。</small>',
+  '全部的標點混在一起！每一格都先想：<br>是詞語並排？一句話停一下？說完了？要說話？要舉例？說的話開始、結束？補充說明？聲音拉長？還是意思忽然轉變？<br>連續答對 8 題就過關。'
+];
+
+/* ---------- 題庫：{d} 一格；{*d} 練習時要先想的黃色格子；$1 從詞語庫挑 ---------- */
+var PQ_P={
+  fruit:['蘋果','香蕉','葡萄','芒果','西瓜','草莓','橘子','鳳梨'],
+  stat:['鉛筆','橡皮擦','尺','剪刀','膠水','彩色筆'],
+  ani:['長頸鹿','大象','猴子','企鵝','獅子','斑馬','無尾熊'],
+  col:['紅色','黃色','藍色','綠色','紫色','橘色'],
+  bf:['蛋餅','豆漿','饅頭','三明治','燒餅','飯糰'],
+  sport:['跑步','游泳','跳繩','打籃球','踢足球','騎腳踏車'],
+  sport2:['游泳','跳繩','溜冰','騎腳踏車','打桌球'],
+  car:['公車','計程車','摩托車','腳踏車','卡車','垃圾車'],
+  fam:['爸爸','媽媽','哥哥','姊姊','弟弟','妹妹','阿公','阿嬤'],
+  room:['黑板','桌子','椅子','書櫃','時鐘','電扇'],
+  veg:['高麗菜','紅蘿蔔','番茄','玉米','青椒','南瓜'],
+  ins:['鋼琴','小提琴','直笛','鈴鼓','木琴'],
+  kid:['小明','小華','小美','阿德','小安','小芳'],
+  snack:['雞排','烤玉米','蚵仔煎','地瓜球','棉花糖'],
+  play:['溜滑梯','盪鞦韆','沙坑','蹺蹺板','單槓']
+};
+var PQ_D=[
+  /* 第 1 關：L 詞語並排（頓號）／C 一小句一小句（逗號）／P 有…，有…，還有…（逗號）／X 一句裡兩種都有。sc 相同的會成對出現 */
+  {id:'a01',g:1,sc:'fruit',tg:'L',p:'fruit',x:'冰箱裡有$1{*d}$2和$3{j}'},
+  {id:'a02',g:1,sc:'fruit',tg:'L',p:'fruit',x:'$1{*d}$2{d}$3都是我愛吃的水果{j}'},
+  {id:'a03',g:1,sc:'fruit',tg:'C',x:'媽媽先把蘋果洗乾淨{*c}再切成小塊{c}最後放進盤子裡{j}'},
+  {id:'a04',g:1,sc:'stat',tg:'L',p:'stat',x:'書包裡放著$1{*d}$2和$3{j}'},
+  {id:'a05',g:1,sc:'stat',tg:'L',p:'stat',x:'美勞課要帶$1{*d}$2{d}$3和$4{j}'},
+  {id:'a06',g:1,sc:'stat',tg:'C',x:'我拿出鉛筆{*c}寫好名字{c}再開始寫考卷{j}'},
+  {id:'a07',g:1,sc:'ani',tg:'L',p:'ani',x:'我們在動物園看到$1{*d}$2和$3{j}'},
+  {id:'a08',g:1,sc:'ani',tg:'P',p:'ani',x:'動物園裡有$1在吃東西{*c}有$2在睡覺{c}還有$3在洗澡{j}'},
+  {id:'a09',g:1,sc:'col',tg:'L',p:'col',x:'彩虹裡有$1{*d}$2{d}$3等顏色{j}'},
+  {id:'a10',g:1,sc:'col',tg:'C',x:'妹妹先塗上紅色{*c}再塗上黃色{c}最後畫出藍色的天空{j}'},
+  {id:'a11',g:1,sc:'bf',tg:'L',p:'bf',x:'早餐店裡有$1{*d}$2和$3{j}'},
+  {id:'a12',g:1,sc:'bf',tg:'C',x:'我吃完早餐{*c}背起書包{c}就出門上學了{j}'},
+  {id:'a13',g:1,sc:'sport',tg:'L',p:'sport',x:'$1{*d}$2和$3都是很好的運動{j}'},
+  {id:'a14',g:1,sc:'sport',tg:'P',x:'操場上有人在跑步{*c}有人在跳繩{c}還有人在打籃球{j}'},
+  {id:'a15',g:1,sc:'ny',tg:'L',x:'圍爐{*d}守歲{d}拜年等{c}都是過年常見的傳統習俗{j}'},
+  {id:'a16',g:1,sc:'ny',tg:'C',x:'除夕晚上{*c}我們全家人一起圍爐{c}吃年夜飯{j}'},
+  {id:'a17',g:1,sc:'car',tg:'L',p:'car',x:'馬路上有$1{*d}$2和$3{j}'},
+  {id:'a18',g:1,sc:'car',tg:'C',x:'我們先搭公車{*c}再換火車{c}最後走路到外婆家{j}'},
+  {id:'a19',g:1,sc:'fam',tg:'L',p:'fam',x:'$1{*d}$2和$3都來看我表演{j}'},
+  {id:'a20',g:1,sc:'fam',tg:'C',x:'爸爸在客廳看報紙{*c}媽媽在廚房煮飯{j}'},
+  {id:'a21',g:1,sc:'room',tg:'L',p:'room',x:'教室裡有$1{*d}$2{d}$3和$4{j}'},
+  {id:'a22',g:1,sc:'room',tg:'C',x:'上課鐘響了{*c}同學們趕快回到座位{c}拿出課本{j}'},
+  {id:'a23',g:1,sc:'veg',tg:'L',p:'veg',x:'媽媽在市場買了$1{*d}$2和$3{j}'},
+  {id:'a24',g:1,sc:'veg',tg:'C',x:'媽媽把菜洗乾淨{*c}切成一段一段{c}再放進鍋子裡炒{j}'},
+  {id:'a25',g:1,sc:'ins',tg:'L',p:'ins',x:'音樂教室裡有$1{*d}$2和$3{j}'},
+  {id:'a26',g:1,sc:'ins',tg:'C',x:'我每天練習吹直笛{*c}希望能在音樂會上表演{j}'},
+  {id:'a27',g:1,sc:'kid',tg:'L',p:'kid',x:'$1{*d}$2和$3是好朋友{j}'},
+  {id:'a28',g:1,sc:'kid',tg:'C',x:'小明跑得最快{*c}第一個衝到終點{j}'},
+  {id:'a29',g:1,sc:'park',tg:'L',p:'play',x:'公園裡有$1{*d}$2和$3{j}'},
+  {id:'a30',g:1,sc:'park',tg:'P',x:'公園裡有人在散步{*c}有人在溜狗{c}還有人在下棋{j}'},
+  {id:'a31',g:1,sc:'snack',tg:'L',p:'snack',x:'夜市裡有$1{*d}$2和$3{j}'},
+  {id:'a32',g:1,sc:'snack',tg:'P',x:'夜市裡有人在排隊買雞排{*c}有人在玩套圈圈{c}還有人在撈金魚{j}'},
+  {id:'a33',g:1,sc:'season',tg:'L',x:'春天{*d}夏天{d}秋天和冬天是一年的四個季節{j}'},
+  {id:'a34',g:1,sc:'season',tg:'C',x:'春天到了{*c}花園裡的花都開了{j}'},
+  {id:'a35',g:1,tg:'X',p:'stat',x:'我買了$1{d}$2和$3{c}還買了一本故事書{j}'},
+  {id:'a36',g:1,tg:'X',p:'stat',x:'我把$1{d}$2和$3放進書包{c}準備出門上學{j}'},
+  {id:'a37',g:1,tg:'X',p:'snack',x:'放學後{c}我們去夜市吃了$1{d}$2和$3{j}'},
+  {id:'a38',g:1,tg:'X',p:'veg',x:'媽媽買了$1{d}$2和$3{c}要做一頓好吃的晚餐{j}'},
+  /* 第 2 關：S 說話（說：「……。」）／N 特別的名稱用引號 */
+  {id:'b01',g:2,tg:'S',x:'媽媽叮嚀我{*m}{q}出門要記得帶雨傘{j}{Q}'},
+  {id:'b02',g:2,tg:'S',x:'老師對大家說{*m}{q}明天要帶彩色筆和剪刀{j}{Q}'},
+  {id:'b03',g:2,tg:'S',x:'爸爸笑著說{*m}{q}今天晚上我們去吃火鍋{j}{Q}'},
+  {id:'b04',g:2,tg:'S',x:'哥哥對我說{m}{*q}下課後{c}我們一起去打球{j}{Q}'},
+  {id:'b05',g:2,tg:'S',x:'阿嬤摸摸我的頭說{*m}{q}你又長高了{j}{Q}'},
+  {id:'b06',g:2,tg:'S',x:'店員親切的說{m}{q}歡迎光臨{c}請慢慢看{*j}{Q}'},
+  {id:'b07',g:2,tg:'S',x:'小明舉手回答{*m}{q}我覺得巨人應該打開大門{j}{Q}'},
+  {id:'b08',g:2,tg:'S',x:'醫生提醒我{*m}{q}每天要多喝水{c}早點睡覺{j}{Q}'},
+  {id:'b09',g:2,tg:'S',x:'老師說{m}{q}寫完的人{c}可以先拿書出來看{j}{*Q}'},
+  {id:'b10',g:2,tg:'S',x:'妹妹開心的說{*m}{q}我終於學會騎腳踏車了{j}{Q}'},
+  {id:'b11',g:2,tg:'S',x:'弟弟小聲的說{*m}{q}對不起{c}我不是故意的{j}{Q}'},
+  {id:'b12',g:2,tg:'S',x:'校長在朝會上說{*m}{q}下星期就是運動會了{j}{Q}'},
+  {id:'b13',g:2,tg:'S',x:'放學的時候{c}媽媽對我說{*m}{q}今天我們走路回家{j}{Q}'},
+  {id:'b14',g:2,tg:'S',x:'下雨了{c}爸爸提醒我{m}{*q}走路要小心{j}{Q}'},
+  {id:'b15',g:2,tg:'S',x:'吃飯前{c}阿公說{*m}{q}先去把手洗乾淨{j}{Q}'},
+  {id:'b21',g:2,tg:'N',x:'阿美族人把這種魚屋叫做{*q}巴拉告{Q}{j}'},
+  {id:'b22',g:2,tg:'N',x:'我們班的小烏龜叫做{*q}豆豆{Q}{j}'},
+  {id:'b23',g:2,tg:'N',x:'大家都叫他{q}小博士{*Q}{c}因為他知道很多事情{j}'},
+  {id:'b24',g:2,tg:'N',x:'奶奶家的小狗叫做{*q}旺財{Q}{j}'},
+  {id:'b25',g:2,tg:'N',x:'我們把這個遊戲叫做{q}紅綠燈{*Q}{j}'},
+  {id:'b26',g:2,tg:'N',x:'爸爸常常叫我{*q}小寶貝{Q}{j}'},
+  {id:'b27',g:2,tg:'N',x:'同學都叫阿德{*q}飛毛腿{Q}{c}因為他跑得很快{j}'},
+  {id:'b28',g:2,tg:'N',x:'這種花叫做{q}向日葵{*Q}{c}它總是向著太陽{j}'},
+  /* 第 3 關：E 舉例的冒號 */
+  {id:'c01',g:3,tg:'E',x:'我的書包裡有三樣東西{*e}課本{d}鉛筆盒和水壺{j}'},
+  {id:'c02',g:3,tg:'E',p:'fruit',x:'媽媽買了很多水果{*e}$1{d}$2和$3{j}'},
+  {id:'c03',g:3,tg:'E',p:'ani',x:'動物園裡有許多動物{*e}有$1{c}有$2{c}還有$3{j}'},
+  {id:'c04',g:3,tg:'E',p:'stat',x:'美勞課要準備幾樣工具{*e}$1{d}$2和$3{j}'},
+  {id:'c05',g:3,tg:'E',x:'一年有四個季節{*e}春天{d}夏天{d}秋天和冬天{j}'},
+  {id:'c06',g:3,tg:'E',p:'sport2',x:'我學會了好幾種運動{*e}$1{d}$2和$3{j}'},
+  {id:'c07',g:3,tg:'E',x:'我們先參觀博物館{c}裡面放著許多文物{*e}有過往的史料{c}有古城的模型{c}還有地圖和照片{j}'},
+  {id:'c08',g:3,tg:'E',p:'snack',x:'夜市裡有好多好吃的東西{*e}$1{d}$2和$3{j}'},
+  {id:'c09',g:3,tg:'E',x:'操場上好熱鬧{*e}有人在跑步{c}有人在跳繩{c}還有人在打籃球{j}'},
+  {id:'c10',g:3,tg:'E',p:'veg',x:'市場裡有各種蔬菜{*e}$1{d}$2{d}$3和$4{j}'},
+  {id:'c11',g:3,tg:'E',p:'ins',x:'音樂教室裡有好幾種樂器{*e}$1{d}$2和$3{j}'},
+  {id:'c12',g:3,tg:'E',p:'kid',x:'我有三個好朋友{*e}$1{d}$2和$3{j}'},
+  {id:'c13',g:3,tg:'E',x:'我們家有五個人{*e}爸爸{d}媽媽{d}哥哥{d}我和妹妹{j}'},
+  {id:'c14',g:3,tg:'E',p:'bf',x:'早餐店賣很多種早餐{*e}$1{d}$2和$3{j}'},
+  /* 第 4 關：s 補充說明／l 聲音延長／t 意思忽然轉變 */
+  {id:'d01',g:4,tg:'s',x:'這就是{q}巴拉告{Q}{*s}阿美族語所指的魚屋{j}'},
+  {id:'d02',g:4,tg:'s',x:'這是我最喜歡的一本書{*s}福爾摩斯故事集{j}'},
+  {id:'d03',g:4,tg:'s',x:'奶奶送我一份生日禮物{*s}一頂紅色的毛帽{j}'},
+  {id:'d04',g:4,tg:'s',x:'我終於學會了一項新本領{*s}騎腳踏車{j}'},
+  {id:'d05',g:4,tg:'s',p:'fruit',x:'這是我最喜歡的水果{*s}$1{j}'},
+  {id:'d06',g:4,tg:'s',x:'我們班來了一位新朋友{*s}一隻小烏龜{j}'},
+  {id:'d07',g:4,tg:'s',x:'爸爸帶我去一個好玩的地方{*s}動物園{j}'},
+  {id:'d08',g:4,tg:'s',x:'明天就是我最期待的日子{*s}運動會{j}'},
+  {id:'d11',g:4,tg:'l',x:'班長大聲喊{m}{q}齊步{*l}走{j}{Q}'},
+  {id:'d12',g:4,tg:'l',x:'司儀大聲喊{m}{q}向右{*l}看{j}{Q}'},
+  {id:'d13',g:4,tg:'l',x:'班長喊{m}{q}起{*l}立{j}{Q}'},
+  {id:'d14',g:4,tg:'l',x:'老師喊{m}{q}立{*l}正{j}{Q}'},
+  {id:'d15',g:4,tg:'l',x:'裁判大聲喊{m}{q}各就各位{c}預備{*l}跑{j}{Q}'},
+  {id:'d16',g:4,tg:'l',x:'班長喊{m}{q}敬{*l}禮{j}{Q}'},
+  {id:'d21',g:4,tg:'t',x:'睡夢中{c}我以為自己揮出了全壘打{*t}後來發現只是一場夢{j}'},
+  {id:'d22',g:4,tg:'t',x:'我以為門外是爸爸{*t}原來是送信的郵差{j}'},
+  {id:'d23',g:4,tg:'t',x:'我以為弟弟在哭{*t}原來他是在偷笑{j}'},
+  {id:'d24',g:4,tg:'t',x:'我開心的打開盒子{*t}裡面竟然是空的{j}'},
+  {id:'d25',g:4,tg:'t',x:'我以為今天要考試{*t}原來是明天才考{j}'},
+  {id:'d26',g:4,tg:'t',x:'我在夢裡飛上了天空{*t}醒來才發現自己躺在床上{j}'},
+  /* 第 5 關：M 好幾種標點一起（前三題是習作 p.74 原題） */
+  {id:'e01',g:5,tg:'M',x:'這是我最喜歡的一本書{s}福爾摩斯故事集{c}故事的情節緊張{d}刺激{c}看完令人印象深刻{j}'},
+  {id:'e02',g:5,tg:'M',x:'運動員進場時{c}司儀大聲喊{m}{q}向右{l}看{j}{Q}'},
+  {id:'e03',g:5,tg:'M',x:'迷迷糊糊中{c}我化身為拯救地球的超人{t}原來只是自己的幻想{j}'},
+  {id:'e04',g:5,tg:'M',x:'下課時{c}老師對我們說{m}{q}明天要帶彩色筆{d}剪刀和膠水{j}{Q}'},
+  {id:'e05',g:5,tg:'M',x:'運動會那天{c}裁判大聲喊{m}{q}各就各位{c}預備{l}跑{j}{Q}'},
+  {id:'e06',g:5,tg:'M',x:'放學後{c}哥哥對我說{m}{q}我們先去公園{c}再去書店{j}{Q}'},
+  {id:'e07',g:5,tg:'M',x:'我以為禮物是玩具{t}打開一看{c}竟然是一本故事書{j}'},
+  {id:'e08',g:5,tg:'M',x:'媽媽說{m}{q}晚餐有炒青菜{d}滷蛋和玉米湯{j}{Q}'},
+  {id:'e09',g:5,tg:'M',x:'我們參觀了博物館{c}看到很多東西{e}老照片{d}舊地圖和古城的模型{j}'},
+  {id:'e10',g:5,tg:'M',x:'我有一個好朋友{s}阿德{c}他跑得很快{c}大家都叫他{q}飛毛腿{Q}{j}'},
+  {id:'e11',g:5,tg:'M',p:'ani',x:'星期天{c}我們全家去動物園{c}看到了$1{d}$2和$3{j}'},
+  {id:'e12',g:5,tg:'M',x:'爸爸提醒我們{m}{q}出門前要帶水壺{d}帽子和雨傘{j}{Q}'}
+];
+var PQ_BY={};PQ_D.forEach(function(d){PQ_BY[d.id]=d;});
+
+function pqIs(id){return id==='pq'||id==='pqt';}
+function pqR(n){return Math.floor(Math.random()*n);}
+function pqPick(a){return a[pqR(a.length)];}
+function pqShuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=pqR(i+1);var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pqDefKeys(d){var k=[];d.x.replace(/\{\*?([a-zA-Z])\}/g,function(m,c){k.push(c);return m;});return k;}
+function pqHas(d,grp){return pqDefKeys(d).some(function(k){return PQ_GRP[k]===grp;});}
+/* 出一題：記題目編號、選到的詞語編號、黃色格子是第幾格 */
+function pqMk(d){
+  var n=0;d.x.replace(/\$(\d)/g,function(m,c){n=Math.max(n,+c);return m;});
+  var pk=n?pqShuf(PQ_P[d.p].map(function(_,i){return i;})).slice(0,n).join(''):'';
+  var f=-1,i=0;d.x.replace(/\{(\*?)([a-zA-Z])\}/g,function(m,s){if(s)f=i;i++;return m;});
+  if(f<0){var ks=pqDefKeys(d),c=[];ks.forEach(function(k,j){if(k!=='j'&&k!=='Q')c.push(j);});f=c.length?pqPick(c):0;}
+  return {d:d.id,pk:pk,f:f};
+}
+/* 把題目組回句子：segs 是文字段，b 是每一格的代號 */
+function pqItem(it){
+  var d=it&&PQ_BY[it.d];if(!d)return null;var pool=d.p?PQ_P[d.p]:[],b=[];
+  var x=d.x.replace(/\$(\d)/g,function(m,n){return pool[+String(it.pk).charAt(n-1)]||'';}).replace(/\{\*?([a-zA-Z])\}/g,function(m,k){b.push(k);return '\u0001';});
+  return {d:d,segs:x.split('\u0001'),b:b,f:it.f,tg:d.tg};
+}
+function pqCode(I){var g='';I.b.forEach(function(k){var x=PQ_GRP[k];if(x&&g.indexOf(x)<0)g+=x;});return I.tg+'|'+g;}
+
+/* ---------- 每一關怎麼出題 ---------- */
+function pqGen(st){
+  var g=st.stg,rc=st.rc||[],d=null;
+  function pick(f){var c=PQ_D.filter(function(x){return f(x)&&rc.indexOf(x.id)<0;});if(!c.length)c=PQ_D.filter(f);return pqPick(c);}
+  if(g===1){
+    if(st.tw){var tw=st.tw;st.tw=null;d=pick(function(x){return x.g===1&&x.sc===tw.sc&&(tw.L?x.tg==='L':(x.tg==='C'||x.tg==='P'));});}
+    if(!d){
+      if(Math.random()<0.2)d=pick(function(x){return x.tg==='X';});
+      else{d=pick(function(x){return x.g===1&&x.tg!=='X';});if(Math.random()<0.75)st.tw={sc:d.sc,L:d.tg!=='L'};}
+    }
+  }else if(g===2){var wantS=Math.random()<0.55;d=pick(function(x){return x.tg===(wantS?'S':'N');});}
+  else if(g===3){var r=Math.random();d=pick(r<0.6?function(x){return x.tg==='E';}:r<0.8?function(x){return x.tg==='S';}:function(x){return x.tg==='L'||x.tg==='X';});}
+  else if(g===4){var r4=Math.random();
+    if(r4<0.65){st.rot=((st.rot||0)+1)%3;var tt=['s','l','t'][st.rot];d=pick(function(x){return x.tg===tt;});}
+    else d=pick(r4<0.85?function(x){return x.tg==='E';}:function(x){return x.tg==='S';});}
+  else{
+    var miss=st.ph==='g'?pqMiss(st):[];
+    if(miss.length&&Math.random()<0.5){var mg=pqPick(miss);d=pick(function(x){return pqHas(x,mg);});}
+    else if(Math.random()<0.4)d=pick(function(x){return x.tg==='M';});
+    else d=pick(function(){return true;});
+  }
+  st.rc=rc.concat([d.id]).slice(-8);
+  return pqMk(d);
+}
+function pqMiss(st){var all=st.sk.map(function(x){return x.split('|')[1];}).join('');return 'dcmeqD'.split('').filter(function(ch){return all.indexOf(ch)<0;});}
+function pqScaf(st){return st.id==='pq'&&st.stg<5&&st.ph==='p';}
+function pqW(st){
+  var I=pqItem(st.it),sc=pqScaf(st),n=I.b.length,a=[];for(var i=0;i<n;i++)a.push('');
+  var k=I.b[I.f],so=sc?pqShuf([k].concat(pqShuf(PQ_CF[k]||['c','d']).slice(0,2))):[];
+  return {st:sc?'sit':'fill',a:a,sel:sc?I.f:0,lk:[],bad:[],rv:[],tries:0,msg:'',good:0,serr:0,sa:0,so:so,li:-1};
+}
+function pqNew(id){
+  if(id==='pqt')return pqtNew();
+  var st={k:'fr',ver:1,id:'pq',stg:1,maxS:1,ph:'p',pc:0,sk:[],wg:0,pass:[0,0,0,0,0],done:false,view:'intro',it:null,w:null,log:[],mk:{},cf:{},sj:[0,0],rc:[],sw:0,sb:0};
+  st.it=pqGen(st);st.w=pqW(st);return st;
+}
+function pqStuck(st){return !st.done&&st.id==='pq'&&((st.sb||0)>=2||(st.sw||0)>=8);}
+function pqLog(st,o){st.log.push(o);while(st.log.length>40)st.log.shift();}
+
+/* ---------- 放錯時的提示（依「該放什麼、放了什麼」） ---------- */
+function pqHint(k,g){
+  if(k==='d')return g==='，'?'這一格前後都只是「東西的名字」（詞語），不是一小句話，要用頓號（、）。':'這一格前後是並排在一起的詞語，中間停一下下，用頓號（、）。';
+  if(k==='c'){if(g==='、')return '這一格前後是「一小句話」（誰在做什麼），不是只有東西的名字，要用逗號（，）。';if(g==='。')return '這句話還沒說完，後面還有，先用逗號（，）停一下。';return '一句話還沒說完，中間停一下，用逗號（，）。';}
+  if(k==='j'){if(g==='」')return '說的話說完了，先放句號，再放下引號，像這樣：「……。」';return '整句話到這裡完整說完了，用句號（。）。';}
+  if(k==='m'){if(g==='「')return '先放冒號，再放上引號，像這樣：說：「……」';return '「說、喊、提醒、回答」的後面，接著要說出他說的話，用冒號（：）。';}
+  if(k==='e')return g==='─'?'後面舉出好幾個例子，用冒號（：）；破折號是補充說明「一個」東西是什麼。':'前面先說「很多、許多、幾樣」，後面一個一個舉例說清楚，用冒號（：）。';
+  if(k==='q'){if(g==='：')return '冒號已經在前面了，這一格是說的話（或名稱）開始，用上引號（「）。';if(g==='」')return '這裡是開始，要用上引號（「）；下引號（」）是結束。';return '說的話（或特別的名稱）從這裡開始，用上引號（「）。';}
+  if(k==='Q'){if(g==='。')return '句號已經在前面了，這一格是說的話結束，用下引號（」）。';if(g==='「')return '這裡是結束，要用下引號（」）。';return '說的話（或特別的名稱）到這裡結束，用下引號（」）。';}
+  if(k==='s')return g==='：'?'前面只說了「一個」東西，後面補充說明它是什麼，不是舉很多例子，用破折號（──）。':'後面在補充說明前面說的那一個是什麼，用破折號（──）。';
+  if(k==='l')return '這裡是喊口令，聲音要拉長，用破折號（──）。';
+  if(k==='t')return '前面以為的，和後面真正的不一樣，意思忽然轉變，用破折號（──）。';
+  return '';
+}
+function pqSitHint(k,v){
+  var t='再想想：看看黃色格子的前面和後面。';
+  if(k==='d'||k==='c')t+='前後只是東西的名字（詞語），還是一小句話（誰在做什麼）？';
+  else if(k==='j')t+='這句話到這裡說完了嗎？';
+  else if(k==='m'||k==='e')t+='後面是有人說的話，還是舉出好幾個例子？';
+  else if(k==='q'||k==='Q')t+='說的話是從這裡開始，還是到這裡結束？';
+  else if(k==='s'&&v==='e')t+='前面說的是「一個」東西，還是「很多」東西？';
+  else if(k==='s'||k==='l'||k==='t')t+='是在說明前面那個是什麼？是喊口令拉長聲音？還是以為的和真正的不一樣？';
+  return t;
+}
+
+/* ---------- 過關規則 ---------- */
+function pqTg(x){return x.split('|')[0];}
+function pqPassOk(st){
+  var sk=st.sk,g=st.stg;function c(f){return sk.filter(f).length;}
+  if(sk.length<PQ_NEED[g-1])return false;
+  if(g===1)return c(function(x){var t=pqTg(x);return t==='L'||t==='X';})>=2&&c(function(x){var t=pqTg(x);return t==='C'||t==='P'||t==='X';})>=2;
+  if(g===2)return c(function(x){return pqTg(x)==='S';})>=2&&c(function(x){return pqTg(x)==='N';})>=2;
+  if(g===3)return c(function(x){return pqTg(x)==='E';})>=3;
+  if(g===4)return ['s','l','t'].every(function(t){return c(function(x){return pqTg(x)===t;})>=1;});
+  return pqMiss(st).length===0;
+}
+function pqNeedTx(st){
+  var sk=st.sk,g=st.stg,need=PQ_NEED[g-1],t=[];function c(f){return sk.filter(f).length;}
+  if(sk.length<need)t.push('再對 '+(need-sk.length)+' 題');
+  if(g===1){var a=2-c(function(x){var y=pqTg(x);return y==='L'||y==='X';}),b=2-c(function(x){var y=pqTg(x);return y==='C'||y==='P'||y==='X';});if(a>0)t.push('頓號題 '+a+' 題');if(b>0)t.push('逗號題 '+b+' 題');}
+  if(g===2){var s=2-c(function(x){return pqTg(x)==='S';}),n=2-c(function(x){return pqTg(x)==='N';});if(s>0)t.push('說話題 '+s+' 題');if(n>0)t.push('名稱題 '+n+' 題');}
+  if(g===3){var e=3-c(function(x){return pqTg(x)==='E';});if(e>0)t.push('舉例題 '+e+' 題');}
+  if(g===4){var nm={s:'補充說明',l:'聲音拉長',t:'意思轉變'};['s','l','t'].forEach(function(k){if(!c(function(x){return pqTg(x)===k;}))t.push(nm[k]+' 1 題');});}
+  if(g===5){var gm={d:'、',c:'，',m:'：說話',e:'：舉例',q:'「」',D:'──'};var m=pqMiss(st);if(m.length)t.push('還沒出現：'+m.map(function(x){return gm[x];}).join(' '));}
+  return t.join('、');
+}
+
+/* ---------- 動作：先想情況、放標點、檢查、下一題 ---------- */
+function pqSit(st,v){
+  var w=st.w,I=pqItem(st.it),k=I.b[I.f];
+  if(!w.sa){w.sa=1;st.sj[1]++;if(v===k)st.sj[0]++;}
+  if(v===k){w.st='fill';w.sel=I.f;w.good=1;w.msg='對！'+PQ_SIT[k]+'。現在把標點放進每一個格子（黃色那一格也要放）。';return;}
+  w.serr++;w.good=0;w.msg=pqSitHint(k,v);
+}
+function pqNextEmpty(w,n,from){for(var t=1;t<=n;t++){var j=((from+t)%n+n)%n;if(!w.a[j]&&!w.lk[j])return j;}return -1;}
+function pqPut(w,I,g){
+  var n=I.b.length,i=w.sel;
+  if(i==null||i<0||i>=n||w.lk[i]){i=pqNextEmpty(w,n,-1);if(i<0)return;}
+  w.a[i]=g;var k=w.bad.indexOf(i);if(k>=0)w.bad.splice(k,1);
+  var nx=pqNextEmpty(w,n,i);w.sel=nx>=0?nx:i;w.msg='';w.good=0;
+}
+function pqCheck(st){
+  var w=st.w,I=pqItem(st.it);
+  if(w.a.some(function(g){return !g;})){w.msg='還有格子沒放標點喔。';w.good=0;return;}
+  var bad=[];I.b.forEach(function(k,i){if(w.a[i]!==PQ_G[k])bad.push(i);});var ok=!bad.length;
+  if(w.tries===0){
+    I.b.forEach(function(k,i){var r=st.mk[k]||(st.mk[k]=[0,0]);r[1]++;if(w.a[i]===PQ_G[k])r[0]++;else{var ck=k+w.a[i];st.cf[ck]=(st.cf[ck]||0)+1;}});
+    if(!ok)st.sw=(st.sw||0)+1;
+    pqLog(st,{g:st.stg,p:st.ph,d:st.it.d,k:st.it.pk,f:st.it.f,a:w.a.join(''),ok:ok?1:0,n:1,s:w.serr?1:0});w.li=st.log.length-1;
+    if(st.ph==='p'){if(ok)st.pc++;}
+    else{if(ok){st.sk.push(pqCode(I));st.sk=st.sk.slice(-20);st.wg=0;if(pqPassOk(st))st.pend=1;}else{st.sk=[];st.wg++;}}
+  }else if(st.log[w.li])st.log[w.li].n=w.tries+1;
+  w.tries++;
+  if(ok){w.st='done';w.good=1;w.bad=[];w.msg=pqGood(st,I);return;}
+  w.lk=I.b.map(function(k,i){return bad.indexOf(i)<0?1:0;});w.good=0;
+  if(w.tries>=3){w.rv=bad.slice();bad.forEach(function(i){w.a[i]=PQ_G[I.b[i]];});w.bad=[];w.st='done';
+    w.msg='看看正確答案（橘色的格子）：'+bad.map(function(i){var k=I.b[i];return '「'+pqShow(PQ_G[k])+'」'+PQ_SIT[k];}).join('；')+'。下一題再加油！';return;}
+  w.bad=bad;w.sel=bad[0];
+  w.msg=(bad.length>1?'有 '+bad.length+' 格要再想想（紅色的格子）。':'紅色的格子要再想想。')+pqHint(I.b[bad[0]],w.a[bad[0]]);
+}
+function pqGood(st,I){
+  var k=I.b[I.f],t='全部正確！';
+  if(pqScaf(st))t+='黃色那一格用「'+pqShow(PQ_G[k])+'」，因為'+PQ_SIT[k]+'。';
+  if(st.stg===1&&st.ph==='p')t+='<br>小聲讀一次：遇到「、」停一下下，遇到「，」停一下，遇到「。」停久一點。';
+  return t;
+}
+function pqNext(st){
+  if(st.pend){st.pend=0;var g=st.stg;st.pass[g-1]=1;pqLog(st,{ev:'P',g:g});st.sk=[];st.wg=0;st.sw=0;st.sb=0;
+    if(g>=5){st.done=true;st.view='done';return;}
+    st.stg=g+1;st.maxS=Math.max(st.maxS,g+1);st.ph=st.stg===5?'g':'p';st.pc=0;st.view='pass';st.tw=null;st.it=pqGen(st);st.w=pqW(st);return;}
+  if(st.stg<5&&st.ph==='p'&&st.pc>=4){st.ph='g';st.sk=[];st.wg=0;pqLog(st,{ev:'G',g:st.stg});st.view='gstart';}
+  else if(st.stg<5&&st.ph==='g'&&st.wg>=2){st.ph='p';st.pc=2;st.sk=[];st.wg=0;st.sb=(st.sb||0)+1;pqLog(st,{ev:'B',g:st.stg});st.view='back';}
+  st.it=pqGen(st);st.w=pqW(st);
+}
+
+/* ---------- 學生畫面 ---------- */
+function pqCells(s){var h='';Array.from(s).forEach(function(c){h+='<span class="pq-c">'+esc(c)+'</span>';});return h;}
+function pqSentHTML(I,w,o){
+  var h='<div class="pq-sent">';
+  I.segs.forEach(function(sg,i){
+    h+=pqCells(sg);
+    if(i<I.b.length){
+      var g=w.a[i]||'',cls='pq-c pq-b'+(g==='─'?' w2':'')+(g?' on':'');
+      if(o.live&&w.sel===i)cls+=' sel';
+      if(o.focus&&I.f===i)cls+=' fo';
+      if(w.lk[i])cls+=' lk';
+      if(w.bad.indexOf(i)>=0)cls+=' bad';
+      if(w.rv.indexOf(i)>=0)cls+=' rv';
+      if(o.hi===i)cls+=' hi';
+      var inner=g==='─'?'<i class="pq-dash"></i>':esc(g);
+      h+=o.live&&!w.lk[i]?'<button type="button" class="'+cls+'" data-a="b" data-v="'+i+'">'+inner+'</button>':'<span class="'+cls+'">'+inner+'</span>';
+    }
+  });
+  return h+'</div>';
+}
+function pqPalHTML(on){
+  return '<div class="pq-pal">'+PQ_TILES.map(function(g){return '<button type="button" class="pq-t" data-a="t" data-v="'+g+'"'+(on?'':' disabled')+'><span>'+(g==='─'?'<i class="pq-dash"></i>':g)+'</span><small>'+PQ_NM[g]+'</small></button>';}).join('')+
+    '<button type="button" class="pq-t er" data-a="x"'+(on?'':' disabled')+'><span>⌫</span><small>擦掉</small></button></div>';
+}
+function pqChips(st){
+  var h2='<span class="fq-chips">';for(var g=1;g<=5;g++){var c=st.pass[g-1]?'ok':g===st.stg?'cur':g<=st.maxS?'':'lock';h2+='<button type="button" class="fq-chip '+c+'" data-a="stg" data-v="'+g+'"'+(g>st.maxS?' disabled':'')+'>'+(st.pass[g-1]?'✓ ':'')+'第 '+g+' 關・'+PQ_STG[g-1]+'</button>';}
+  return h2+'</span>';
+}
+function pqPhase(st){
+  var help=pqStuck(st)?'<span class="fq-ph help">🙋 這一關比較難，可以舉手請老師來一起看看</span>':'';
+  if(st.stg<5&&st.ph==='p')return '<span class="fq-ph p">練習中：答對 '+Math.min(st.pc,4)+' / 4 題，就開始過關考</span>'+help;
+  var need=PQ_NEED[st.stg-1],d='';for(var i=0;i<need;i++)d+='<i class="'+(i<st.sk.length?'on':'')+'"></i>';
+  var nt=pqNeedTx(st);return '<span class="fq-ph g">過關考：連續答對 <span class="fq-dots">'+d+'</span>'+(nt?'　還要：'+nt:'')+'</span>'+help;
+}
+function pqRuleCard(g,close){return '<div class="fq-rule pq-rule"><div class="t">第 '+g+' 關・'+PQ_STG[g-1]+'　規則：</div>'+PQ_RULE[g-1]+(close?'<div><button type="button" class="rm-btn" data-a="rule">知道了</button></div>':'')+'</div>';}
+FrDesk.prototype.pqRender=function(){
+  var root=this.root;if(root._owner!==this)return;var st=this.st();if(!st)return;
+  if(st.id==='pqt'){this.pqtRender();return;}
+  var head='<div class="rm-head"><span class="lv">標點符號闖關</span>'+pqChips(st)+'</div>';
+  if(st.done){root.innerHTML='<div class="rm">'+head+'<div class="rm-done"><div class="big">🎉 五關全部過關！</div><div>頓號、逗號、句號、冒號、引號、破折號，你都分得清楚了。請告訴老師，可以做「後測卷」了。</div><button type="button" class="rm-btn" data-a="again">從第 1 關再練一次</button></div></div>';return;}
+  if(st.view!=='q'){
+    var top=st.view==='pass'?'<div class="big">🎉 第 '+(st.stg-1)+' 關過關！</div>':st.view==='gstart'?'<div class="big">練習完成！開始過關考</div><div>現在沒有黃色格子和提示了，連續答對 '+PQ_NEED[st.stg-1]+' 題就過關。</div>':st.view==='back'?'<div class="big">回到練習一下</div><div>連錯了兩題，我們再想清楚一點，等一下再考。</div>':'';
+    root.innerHTML='<div class="rm">'+head+'<div class="rm-done">'+top+pqRuleCard(st.stg,false)+'<button type="button" class="rm-btn go" data-a="go">開始 ▶</button></div></div>';return;
+  }
+  var I=pqItem(st.it),w=st.w,sc=pqScaf(st);
+  var h2='<div class="rm">'+head+'<div class="fq-sub pq-sub">'+pqPhase(st)+'<button type="button" class="pq-rbtn" data-a="rule">📜 看規則</button></div>';
+  if(this._pqRule)h2+=pqRuleCard(st.stg,true);
+  h2+='<div class="rm-body"><div class="rm-col grow pq-left"><div class="pq-card">'+pqSentHTML(I,w,{live:w.st==='fill',focus:sc})+'</div>';
+  if(w.st==='done'&&sc)h2+='<div class="pq-lbs">'+I.b.map(function(k){return '<span><b>'+pqShow(PQ_G[k])+'</b>'+PQ_LB[k]+'</span>';}).join('')+'</div>';
+  h2+=pqPalHTML(w.st==='fill');
+  if(sc&&st.stg<5)h2+='<div class="pq-strip">'+PQ_STRIP[st.stg-1].map(function(k){return '<span><b>'+pqShow(PQ_G[k])+'</b>'+PQ_SIT[k]+'</span>';}).join('')+'</div>';
+  h2+='</div><div class="rm-col pq-right">';
+  if(w.st==='sit')h2+='<div class="fq-do"><b>先想再放：</b>黃色這一格是什麼情況？</div><div class="pq-so">'+w.so.map(function(k){return '<button type="button" data-a="sit" data-v="'+k+'">'+PQ_SIT[k]+'</button>';}).join('')+'</div>';
+  else if(w.st==='fill')h2+='<div class="fq-do">點一個格子，再點下面的標點放進去。<b>每一格都要放</b>，放錯可以再換。</div><button type="button" class="rm-btn" data-a="check">檢查</button>';
+  if(w.msg)h2+='<div class="rm-msg'+(w.good?' ok':'')+'">'+w.msg+'</div>';
+  if(w.st==='done')h2+='<button type="button" class="rm-btn go" data-a="next">下一題 ▶</button>';
+  root.innerHTML=h2+'</div></div></div>';
+};
+FrDesk.prototype.pqClick=function(a,v){
+  var st=this.st();if(!st)return;
+  if(st.id==='pqt'){this.pqtClick(a,v);return;}
+  if(a==='rule'){this._pqRule=!this._pqRule;this.render();return;}
+  if(a==='again'){var n=pqNew('pq');for(var k in n)st[k]=n[k];this.changed();return;}
+  if(a==='stg'){var g=+v;if(g<1||g>st.maxS||g===st.stg&&st.view==='q')return;st.stg=g;st.ph=g===5||st.pass[g-1]?'g':'p';if(st.ph==='p')st.pc=0;st.sk=[];st.wg=0;st.sw=0;st.sb=0;st.tw=null;st.view='intro';st.it=pqGen(st);st.w=pqW(st);this.changed();return;}
+  if(st.done)return;
+  if(a==='go'){st.view='q';this._pqRule=false;this.changed();return;}
+  if(st.view!=='q')return;var w=st.w,I=pqItem(st.it);
+  if(a==='next'){if(w.st!=='done')return;pqNext(st);this._pqRule=false;this.changed();return;}
+  if(w.st==='sit'){if(a==='sit'){pqSit(st,v);this.changed();}return;}
+  if(w.st!=='fill')return;
+  if(a==='b'){var i=+v;if(i>=0&&i<I.b.length&&!w.lk[i]){w.sel=i;this.render();}return;}
+  if(a==='t'){if(PQ_TILES.indexOf(v)<0)return;pqPut(w,I,v);this.changed();return;}
+  if(a==='x'){var j=w.sel;if(j!=null&&j>=0&&j<I.b.length&&!w.lk[j]){w.a[j]='';var q=w.bad.indexOf(j);if(q>=0)w.bad.splice(q,1);this.changed();}return;}
+  if(a==='check'){pqCheck(st);this.changed();return;}
+};
+
+/* ---------- 老師看：學習軌跡 ---------- */
+function pqTx(it,a){
+  var I=pqItem(it);if(!I)return '';var h='';
+  I.segs.forEach(function(sg,i){h+=esc(sg);if(i<I.b.length){var G=PQ_G[I.b[i]],g=a?Array.from(a)[i]:'';
+    if(!g||g==='_')h+='<u class="pq-te">□</u>';
+    else if(g===G)h+='<span class="pq-tok">'+pqShow(g)+'</span>';
+    else h+='<span class="pq-tno">'+pqShow(g)+'→'+pqShow(G)+'</span>';}});
+  return h;
+}
+function pqKeyChips(mk){
+  return '<div class="pq-tmk">'+'dcjmeqQslt'.split('').filter(function(k){return mk[k]&&mk[k][1];}).map(function(k){var r=mk[k];return '<span class="'+(r[0]/r[1]<0.7?'low':'')+'">'+PQ_KN[k]+' '+r[0]+'/'+r[1]+'</span>';}).join('')+'</div>';
+}
+function pqCfChips(cf){
+  var ks=Object.keys(cf).sort(function(a,b){return cf[b]-cf[a];});
+  return ks.length?'<div class="fq-ter">'+ks.map(function(ck){var k=ck.charAt(0),g=ck.slice(1);return '<span>該用'+PQ_KN[k]+'，寫成「'+pqShow(g)+'」×'+cf[ck]+'</span>';}).join('')+'</div>':'';
+}
+function pqSummary(st){
+  if(st.id==='pqt')return pqtSummary(st);
+  if(st.done)return '<span class="good">五關全部過關</span>';
+  var s=(pqStuck(st)?'<span class="warn">⚠ 卡關（這關錯 '+(st.sw||0)+' 題・退回練習 '+(st.sb||0)+' 次），需要老師個別教</span>・':'')+'第 '+st.stg+' 關'+PQ_STG[st.stg-1]+'・'+(st.stg<5&&st.ph==='p'?'練習 '+Math.min(st.pc,4)+'/4':'過關考 連對 '+st.sk.length+'/'+PQ_NEED[st.stg-1]);
+  var l=st.log.filter(function(x){return !x.ev;}),bad=l.slice(-6).filter(function(x){return !x.ok;}).length;
+  return s+(bad?'・<span class="warn">最近 6 題錯 '+bad+'</span>':'');
+}
+function pqTile(box,st,big){
+  if(st.id==='pqt'){pqtTile(box,st,big);return;}
+  var h2='<div class="rmt fqt-tile pq-tile'+(big?' big':'')+'"><div class="fq-tstg">';
+  for(var g=1;g<=5;g++)h2+='<span class="'+(st.pass[g-1]?'ok':g===st.stg&&!st.done?'cur':'')+'">'+(st.pass[g-1]?'✓':g)+' '+PQ_STG[g-1]+'</span>';
+  h2+='</div><div>'+pqSummary(st)+'</div>';
+  h2+='<div class="fq-tct">第一次就放對：</div>'+pqKeyChips(st.mk||{});
+  if(st.sj&&st.sj[1])h2+='<div class="fq-tct">先想情況（練習的黃色格子）第一次就對 '+st.sj[0]+'/'+st.sj[1]+'</div>';
+  h2+=pqCfChips(st.cf||{});
+  if(!st.done&&st.it&&st.view==='q'){var w=st.w;
+    h2+='<div class="fq-tnow">現在：'+(w.st==='sit'?'（正在想黃色格子是什麼情況）':'')+pqTx(st.it,w.a.map(function(x){return x||'_';}).join(''))+'</div>';
+  }else if(st.view!=='q'&&!st.done)h2+='<div class="fq-tnow">'+(st.view==='pass'?'剛過關，看下一關的規則':st.view==='gstart'?'準備過關考':st.view==='back'?'退回練習':'看規則')+'</div>';
+  var L=st.log.slice(big?-40:-8);
+  h2+='<div class="fq-tlog">'+L.map(function(x){
+    if(x.ev)return '<div class="ev">— 第 '+x.g+' 關'+(x.ev==='G'?'開始過關考':x.ev==='B'?'連錯兩題，退回練習':'過關！')+' —</div>';
+    return '<div class="'+(x.ok?'ok':'no')+'"><b>'+(x.ok?'✓':'✗')+'</b> '+x.g+(x.p==='p'&&x.g<5?'練':'考')+' '+pqTx({d:x.d,pk:x.k,f:x.f},x.a)+(x.n>1?'・試 '+x.n+' 次':'')+(x.s?'・情況想錯':'')+'</div>';
+  }).join('')+'</div>';
+  box.innerHTML=h2+'</div>';
+}
+
+/* ---------- 後測卷 pqt：12 題放標點＋4 題說出用法，不提示 ---------- */
+function pqtGen(){
+  var used=[],qs=[];
+  function pk(f){var c=PQ_D.filter(function(d){return f(d)&&used.indexOf(d.id)<0;});var d=pqPick(c.length?c:PQ_D.filter(f));used.push(d.id);return d;}
+  ['L','CP','X','S','S','N','E','E','s','l','t','M'].forEach(function(t){
+    var d=pk(function(x){return t==='CP'?(x.tg==='C'||x.tg==='P'):x.tg===t;});qs.push({t:'f',it:pqMk(d)});
+  });
+  [['L','d',['d','c','j']],['S','m',['m','e','s']],['E','e',['e','m','s']],['D','',['s','l','t']]].forEach(function(z){
+    var d=pk(function(x){return z[0]==='D'?/^[slt]$/.test(x.tg):x.tg===z[0];}),it=pqMk(d),I=pqItem(it),key=z[1]||d.tg;
+    it.f=I.b.indexOf(key);qs.push({t:'w',it:it,o:pqShuf(z[2]).join(''),c:key});
+  });
+  var first=qs.shift();return [first].concat(pqShuf(qs));
+}
+function pqtW(q){var I=pqItem(q.it),a=[];for(var i=0;i<I.b.length;i++)a.push('');return {a:a,sel:0,lk:[],bad:[],rv:[],msg:''};}
+function pqtNew(){var qs=pqtGen();return {k:'fr',ver:1,id:'pqt',qs:qs,i:0,w:pqtW(qs[0]),res:[],done:false};}
+FrDesk.prototype.pqtRender=function(){
+  var root=this.root,st=this.st();
+  var head='<div class="rm-head"><span class="lv">標點符號後測卷</span><span class="no">第 '+Math.min(st.i+1,st.qs.length)+' / '+st.qs.length+' 題</span></div>';
+  if(st.done){root.innerHTML='<div class="rm">'+head+'<div class="rm-done"><div class="big">做完了！</div><div>'+st.qs.length+' 題都寫好了，老師會看你的答案。</div></div></div>';return;}
+  var q=st.qs[st.i],w=st.w,I=pqItem(q.it),h2='<div class="rm">'+head+'<div class="rm-body"><div class="rm-col grow pq-left">';
+  if(q.t==='w'){
+    var full={a:I.b.map(function(k){return PQ_G[k];}),sel:-1,lk:[],bad:[],rv:[]};
+    h2+='<div class="pq-card">'+pqSentHTML(I,full,{live:false,hi:q.it.f})+'</div></div><div class="rm-col pq-right"><div class="fq-do">黃色格子裡的「<b>'+pqShow(PQ_G[q.c])+'</b>」，在這句話裡是什麼用法？</div><div class="pq-so">'+Array.from(q.o).map(function(k){return '<button type="button" data-a="why" data-v="'+k+'">'+PQ_SIT[k]+'</button>';}).join('')+'</div>';
+  }else{
+    h2+='<div class="pq-card">'+pqSentHTML(I,w,{live:true})+'</div>'+pqPalHTML(true)+'</div><div class="rm-col pq-right"><div class="fq-do">點一個格子，再點標點放進去。<b>每一格都要放。</b></div><button type="button" class="rm-btn" data-a="send">送出，下一題</button>';
+  }
+  if(w.msg)h2+='<div class="rm-msg">'+esc(w.msg)+'</div>';
+  root.innerHTML=h2+'</div></div></div>';
+};
+FrDesk.prototype.pqtClick=function(a,v){
+  var st=this.st();if(st.done)return;var w=st.w,q=st.qs[st.i],I=pqItem(q.it),self=this;
+  function adv(){st.i++;if(st.i>=st.qs.length){st.done=true;st.i=st.qs.length;}else st.w=pqtW(st.qs[st.i]);self.changed();}
+  if(q.t==='w'){if(a==='why'&&q.o.indexOf(v)>=0){st.res.push({v:v,ok:v===q.c?1:0});adv();}return;}
+  if(a==='b'){var i=+v;if(i>=0&&i<I.b.length){w.sel=i;this.render();}return;}
+  if(a==='t'){if(PQ_TILES.indexOf(v)<0)return;pqPut(w,I,v);this.changed();return;}
+  if(a==='x'){var j=w.sel;if(j>=0&&j<I.b.length){w.a[j]='';this.changed();}return;}
+  if(a==='send'){
+    if(w.a.some(function(g){return !g;})){w.msg='還有格子沒放標點喔。';this.changed();return;}
+    var ok=I.b.every(function(k,i){return w.a[i]===PQ_G[k];});
+    st.res.push({a:w.a.join(''),ok:ok?1:0});adv();return;}
+};
+function pqtStats(st){
+  var mk={},cf={},f=[0,0],c=[0,0],y=[0,0];
+  st.res.forEach(function(r,i){var q=st.qs[i];
+    if(q.t==='w'){y[1]++;if(r.ok)y[0]++;return;}
+    f[1]++;if(r.ok)f[0]++;var I=pqItem(q.it),a=Array.from(r.a);
+    I.b.forEach(function(k,j){var m=mk[k]||(mk[k]=[0,0]);m[1]++;c[1]++;if(a[j]===PQ_G[k]){m[0]++;c[0]++;}else{var ck=k+a[j];cf[ck]=(cf[ck]||0)+1;}});
+  });
+  return {mk:mk,cf:cf,f:f,c:c,y:y};
+}
+function pqtSummary(st){var o=pqtStats(st);
+  return (st.done?'<span class="good">交卷</span> ':'第 '+(st.i+1)+'/'+st.qs.length+' 題・')+'放標點 對 '+o.f[0]+'/'+o.f[1]+' 題（格子 '+o.c[0]+'/'+o.c[1]+'）・說出用法 '+o.y[0]+'/'+o.y[1];}
+function pqtTile(box,st,big){
+  var o=pqtStats(st),h2='<div class="rmt fqt-tile pq-tile'+(big?' big':'')+'"><div>'+pqtSummary(st)+'</div>'+pqKeyChips(o.mk)+pqCfChips(o.cf);
+  h2+='<div class="fq-tlog">'+st.res.map(function(r,i){var q=st.qs[i];
+    if(!big&&r.ok)return '';
+    if(q.t==='w')return '<div class="'+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✓':'✗')+'</b> '+(i+1)+'. 用法：'+pqTx(q.it,pqItem(q.it).b.map(function(k){return PQ_G[k];}).join(''))+'　「'+pqShow(PQ_G[q.c])+'」選「'+PQ_SIT[r.v]+'」'+(r.ok?'':'（應「'+PQ_SIT[q.c]+'」）')+'</div>';
+    return '<div class="'+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✓':'✗')+'</b> '+(i+1)+'. '+pqTx(q.it,r.a)+'</div>';
+  }).join('')+'</div>';
+  box.innerHTML=h2+'</div>';
+}
+
+/* ---------- 接到分數板（kind 'fr'）：pq 題號轉來這裡 ---------- */
+(function(){
+  var _new=frNew,_sum=frSummary,_tile=frTile,_r=FrDesk.prototype.render,_c=FrDesk.prototype.click;
+  frNew=function(id){return pqIs(id)?pqNew(id):_new(id);};
+  frSummary=function(st){return st&&pqIs(st.id)?pqSummary(st):_sum(st);};
+  frTile=function(box,st,big){if(st&&pqIs(st.id)){pqTile(box,st,big);return;}_tile(box,st,big);};
+  FrDesk.prototype.render=function(){var st=this.st();if(st&&st.k==='fr'&&pqIs(st.id)){this.pqRender();return;}_r.call(this);};
+  FrDesk.prototype.click=function(a,v){var st=this.st();if(st&&pqIs(st.id)){this.pqClick(a,v);return;}_c.call(this,a,v);};
+  var css=
+  '.pq-sub{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pq-rbtn{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--line);border-radius:999px;background:#fff;padding:3px 12px;cursor:pointer;margin-left:auto}'+
+  '.pq-rule{margin:8px auto;max-width:760px}.pq-hl{color:#c0392b;font-size:1.15em;padding:0 2px}'+
+  '.pq-left{gap:10px}.pq-card{background:#fff;border-radius:16px;padding:14px 16px}'+
+  '.pq-sent{display:flex;flex-wrap:wrap;row-gap:10px;font-size:36px;font-weight:600;line-height:1}'+
+  '.pq-c{box-sizing:border-box;width:1.32em;height:1.45em;display:inline-flex;align-items:center;justify-content:center;border:1px solid #e6ebf0;margin:0 -1px 0 0;background:#fff;font:inherit;color:var(--ink);padding:0;flex:none}'+
+  '.pq-b{border:3px dashed #8fb3d9;background:#f5f9ff;border-radius:6px;cursor:pointer;color:#c0392b;font-weight:800;position:relative;z-index:1}.pq-b.on{border-style:solid;border-color:#b9c9da;background:#fff}'+
+  '.pq-b.w2{width:2.64em}.pq-b.sel{border:3px solid #1e63c6;box-shadow:0 0 0 3px #bcd6f5;background:#eef5ff}'+
+  '.pq-b.fo{border:3px solid #f0b400;background:#fff6cc;box-shadow:0 0 0 4px #ffe58a;animation:pqfo 1.2s ease-in-out infinite}.pq-b.fo.on{animation:none}@keyframes pqfo{50%{box-shadow:0 0 0 8px #fff0b3}}'+
+  '.pq-b.lk{border-color:#3aa76d;color:#1d7a45;background:#eefaf2;cursor:default}.pq-b.bad{border-color:#d9534f;background:#fdecea;color:#a1302a}.pq-b.rv{border-color:#f08a1c;background:#fff1e0;color:#b35900}.pq-b.hi{border:3px solid #f0b400;background:#fff6cc}'+
+  '.pq-dash{display:block;width:85%;height:3px;background:currentColor;margin:auto;border-radius:2px}'+
+  '.pq-pal{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:#fff;border-radius:16px;padding:10px}'+
+  '.pq-t{font:inherit;width:78px;height:84px;border:3px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 2px}'+
+  '.pq-t span{font-size:34px;font-weight:800;line-height:1.1;height:40px;width:60px;display:flex;align-items:center;justify-content:center;color:#c0392b}.pq-t small{font-size:14px;font-weight:700;color:var(--muted)}'+
+  '.pq-t:not(:disabled):active{transform:scale(.95)}.pq-t:disabled{opacity:.35;cursor:default}.pq-t.er span{color:var(--muted);font-size:26px}'+
+  '.pq-strip,.pq-lbs{display:flex;gap:6px;flex-wrap:wrap}.pq-strip span,.pq-lbs span{background:#f4f8fb;border-radius:10px;padding:4px 10px;font-size:15px;color:#34495e}.pq-strip b,.pq-lbs b{color:#c0392b;font-size:18px;margin-right:6px}.pq-lbs span{background:#eefaf2}'+
+  '.pq-right{width:360px;gap:10px}.pq-so{display:flex;flex-direction:column;gap:8px}.pq-so button{font:inherit;font-size:18px;font-weight:700;text-align:left;border:3px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;cursor:pointer;line-height:1.4}.pq-so button:active{border-color:#2a6fb0;background:#e8f1fb}'+
+  '.pq-tile .pq-tmk{display:flex;gap:4px;flex-wrap:wrap}.pq-tile .pq-tmk span{background:#eaf7ef;border-radius:6px;padding:0 5px;font-size:11px}.pq-tile .pq-tmk span.low{background:#fdecea;color:#a1302a;font-weight:700}'+
+  '.pq-tok{color:#1d7a45;font-weight:700}.pq-tno{color:#fff;background:#d9534f;border-radius:4px;padding:0 3px;font-weight:700;margin:0 1px}.pq-te{color:#b0bec5;text-decoration:none}'+
+  '.pq-tile.big .pq-tmk span{font-size:15px;padding:2px 8px}';
   var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
 })();
 
@@ -10847,7 +11406,7 @@ function kmTeacher(o){
 '.km-wait{font-size:28px;margin:auto}';
 var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);})();
 
-var UNITS=[['angleb','角・課本','math'],['angle','角・習作','math'],['areab','面積・課本','math'],['area','面積・習作','math'],['divb','除法・課本','math'],['div','除法・習作','math'],['frac','9 分數・操作體驗','math'],['fracb','9 分數・課本','math'],['fracw','9 分數・習作','math'],['fracq','9 分數・單位測驗','math'],['mlb','8-1 毫升','math'],['mlc','8-2 公升與毫升','math'],['mld','8-3 容量加減','math'],['mlw','公升毫升・習作','math'],['zhfin','期末複習 L7–12','zh'],['zh7','七 淡水小鎮','zh'],['zh8','八 安平古堡參觀記','zh'],['zh9','九 馬太鞍的巴拉告','zh'],['zh10','十 狐狸的故事','zh'],['zh11','十一 巨人的花園','zh'],['zh12','十二 模仿貓','zh'],['zizao','拆字造字','zh'],['bh','班會闖關','soc'],['socb','班級自治・課本','soc'],['socw','班級自治・習作','soc'],['mr','彈珠軌道設計室','act']];
+var UNITS=[['angleb','角・課本','math'],['angle','角・習作','math'],['areab','面積・課本','math'],['area','面積・習作','math'],['divb','除法・課本','math'],['div','除法・習作','math'],['frac','9 分數・操作體驗','math'],['fracb','9 分數・課本','math'],['fracw','9 分數・習作','math'],['fracq','9 分數・單位測驗','math'],['mlb','8-1 毫升','math'],['mlc','8-2 公升與毫升','math'],['mld','8-3 容量加減','math'],['mlw','公升毫升・習作','math'],['zhpq','標點符號闖關','zh'],['zhfin','期末複習 L7–12','zh'],['zh7','七 淡水小鎮','zh'],['zh8','八 安平古堡參觀記','zh'],['zh9','九 馬太鞍的巴拉告','zh'],['zh10','十 狐狸的故事','zh'],['zh11','十一 巨人的花園','zh'],['zh12','十二 模仿貓','zh'],['zizao','拆字造字','zh'],['bh','班會闖關','soc'],['socb','班級自治・課本','soc'],['socw','班級自治・習作','soc'],['mr','彈珠軌道設計室','act']];
 var SUBJ=[['zh','國語教室'],['math','數學教室'],['soc','社會教室'],['act','綜合教室']];
 function unitSubj(u){for(var i=0;i<UNITS.length;i++)if(UNITS[i][0]===u)return UNITS[i][2];return 'math';}
 function isZhSt(st){return !!st&&st.k==='wb'&&!!TASK[st.id]&&(TASK[st.id].subj==='zh'||!!TASK[st.id].ink);}
