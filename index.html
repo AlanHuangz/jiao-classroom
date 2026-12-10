@@ -196,9 +196,6 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .subj-btn{padding:6px 14px;font-weight:800;font-size:17px}
 .subj-empty{color:var(--muted);font-size:16px;padding:6px 4px}
 .ink.hl{stroke-width:26;stroke-opacity:.42}
-.ink.fbox{stroke-width:7}
-.fbtxt{fill:#fff;font-size:28px;font-weight:700;pointer-events:none}.fbtag{pointer-events:none}
-.btn.fbb{font-weight:700;border-left:10px solid}.btn.fbw{border-left-color:#2a6fb0}.btn.fbp{border-left-color:#2e9b4f}.btn.fbo{border-left-color:#e07b00}
 .ws-count{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.95);border:2px solid var(--ink);border-radius:12px;padding:6px 14px;font-size:22px;font-weight:700;pointer-events:none;font-variant-numeric:tabular-nums}
 .num-disp{min-width:150px;font-size:30px;font-weight:700;padding:4px 14px;border:2px solid var(--line);border-radius:12px;text-align:center;font-variant-numeric:tabular-nums}
 .num-disp small{font-size:16px;font-weight:400}
@@ -298,7 +295,7 @@ var PAGES={};
 var LITE=true;
 var STUDENT_URL='https://alanhuangz.github.io/jiao-classroom/';
 var PAGE_IDS=["59", "60", "61", "62", "63", "69", "70", "71", "72", "73", "74", "75", "b86", "b87", "b88", "b89", "b90", "b91", "b92", "b93", "b94", "b95", "b96", "b97", "b76", "b77", "b78", "b79", "b80", "b81", "b82", "b83", "z76", "z77", "z78", "z79", "z80", "z81", "z82", "z83", "z84", "z85", "z86", "z87", "z88", "z89", "z90", "z91", "z92", "z93", "z94", "z95", "z96", "z97", "z98", "z99", "z108", "z109", "z110", "z111", "z112", "z113", "z114", "z115", "z116", "z117", "z118", "z119", "z120", "z121", "z122", "z123", "z124", "z125", "z126", "z127", "z128", "z129", "z130", "z131", "66", "67", "b98", "b99", "b100", "b101", "b102", "b103", "b104", "b105", "b106", "b107", "b108", "b109", "b110", "b111", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "s68", "s69", "s70", "s71", "s72", "s73", "s74", "s75", "s76", "s77", "s78", "sw18", "sw19", "sw20", "sw21", "b112", "b113", "b114", "b115", "b116", "b117", "b118", "b119", "b120", "b121", "b122", "b123", "b124", "b125", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "b126", "b127", "b128", "b129", "b130", "b131", "b132", "b133", "b134", "b135", "b136", "b137", "b138", "b139", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "bp126", "bp127", "bp128", "bp129", "bp130", "bp131", "bp132", "bp133", "bp134", "bp135", "bp136", "bp137", "bp138", "bp139", "wp103", "wp104", "wp105", "wp106", "wp107", "wp108", "wp109", "wp110", "wp111", "wp112", "wp113"];
-var BUILD_VER='20261210-091505';
+var BUILD_VER='20261210-093719';
 var PREFIX='jiao3-wk-';
 var CLASS_CODE='0301';
 var ROSTER={};
@@ -4215,6 +4212,479 @@ FrDesk.prototype.fuRender=function(){
   '.fu-cmprow{background:#f8fbfd;border:2px solid #d2e2ef;border-radius:14px;padding:6px 10px}'+
   '.fu-cmplb{display:flex;align-items:center;gap:10px;margin-bottom:2px;font-size:20px;font-weight:900}.fu-cmplb .nm{background:#1f6fb8;color:#fff;border-radius:8px;padding:2px 10px;font-size:18px}.fu-cmplb .ex{display:inline-flex;align-items:center;gap:6px;font-size:24px}.fu-cmplb .ct{margin-left:auto;font-size:14px;color:#526575}';
 document.head.appendChild(s);})();
+/* ================= 分數單位練功（fq，四關）＋分數單位後測卷（fqt）  2026-12-10 =================
+   老師的目標：
+   1. 先把單位講清楚（例：1 盒蛋糕平分成 5 塊），孩子看題目問的單位，自己判斷要寫「整數」（幾塊）還是「分數」（幾盒）。
+   2. 一塊一塊拿走：第二塊也還是原來 1 盒的 1/5，一共 2/5（整體不變）。
+   3. 整體變了：問「剩下的」的幾分之幾，整體就是剩下的那些；問「原來 1 盒」，整體是一開始的全部。
+   機制：每關先「練習」（單位字上色、整體提示、第 3 關要先點出整體），練習答對 4 題才進「過關考」（沒有提示，
+   要連續答對 6 題，而且兩種答案都要有，不能只靠一種猜法）；過關考連錯 2 題退回練習。第 4 關混合，連續 8 題。
+   老師格子看得到：在第幾關、練習或過關考、每一題第一次寫什麼、錯在哪（該寫分數寫成整數、整體看錯…）。
+   後測卷 fqt：16 題，不提示、不給對錯，老師看結果。
+   共用 kind 'fr'，在檔案最後把 frNew／frSummary／frTile／FrDesk 的 fq 題號轉給這裡。 */
+TASKS.push(
+  {id:'fq',kind:'fr',unit:'fracq',title:'分數單位練功（四關）',sub:'看單位寫整數或分數・拿走後的整體'},
+  {id:'fqt',kind:'fr',unit:'fracq',title:'分數單位後測卷',sub:'16 題・不提示・老師看結果'}
+);
+var FQ_SC=[
+  {id:'cake',w:'盒',p:'塊',nm:'蛋糕',sh:'bar',ns:[4,5,6,8],v:'吃了',col:'#fbe3c0',col2:'#f2a7bd'},
+  {id:'pizza',w:'個',p:'片',nm:'披薩',sh:'pie',ns:[6,8],v:'吃了',col:'#f6c95f'},
+  {id:'cong',w:'張',p:'片',nm:'蔥油餅',sh:'pie',ns:[4,6,8],v:'吃了',col:'#e9c27d'},
+  {id:'melon',w:'個',p:'片',nm:'西瓜',sh:'pie',ns:[6,8],v:'吃了',col:'#ef5350'},
+  {id:'toast',w:'條',p:'片',nm:'吐司',sh:'bar',ns:[8,10],v:'吃了',col:'#f7e6c4',col2:'#c58b4f'},
+  {id:'rib',w:'條',p:'段',nm:'緞帶',sh:'rib',ns:[5,6,7,9],v:'用了',col:'#ec5f8f'},
+  {id:'cane',w:'根',p:'段',nm:'甘蔗',sh:'rib',ns:[5,6,7],v:'吃了',col:'#8d5a3b'},
+  {id:'choc',w:'片',p:'格',nm:'巧克力',sh:'grid',ns:[6,8,10,12],v:'吃了',col:'#6d4c41'},
+  {id:'tofu',w:'盒',p:'塊',nm:'豆腐',sh:'grid',ns:[4,6,9],v:'用了',col:'#fbf6e9'},
+  {id:'donut',w:'盒',p:'個',nm:'甜甜圈',sh:'it',it:'ring',ns:[6,8],v:'吃了',col:'#f7a1c4'},
+  {id:'egg',w:'盒',p:'顆',nm:'雞蛋',sh:'it',it:'egg',ns:[6,10],v:'用了',col:'#fff3dc'},
+  {id:'candy',w:'包',p:'顆',nm:'糖果',sh:'it',it:'candy',ns:[8,9],v:'吃了',col:'#ff7043'},
+  {id:'orange',w:'袋',p:'顆',nm:'橘子',sh:'it',it:'fruit',ns:[5,6,7],v:'吃了',col:'#ff9800'},
+  {id:'apple',w:'籃',p:'顆',nm:'蘋果',sh:'it',it:'fruit',ns:[4,6,8],v:'吃了',col:'#e53935'},
+  {id:'pencil',w:'打',p:'枝',nm:'鉛筆',sh:'it',it:'pencil',ns:[12],v:'用了',col:'#fbc02d'},
+  {id:'cpen',w:'盒',p:'枝',nm:'色鉛筆',sh:'it',it:'pencil',ns:[8,10,12],v:'用了',col:'multi'},
+  {id:'banana',w:'串',p:'根',nm:'香蕉',sh:'it',it:'banana',ns:[5,6],v:'吃了',col:'#fdd835'},
+  {id:'milk',w:'箱',p:'瓶',nm:'牛奶',sh:'it',it:'bottle',ns:[6,8],v:'喝了',col:'#90caf9'},
+  {id:'flower',w:'束',p:'朵',nm:'花',sh:'it',it:'flower',ns:[5,7],v:'送了',col:'#f06292'},
+  {id:'paper',w:'疊',p:'張',nm:'色紙',sh:'it',it:'sheet',ns:[10],v:'用了',col:'multi'},
+  {id:'dump',w:'盤',p:'顆',nm:'水餃',sh:'it',it:'dump',ns:[8,10,12],v:'吃了',col:'#fffdf2'},
+  {id:'stick',w:'張',p:'個',nm:'貼紙',sh:'it',it:'star',ns:[8,12],v:'用了',col:'#ffca28'},
+  {id:'jelly',w:'盒',p:'個',nm:'果凍',sh:'it',it:'jelly',ns:[6,10],v:'吃了',col:'#ab47bc'}
+];
+var FQ_BY={};FQ_SC.forEach(function(s){FQ_BY[s.id]=s;});
+var FQ_PP=[['媽媽','媽','爸爸','爸'],['哥哥','哥','妹妹','妹'],['小美','美','小華','華'],['阿公','公','阿嬤','嬤'],['小明','明','小安','安'],['姊姊','姊','弟弟','弟']];
+var FQ_TC=['#f08a1c','#8e5cd9'];
+var FQ_MULTI=['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa','#6d4c41','#ec407a','#00acc1','#7cb342','#5c6bc0','#ff7043'];
+var FQ_STG=['看單位','一塊一塊拿走','整體變了','混合挑戰'];
+var FQ_NEED=[6,6,6,8];
+var FQ_ER={U2N:'該寫分數，寫成整數',N2U:'該寫整數，寫成分數',WHOLE:'整體看錯',DEN:'分母錯',NUM:'分子錯',INT:'數字錯',SEL:'找整體點錯',TAKE:'拿的數量錯'};
+var FQ_RULE=[
+  '先看題目問的「單位」！<br>問「幾塊」：數一數，寫<b>整數</b>。<br>問「幾盒」：1 盒被平分成幾塊？不到 1 盒，寫<b>分數</b>。<br><small>（例：1 盒蛋糕平分成 5 塊，拿 3 塊，是 3 塊，也是 '+'<span class="frq"><i>3</i><i>5</i></span>'+' 盒）</small>',
+  '一塊一塊拿走：<br>問的是「1 盒的幾分之幾」，<b>整體一直是原來那 1 盒</b>，被拿走的也還算在整體裡。<br><small>（例：5 塊拿走 1 塊是 <span class="frq"><i>1</i><i>5</i></span> 盒，再拿走 1 塊，還是 <span class="frq"><i>1</i><i>5</i></span> 盒，一共 <span class="frq"><i>2</i><i>5</i></span> 盒）</small>',
+  '先找「整體」！<br>問「<b>剩下的</b>」的幾分之幾：整體就是剩下的那些。<br>問「<b>原來 1 盒</b>」的幾分之幾：整體是一開始的全部。<br>分母＝整體有幾塊。',
+  '全部混在一起！<br>每一題都先想：題目問的是什麼單位？整體是哪些？<br>連續答對 8 題就過關。'
+];
+function fqIs(id){return id==='fq'||id==='fqt';}
+function fqR(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function fqPick(a){return a[Math.floor(Math.random()*a.length)];}
+function fqShuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fqF(a,b){return '<span class="frq"><i>'+a+'</i><i>'+b+'</i></span>';}
+/* 題目文字：{W}＝整體單位、{P}＝一份的單位、[[a/b]]＝分數；col＝練習時把單位字上色 */
+function fqTx(s,sc,col){return esc(s||'').replace(/\{W\}/g,col?'<b class="fqw">'+sc.w+'</b>':sc.w).replace(/\{P\}/g,col?'<b class="fqp">'+sc.p+'</b>':sc.p).replace(/\[\[(\d+)\/(\d+)\]\]/g,function(m,a,b){return fqF(a,b);});}
+function fqPl(s,sc){return (s||'').replace(/\{W\}/g,sc.w).replace(/\{P\}/g,sc.p).replace(/\[\[(\d+)\/(\d+)\]\]/g,'$1/$2');}
+function fqDef(sc,n,col){var W=col?'<b class="fqw">'+sc.w+'</b>':sc.w,P=col?'<b class="fqp">'+sc.p+'</b>':sc.p;return sc.sh==='it'?'1 '+W+esc(sc.nm)+'有 '+n+' '+P+'。':'1 '+W+esc(sc.nm)+'平分成一樣大的 '+n+' '+P+'。';}
+function fqAnsTx(a){return a.f?a.f[0]+'/'+a.f[1]:String(a.i);}
+function fqPickSc(st,minN){var rec=st.rc||[];var c=FQ_SC.filter(function(s){return rec.indexOf(s.id)<0&&s.ns.some(function(n){return n>=(minN||2);});});if(!c.length)c=FQ_SC;var sc=fqPick(c);st.rc=rec.concat([sc.id]).slice(-6);return sc;}
+function fqPickN(sc,minN){var a=sc.ns.filter(function(n){return n>=(minN||2);});return fqPick(a.length?a:sc.ns);}
+
+/* ---------- 出題：一回合（同一個情境）有幾個步驟，每一步是一題 ---------- */
+function fqGen1(st,twin){
+  var sc=fqPickSc(st,3),n=fqPickN(sc,3),k=fqR(1,Math.min(9,n-1)),pp=fqR(0,FQ_PP.length-1),A=FQ_PP[pp][0];
+  var g=Math.random()<.5?'p':'w',a1=Math.random()<.65?(g==='p'?'w':'p'):g;
+  var say=g==='p'?A+sc.v+' '+k+' {P}'+sc.nm+'。':A+sc.v+' [['+k+'/'+n+']] {W}'+sc.nm+'。';
+  function mk(a){return {say:say,ask:A+sc.v+'幾'+(a==='w'?'{W}':'{P}')+'？',ans:a==='w'?{f:[k,n]}:{i:k},cat:'u',tag:a==='w'?'f':'i',gf:g==='w'?1:0};}
+  var s1=mk(a1);s1.tk={w:0,k:k};var steps=[s1];
+  if(twin){var s2=mk(a1==='w'?'p':'w');s2.say='';steps.push(s2);}
+  return {sc:sc.id,n:n,pp:pp,k1:k,mk:fqZeros(n),steps:steps,j:0};
+}
+function fqGen2(st){
+  var sc=fqPickSc(st,4),n=fqPickN(sc,4),k1=fqR(1,Math.min(3,n-2)),k2=fqR(1,Math.min(3,n-k1-1)),pp=fqR(0,FQ_PP.length-1),A=FQ_PP[pp][0],B=FQ_PP[pp][2];
+  var s1=Math.random()<.3?{say:A+'拿走 [['+k1+'/'+n+']] {W}'+sc.nm+'。',ask:A+'拿走幾{P}？',ans:{i:k1},tag:'S1',gf:1}:{say:A+'拿走 '+k1+' {P}'+sc.nm+'。',ask:A+'拿走的是幾{W}？',ans:{f:[k1,n]},tag:'S1'};
+  s1.tk={w:0,k:k1};
+  var s2={say:B+'又拿走 '+k2+' {P}。',tk:{w:1,k:k2},ask:Math.random()<.5?B+'拿走的是幾{W}？':B+'拿走的是 1 {W}'+sc.nm+'的幾分之幾？',ans:{f:[k2,n]},tag:'S2'};
+  var s3=fqPick([{ask:'兩個人一共拿走幾{W}？',ans:{f:[k1+k2,n]},tag:'ST'},{ask:'兩個人一共拿走幾{P}？',ans:{i:k1+k2},tag:'SP'},{ask:'還剩下幾{W}'+sc.nm+'？',ans:{f:[n-k1-k2,n]},tag:'SR'}]);s3.say='';
+  [s1,s2,s3].forEach(function(s){s.cat='s';});
+  return {sc:sc.id,n:n,pp:pp,k1:k1,k2:k2,mk:fqZeros(n),steps:[s1,s2,s3],j:0};
+}
+function fqGen3(st){
+  var sc=fqPickSc(st,5),n=fqPickN(sc,5),k1=fqR(1,Math.min(3,n-3)),m=n-k1,k2=fqR(1,Math.min(3,m-2)),pp=fqR(0,FQ_PP.length-1),A=FQ_PP[pp][0],B=FQ_PP[pp][2];
+  var s1=Math.random()<.5?{ask:'還剩下幾{P}？',ans:{i:m},tag:'RP'}:{ask:A+'拿走的是幾{W}？',ans:{f:[k1,n]},tag:'R1'};
+  s1.say=A+'先拿走 '+k1+' {P}'+sc.nm+'。';s1.tk={w:0,k:k1};
+  var sR={ask:B+'拿走的，是「剩下的'+sc.nm+'」的幾分之幾？',ans:{f:[k2,m]},tag:'R',wh:'R'},sO={ask:B+'拿走的，是「原來 1 {W}'+sc.nm+'」的幾分之幾？',ans:{f:[k2,n]},tag:'O',wh:'O'};
+  var pr=Math.random()<.5?[sR,sO]:[sO,sR];
+  pr[0].say=B+'從剩下的'+sc.nm+'裡，拿走 '+k2+' {P}。';pr[0].tk={w:1,k:k2};pr[1].say='';
+  [s1,sR,sO].forEach(function(s){s.cat='r';});
+  return {sc:sc.id,n:n,pp:pp,k1:k1,k2:k2,m:m,mk:fqZeros(n),steps:[s1,pr[0],pr[1]],j:0};
+}
+function fqZeros(n){var a=[];for(var i=0;i<n;i++)a.push(0);return a;}
+function fqGenRun(st){
+  var g=st.stg;if(g===4){var r=Math.random();g=r<.4?1:r<.7?2:3;}
+  return g===1?fqGen1(st,st.ph==='p'||Math.random()<.5):g===2?fqGen2(st):fqGen3(st);
+}
+function fqScaf(st){return st.id==='fq'&&st.stg<4&&st.ph==='p';}
+function fqStep(st){return st.run&&st.run.steps[st.run.j];}
+function fqNeedWhole(st,s){return !!(s&&s.wh&&fqScaf(st)&&st.stg===3);}
+function fqW(st){var s=fqStep(st);return {st:s&&s.tk?'take':fqNeedWhole(st,s)?'whole':'ans',sel:[],fm:'',e:{},f:'',msg:'',good:0,tries:0,terr:0,serr:0,hw:0,li:-1};}
+function fqWholeIdx(run,wh){var a=[];for(var i=0;i<run.n;i++){if(wh==='O'||run.mk[i]!==1)a.push(i);}return a;}
+function fqNew(id){
+  if(id==='fqt')return fqtNew();
+  var st={k:'fr',ver:1,id:'fq',stg:1,maxS:1,ph:'p',pc:0,sk:[],wg:0,pass:[0,0,0,0],done:false,view:'intro',run:null,w:null,log:[],ct:{u:[0,0],s:[0,0],r:[0,0]},er:{},rc:[]};
+  st.run=fqGenRun(st);st.w=fqW(st);return st;
+}
+function fqLog(st,o){st.log.push(o);while(st.log.length>40)st.log.shift();}
+
+/* ---------- 判斷對錯、錯在哪 ---------- */
+function fqRead(w){if(w.fm==='i'){if(w.e.a==null||w.e.a==='')return null;return {i:+w.e.a};}if(w.fm==='f'){if(!w.e.n||!w.e.d)return null;return {f:[+w.e.n,+w.e.d]};}return null;}
+function fqSame(a,b){return a.f?(!!b.f&&a.f[0]===b.f[0]&&a.f[1]===b.f[1]):(b.i!=null&&a.i===b.i);}
+function fqErr(s,run,got){
+  var a=s.ans;
+  if(a.f&&got.i!=null)return 'U2N';
+  if(a.i!=null&&got.f)return 'N2U';
+  if(a.i!=null)return 'INT';
+  if(got.f[1]!==a.f[1]){
+    if(s.tag==='R'&&got.f[1]===run.n)return 'WHOLE';
+    if(s.tag==='O'&&got.f[1]===run.m)return 'WHOLE';
+    if((s.tag==='S2'||s.tag==='ST'||s.tag==='SR')&&(got.f[1]===run.n-run.k1||got.f[1]===run.n-run.k1-(run.k2||0)))return 'WHOLE';
+    return 'DEN';
+  }
+  return 'NUM';
+}
+function fqHelp(s,run,e,tries){
+  var sc=FQ_BY[run.sc],W=sc.w,P=sc.p,n=run.n,P2=FQ_PP[run.pp],A=P2[0],B=P2[2],t;
+  if(e==='U2N')t='題目問的是幾「'+W+'」。1 '+W+'有 '+n+' '+P+'，不到 1 '+W+'，要用分數寫：是 1 '+W+'的幾分之幾？';
+  else if(e==='N2U')t=s.tag==='RP'?'題目問的是「還剩下幾'+P+'」，數一數剩下的，用整數寫就好。':'題目問的是幾「'+P+'」，數一數有幾'+P+'，用整數寫就好。';
+  else if(e==='WHOLE'){
+    if(s.tag==='R')t='題目問的是「剩下的'+sc.nm+'」的幾分之幾。整體是'+A+'拿走以後剩下的那些（'+B+'拿的也在裡面），不是原來全部。看藍色虛線框，數一數整體有幾'+P+'。';
+    else if(s.tag==='O')t='題目問的是「原來 1 '+W+'」的幾分之幾。整體是一開始的全部，被'+A+'拿走的也要算。看藍色虛線框，數一數。';
+    else t='題目問的是幾「'+W+'」，整體還是原來的 1 '+W+'（'+n+' '+P+'），被拿走的也要算進去。';
+  }
+  else if(e==='DEN')t='分母要看「整體」被平分成幾'+P+'。看藍色虛線框，數一數整體有幾'+P+'。';
+  else if(e==='NUM')t=s.tag==='SR'?'分子是還剩下幾'+P+'。再數一數。':s.tag==='ST'?'分子是兩個人一共拿走幾'+P+'。再數一數。':'分子是拿了幾'+P+'。再數一數。';
+  else t='再數一數。';
+  if(tries>=3)t+='（答案是 '+fqAnsTx(s.ans)+'，照著寫一次）';
+  return t;
+}
+function fqGood(s,run){
+  var sc=FQ_BY[run.sc],W=sc.w,P=sc.p,n=run.n,P2=FQ_PP[run.pp],B=P2[2],a=s.ans,x=a.f?a.f[0]:a.i;
+  if(s.tag==='R')return '對！整體是剩下的 '+run.m+' '+P+'，'+B+'拿 '+run.k2+' '+P+'，是剩下的 '+fqF(run.k2,run.m)+'。';
+  if(s.tag==='O')return '對！整體是原來的 '+n+' '+P+'，'+B+'拿 '+run.k2+' '+P+'，是原來 1 '+W+'的 '+fqF(run.k2,n)+'。';
+  if(s.tag==='S2')return '對！整體還是原來的 1 '+W+'（'+n+' '+P+'），'+B+'拿的 '+run.k2+' '+P+'是 '+fqF(run.k2,n)+' '+W+'。';
+  if(s.tag==='RP')return '對！還剩下 '+x+' '+P+'。';
+  if(a.f)return '對！問的是幾「'+W+'」：1 '+W+'有 '+n+' '+P+'，'+x+' '+P+'就是 '+fqF(x,n)+' '+W+'。';
+  return '對！問的是幾「'+P+'」，'+(s.gf?fqF(x,n)+' '+W+'就是 '+x+' '+P+'。':'數一數就是 '+x+' '+P+'。');
+}
+function fqPassOk(st){
+  var sk=st.sk,g=st.stg;function c(f){return sk.filter(f).length;}
+  if(sk.length<FQ_NEED[g-1])return false;
+  if(g===1)return c(function(x){return x==='u.i';})>=2&&c(function(x){return x==='u.f';})>=2;
+  if(g===2)return c(function(x){return x==='s.S2';})>=2;
+  if(g===3)return c(function(x){return x==='r.R';})>=2&&c(function(x){return x==='r.O';})>=2;
+  return c(function(x){return x[0]==='u';})>=2&&c(function(x){return x[0]==='s';})>=2&&c(function(x){return x==='r.R'||x==='r.O';})>=2;
+}
+function fqNeedTx(st){
+  var sk=st.sk,g=st.stg,need=FQ_NEED[g-1];function c(f){return sk.filter(f).length;}var t=[];
+  if(sk.length<need)t.push('再對 '+(need-sk.length)+' 題');
+  if(g===1){var i=2-c(function(x){return x==='u.i';}),f=2-c(function(x){return x==='u.f';});if(i>0)t.push('寫整數的 '+i+' 題');if(f>0)t.push('寫分數的 '+f+' 題');}
+  if(g===2){var s2=2-c(function(x){return x==='s.S2';});if(s2>0)t.push('「第二個人拿的」'+s2+' 題');}
+  if(g===3){var r=2-c(function(x){return x==='r.R';}),o=2-c(function(x){return x==='r.O';});if(r>0)t.push('「剩下的」'+r+' 題');if(o>0)t.push('「原來的」'+o+' 題');}
+  return t.join('、');
+}
+function fqCheck(st){
+  var w=st.w,s=fqStep(st),run=st.run,got=fqRead(w);
+  if(!w.fm){w.msg='先決定：這題要寫整數，還是分數？';w.good=0;return;}
+  if(!got){w.msg='還沒寫完喔。';w.good=0;return;}
+  var ok=fqSame(s.ans,got),e=ok?'':fqErr(s,run,got),sc=FQ_BY[run.sc];
+  if(w.tries===0){
+    var cat=s.cat,code=cat+'.'+s.tag;st.ct[cat][1]++;if(ok)st.ct[cat][0]++;
+    if(!ok)st.er[e]=(st.er[e]||0)+1;
+    fqLog(st,{g:st.stg,p:st.ph,q:fqPl(s.ask,sc).slice(0,30),a:fqAnsTx(got),c:fqAnsTx(s.ans),ok:ok?1:0,e:e,n:1,t:w.terr?1:0,s:w.serr?1:0});w.li=st.log.length-1;
+    if(st.ph==='p'){if(ok)st.pc++;}
+    else{if(ok){st.sk.push(code);st.sk=st.sk.slice(-20);st.wg=0;if(fqPassOk(st))st.pend=1;}else{st.sk=[];st.wg++;}}
+  }else if(st.log[w.li])st.log[w.li].n=w.tries+1;
+  w.tries++;
+  if(ok){w.st='done';w.good=1;w.msg=fqGood(s,run);w.hw=0;}
+  else{w.good=0;w.hw=1;w.msg=fqHelp(s,run,e,w.tries);}
+}
+function fqTook(st){
+  var w=st.w,s=fqStep(st),run=st.run,who=s.tk.w+1,c=run.mk.filter(function(v){return v===who;}).length,sc=FQ_BY[run.sc],k=s.tk.k;
+  if(c===k){w.st=fqNeedWhole(st,s)?'whole':'ans';w.msg='';w.good=0;return;}
+  if(!w.terr)st.er.TAKE=(st.er.TAKE||0)+1;w.terr++;
+  var gf=/\[\[/.test(s.say);
+  w.msg=c<k?'還不夠喔，再讀一次題目。':'拿太多了，再讀一次題目。';
+  if(gf)w.msg+=' 1 '+sc.w+'平分成 '+run.n+' '+sc.p+'，'+fqF(k,run.n)+' '+sc.w+'是其中的幾'+sc.p+'？';
+  w.good=0;
+}
+function fqWholeOk(st){
+  var w=st.w,s=fqStep(st),run=st.run,want=fqWholeIdx(run,s.wh),sel=w.sel.slice().sort(function(a,b){return a-b;}),sc=FQ_BY[run.sc],P2=FQ_PP[run.pp];
+  if(sel.length===want.length&&sel.every(function(v,i){return v===want[i];})){w.st='ans';w.good=1;w.msg='對！整體有 '+want.length+' '+sc.p+'。現在想一想要怎麼寫。';return;}
+  if(!w.serr)st.er.SEL=(st.er.SEL||0)+1;w.serr++;w.good=0;
+  w.msg=s.wh==='R'?'題目說「剩下的'+sc.nm+'」：是'+P2[0]+'拿走以後剩下的那些（'+P2[2]+'拿的也在裡面），'+P2[0]+'拿的不算。':'題目說「原來 1 '+sc.w+sc.nm+'」：一開始的全部都算，被拿走的也要點。';
+  if(w.serr>=2)w.hw=1;
+}
+function fqNext(st){
+  var run=st.run;
+  if(st.pend){st.pend=0;var g=st.stg;st.pass[g-1]=1;fqLog(st,{ev:'P',g:g});st.sk=[];st.wg=0;
+    if(g>=4){st.done=true;st.view='done';return;}
+    st.stg=g+1;st.maxS=Math.max(st.maxS,g+1);st.ph=st.stg===4?'g':'p';st.pc=0;st.view='pass';st.run=fqGenRun(st);st.w=fqW(st);return;}
+  if(run.j+1<run.steps.length){run.j++;st.w=fqW(st);return;}
+  if(st.stg<4&&st.ph==='p'&&st.pc>=4){st.ph='g';st.sk=[];st.wg=0;fqLog(st,{ev:'G',g:st.stg});st.view='gstart';}
+  else if(st.stg<4&&st.ph==='g'&&st.wg>=2){st.ph='p';st.pc=2;st.sk=[];st.wg=0;fqLog(st,{ev:'B',g:st.stg});st.view='back';}
+  st.run=fqGenRun(st);st.w=fqW(st);
+}
+
+/* ---------- 畫圖：連續量（圓、長條、格子）和離散量（盒子裡的東西） ---------- */
+function fqN(v){return Math.round(v*10)/10;}
+function fqGeo(sc,n){
+  var P=[],bg='',fg='';
+  if(sc.sh==='pie'){
+    var cx=320,cy=170,R=145;bg='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R+14)+'" fill="#eef2f5"/>';
+    for(var i=0;i<n;i++){var a0=(-90+i*360/n)*Math.PI/180,a1=(-90+(i+1)*360/n)*Math.PI/180,am=(a0+a1)/2;
+      var d='M'+cx+' '+cy+'L'+fqN(cx+R*Math.cos(a0))+' '+fqN(cy+R*Math.sin(a0))+'A'+R+' '+R+' 0 0 1 '+fqN(cx+R*Math.cos(a1))+' '+fqN(cy+R*Math.sin(a1))+'Z';
+      var deco='';if(sc.id==='pizza')[.42,.72].forEach(function(t,j){deco+='<circle cx="'+fqN(cx+R*t*Math.cos(am+(j?.12:-.1)))+'" cy="'+fqN(cy+R*t*Math.sin(am+(j?.12:-.1)))+'" r="10" fill="#d84a3a"/>';});
+      else if(sc.id==='melon')[.55,.7].forEach(function(t,j){deco+='<ellipse cx="'+fqN(cx+R*t*Math.cos(am+(j?.1:-.1)))+'" cy="'+fqN(cy+R*t*Math.sin(am+(j?.1:-.1)))+'" rx="3" ry="5" fill="#222"/>';});
+      else if(sc.id==='cong')[.4,.65].forEach(function(t,j){deco+='<circle cx="'+fqN(cx+R*t*Math.cos(am+(j?.15:-.12)))+'" cy="'+fqN(cy+R*t*Math.sin(am+(j?.15:-.12)))+'" r="5" fill="#6fa33a"/>';});
+      P.push({d:d,cx:fqN(cx+R*.6*Math.cos(am)),cy:fqN(cy+R*.6*Math.sin(am)),fill:sc.col,deco:deco});}
+    if(sc.id==='pizza')fg='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R-4)+'" fill="none" stroke="#d9a441" stroke-width="9" pointer-events="none"/>';
+    if(sc.id==='melon')fg='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R-5)+'" fill="none" stroke="#2e7d32" stroke-width="11" pointer-events="none"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(R-13)+'" fill="none" stroke="#c8e6c9" stroke-width="5" pointer-events="none"/>';
+  }else if(sc.sh==='bar'||sc.sh==='rib'){
+    var x0=sc.sh==='bar'?60:40,W=sc.sh==='bar'?520:560,y0=sc.sh==='bar'?95:145,H=sc.sh==='bar'?150:(sc.id==='cane'?58:50),pw=W/n;
+    for(var j=0;j<n;j++){var x=x0+j*pw,d2='M'+fqN(x)+' '+y0+'h'+fqN(pw)+'v'+H+'h'+fqN(-pw)+'Z',dc='';
+      if(sc.id==='cake')dc='<rect x="'+fqN(x)+'" y="'+y0+'" width="'+fqN(pw)+'" height="34" fill="'+sc.col2+'" pointer-events="none"/><circle cx="'+fqN(x+pw/2)+'" cy="'+(y0+12)+'" r="8" fill="#e53935" pointer-events="none"/>';
+      if(sc.id==='toast')dc='<rect x="'+fqN(x+3)+'" y="'+(y0+3)+'" width="'+fqN(pw-6)+'" height="'+(H-6)+'" fill="none" stroke="'+sc.col2+'" stroke-width="5" rx="8" pointer-events="none"/>';
+      if(sc.id==='rib')dc='<rect x="'+fqN(x)+'" y="'+(y0+20)+'" width="'+fqN(pw)+'" height="10" fill="#f8bbd0" pointer-events="none"/>';
+      if(sc.id==='cane')dc='<rect x="'+fqN(x)+'" y="'+(y0+8)+'" width="'+fqN(pw)+'" height="8" fill="#a1754f" pointer-events="none"/>';
+      P.push({d:d2,cx:fqN(x+pw/2),cy:y0+H/2,fill:sc.col,deco:dc});}
+  }else if(sc.sh==='grid'){
+    var RC={4:[2,2],6:[2,3],8:[2,4],9:[3,3],10:[2,5],12:[3,4]}[n]||[1,n],r=RC[0],c=RC[1],cs=Math.min(500/c,250/r),gx=320-c*cs/2,gy=170-r*cs/2;
+    bg='<rect x="'+fqN(gx-10)+'" y="'+fqN(gy-10)+'" width="'+fqN(c*cs+20)+'" height="'+fqN(r*cs+20)+'" rx="12" fill="'+(sc.id==='choc'?'#c9a27e':'#dfe8ee')+'"/>';
+    for(var q=0;q<n;q++){var rr=Math.floor(q/c),cc=q%c,xx=gx+cc*cs,yy=gy+rr*cs;
+      P.push({d:'M'+fqN(xx+3)+' '+fqN(yy+3)+'h'+fqN(cs-6)+'v'+fqN(cs-6)+'h'+fqN(-cs+6)+'Z',cx:fqN(xx+cs/2),cy:fqN(yy+cs/2),fill:sc.col,deco:sc.id==='choc'?'<rect x="'+fqN(xx+14)+'" y="'+fqN(yy+14)+'" width="'+fqN(cs-28)+'" height="'+fqN(cs-28)+'" rx="5" fill="#8d6e63" pointer-events="none"/>':''});}
+  }else{
+    var cont={'盒':['#f3e5d0','#c9a97c'],'箱':['#f3e5d0','#c9a97c'],'打':['#fff8e1','#e0c070'],'包':['#e3f2fd','#90caf9'],'袋':['#e8f5e9','#a5d6a7'],'籃':['#efd3a6','#b5854b'],'盤':['#f5f7f8','#cfd8dc'],'張':['#ffffff','#cfd8dc'],'束':['#eef7ee','#a5d6a7'],'串':['#fffde7','#e6d98a'],'疊':['#f7f7f7','#d0d0d0']}[sc.w]||['#f3e5d0','#c9a97c'];
+    bg=sc.w==='盤'?'<ellipse cx="320" cy="170" rx="300" ry="150" fill="'+cont[0]+'" stroke="'+cont[1]+'" stroke-width="5"/>':'<rect x="30" y="28" width="580" height="284" rx="26" fill="'+cont[0]+'" stroke="'+cont[1]+'" stroke-width="5"/>';
+    var cols=n<=6?n:Math.ceil(n/2),rows=Math.ceil(n/cols),cw=540/cols,rh=Math.min(125,250/rows),rad=Math.min(cw,rh)*.38;
+    for(var t=0;t<n;t++){var co=t%cols,ro=Math.floor(t/cols),inRow=ro===rows-1?n-ro*cols:cols,ox=50+(540-inRow*cw)/2;
+      var icx=fqN(ox+cw*(co+.5)),icy=fqN(170+(ro-(rows-1)/2)*rh);
+      P.push({it:sc.it,cx:icx,cy:icy,r:fqN(rad),fill:sc.col==='multi'?FQ_MULTI[t%12]:sc.col,i:t});}
+  }
+  return {P:P,bg:bg,fg:fg};
+}
+function fqItem(p){
+  var cx=p.cx,cy=p.cy,r=p.r,c=p.fill;
+  switch(p.it){
+  case 'ring':return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+c+'" stroke="#c97a99" stroke-width="3"/><circle cx="'+cx+'" cy="'+cy+'" r="'+fqN(r*.36)+'" fill="#f3e5d0" stroke="#c97a99" stroke-width="2"/><path d="M'+fqN(cx-r*.6)+' '+fqN(cy-r*.3)+'l6 -4M'+fqN(cx+r*.5)+' '+fqN(cy-r*.5)+'l-5 5M'+fqN(cx+r*.2)+' '+fqN(cy+r*.62)+'l6 2" stroke="#fff" stroke-width="3" stroke-linecap="round"/>';
+  case 'egg':return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+fqN(r*.72)+'" ry="'+fqN(r*.95)+'" fill="'+c+'" stroke="#d9c39a" stroke-width="3"/>';
+  case 'candy':return '<path d="M'+fqN(cx-r*.62)+' '+cy+'l'+fqN(-r*.38)+' '+fqN(-r*.35)+'v'+fqN(r*.7)+'Z M'+fqN(cx+r*.62)+' '+cy+'l'+fqN(r*.38)+' '+fqN(-r*.35)+'v'+fqN(r*.7)+'Z" fill="#ffd180"/><ellipse cx="'+cx+'" cy="'+cy+'" rx="'+fqN(r*.66)+'" ry="'+fqN(r*.5)+'" fill="'+c+'"/>';
+  case 'fruit':return '<circle cx="'+cx+'" cy="'+fqN(cy+r*.1)+'" r="'+fqN(r*.85)+'" fill="'+c+'"/><path d="M'+cx+' '+fqN(cy-r*.7)+'v'+fqN(-r*.28)+'" stroke="#6d4c41" stroke-width="4" stroke-linecap="round"/><ellipse cx="'+fqN(cx+r*.26)+'" cy="'+fqN(cy-r*.86)+'" rx="'+fqN(r*.26)+'" ry="'+fqN(r*.12)+'" fill="#43a047"/>';
+  case 'pencil':return '<rect x="'+fqN(cx-r*.22)+'" y="'+fqN(cy-r*.95)+'" width="'+fqN(r*.44)+'" height="'+fqN(r*1.45)+'" fill="'+c+'" stroke="#555" stroke-width="1.5"/><path d="M'+fqN(cx-r*.22)+' '+fqN(cy+r*.5)+'L'+cx+' '+fqN(cy+r*1.05)+'L'+fqN(cx+r*.22)+' '+fqN(cy+r*.5)+'Z" fill="#f1d7a8" stroke="#555" stroke-width="1.5"/><path d="M'+fqN(cx-r*.07)+' '+fqN(cy+r*.88)+'L'+cx+' '+fqN(cy+r*1.05)+'L'+fqN(cx+r*.07)+' '+fqN(cy+r*.88)+'Z" fill="#333"/>';
+  case 'banana':return '<path d="M'+fqN(cx-r*.85)+' '+fqN(cy-r*.35)+'Q'+cx+' '+fqN(cy+r*1.05)+' '+fqN(cx+r*.85)+' '+fqN(cy-r*.35)+'Q'+cx+' '+fqN(cy+r*.45)+' '+fqN(cx-r*.85)+' '+fqN(cy-r*.35)+'Z" fill="'+c+'" stroke="#c9a400" stroke-width="2.5"/>';
+  case 'bottle':return '<rect x="'+fqN(cx-r*.42)+'" y="'+fqN(cy-r*.35)+'" width="'+fqN(r*.84)+'" height="'+fqN(r*1.3)+'" rx="8" fill="#fff" stroke="'+c+'" stroke-width="4"/><rect x="'+fqN(cx-r*.42)+'" y="'+fqN(cy+r*.1)+'" width="'+fqN(r*.84)+'" height="'+fqN(r*.4)+'" fill="'+c+'"/><rect x="'+fqN(cx-r*.18)+'" y="'+fqN(cy-r*.78)+'" width="'+fqN(r*.36)+'" height="'+fqN(r*.45)+'" fill="#fff" stroke="'+c+'" stroke-width="3"/><rect x="'+fqN(cx-r*.22)+'" y="'+fqN(cy-r*.95)+'" width="'+fqN(r*.44)+'" height="'+fqN(r*.2)+'" fill="#1e88e5"/>';
+  case 'flower':var s='<path d="M'+cx+' '+fqN(cy+r*.3)+'v'+fqN(r*.75)+'" stroke="#43a047" stroke-width="4"/>';for(var k=0;k<5;k++){var a=k*72*Math.PI/180-Math.PI/2;s+='<circle cx="'+fqN(cx+r*.42*Math.cos(a))+'" cy="'+fqN(cy-r*.12+r*.42*Math.sin(a))+'" r="'+fqN(r*.32)+'" fill="'+c+'"/>';}return s+'<circle cx="'+cx+'" cy="'+fqN(cy-r*.12)+'" r="'+fqN(r*.2)+'" fill="#fdd835"/>';
+  case 'sheet':return '<rect x="'+fqN(cx-r*.75)+'" y="'+fqN(cy-r*.75)+'" width="'+fqN(r*1.5)+'" height="'+fqN(r*1.5)+'" fill="'+c+'" stroke="#fff" stroke-width="3" transform="rotate('+((p.i%3-1)*6)+' '+cx+' '+cy+')"/>';
+  case 'dump':return '<path d="M'+fqN(cx-r*.95)+' '+fqN(cy+r*.35)+'Q'+cx+' '+fqN(cy-r*1.15)+' '+fqN(cx+r*.95)+' '+fqN(cy+r*.35)+'Z" fill="'+c+'" stroke="#cbbfa8" stroke-width="3"/><path d="M'+fqN(cx-r*.4)+' '+fqN(cy-r*.2)+'l4 -8M'+cx+' '+fqN(cy-r*.4)+'l0 -8M'+fqN(cx+r*.4)+' '+fqN(cy-r*.2)+'l-4 -8" stroke="#cbbfa8" stroke-width="3"/>';
+  case 'star':var d='';for(var m=0;m<10;m++){var rr=m%2?r*.42:r*.95,aa=m*36*Math.PI/180-Math.PI/2;d+=(m?'L':'M')+fqN(cx+rr*Math.cos(aa))+' '+fqN(cy+rr*Math.sin(aa));}return '<path d="'+d+'Z" fill="'+c+'" stroke="#f9a825" stroke-width="2.5"/>';
+  case 'jelly':return '<path d="M'+fqN(cx-r*.75)+' '+fqN(cy-r*.5)+'L'+fqN(cx+r*.75)+' '+fqN(cy-r*.5)+'L'+fqN(cx+r*.5)+' '+fqN(cy+r*.85)+'L'+fqN(cx-r*.5)+' '+fqN(cy+r*.85)+'Z" fill="'+c+'" fill-opacity=".85"/><ellipse cx="'+cx+'" cy="'+fqN(cy-r*.5)+'" rx="'+fqN(r*.75)+'" ry="'+fqN(r*.2)+'" fill="#e1bee7"/>';
+  }
+  return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+c+'"/>';
+}
+/* mk：0 還在、1 第一個人拿走、2 第二個人拿走、3 自己做的記號（後測）；sel：點出的整體；hw：老師提示的整體 */
+function fqPic(scId,n,mk,o){
+  o=o||{};var sc=FQ_BY[scId],G=fqGeo(sc,n),pp=FQ_PP[o.pp||0],sel=o.sel||[],hw=o.hw||[];
+  var s='<svg class="fq-svg" viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg">'+G.bg;
+  G.P.forEach(function(p,i){
+    var m=mk[i]||0,gone=m===1||m===2,body=p.it?fqItem(p):'<path d="'+p.d+'" fill="'+p.fill+'" stroke="#fff" stroke-width="3"/>'+(p.deco||'');
+    s+='<g class="fqpc'+(o.tap?' tap':'')+'"'+(o.tap?' data-p="'+i+'"':'')+'>';
+    if(p.it)s+='<circle cx="'+p.cx+'" cy="'+p.cy+'" r="'+fqN(p.r*1.18)+'" fill="#fff" fill-opacity=".01"/>';
+    s+='<g'+(gone?' opacity=".26"':'')+'>'+body+'</g>';
+    if(gone){var col=FQ_TC[m-1];s+=(p.it?'<circle cx="'+p.cx+'" cy="'+p.cy+'" r="'+fqN(p.r*1.08)+'" fill="none" stroke="'+col+'" stroke-width="4" stroke-dasharray="8 6"/>':'<path d="'+p.d+'" fill="none" stroke="'+col+'" stroke-width="4" stroke-dasharray="9 7"/>')+'<circle cx="'+p.cx+'" cy="'+p.cy+'" r="17" fill="'+col+'"/><text x="'+p.cx+'" y="'+fqN(+p.cy+7)+'" class="fq-tg">'+esc(pp[m===1?1:3])+'</text>';}
+    if(m===3)s+='<circle cx="'+fqN(+p.cx+(p.r||20)*.7)+'" cy="'+fqN(+p.cy-(p.r||20)*.7)+'" r="13" fill="#455a64"/><text x="'+fqN(+p.cx+(p.r||20)*.7)+'" y="'+fqN(+p.cy-(p.r||20)*.7+6)+'" class="fq-tg sm">✓</text>';
+    s+='</g>';
+  });
+  s+=G.fg;
+  G.P.forEach(function(p,i){
+    var on=sel.indexOf(i)>=0,h=hw.indexOf(i)>=0;if(!on&&!h)return;
+    var a=on?' stroke="#1e63c6" stroke-width="7"':' stroke="#1e63c6" stroke-width="5" stroke-dasharray="10 7"';
+    s+=p.it?'<circle cx="'+p.cx+'" cy="'+p.cy+'" r="'+fqN(p.r*1.16)+'" fill="none"'+a+' pointer-events="none"/>':'<path d="'+p.d+'" fill="'+(on?'#1e63c6':'none')+'" fill-opacity=".12"'+a+' pointer-events="none"/>';
+  });
+  return s+'</svg>';
+}
+
+/* ---------- 學生畫面 ---------- */
+function fqAnsHTML(w,s,sc,col,live){
+  var m=/幾\{W\}/.test(s.ask)?sc.w:/幾\{P\}/.test(s.ask)?sc.p:'',e=w.e;
+  function box(f){return '<button type="button" class="rm-ab'+(live&&w.f===f&&w.st!=='done'?' f':'')+'" data-a="f" data-v="'+f+'">'+esc(e[f]==null?'':e[f])+'</button>';}
+  var h2='<div class="fq-line">答：'+(w.fm==='i'?box('a'):w.fm==='f'?'<span class="fr-frac">'+box('n')+'<i></i>'+box('d')+'</span>':'<span class="fq-blank">？</span>')+(m?' <span class="fq-u">'+(col?'<b class="'+(m===sc.w?'fqw':'fqp')+'">'+m+'</b>':m)+'</span>':'')+'</div>';
+  if(live&&w.st!=='done')h2+='<div class="fq-fmq">要寫整數，還是寫分數？</div><div class="fq-fm"><button type="button" data-a="fm" data-v="i" class="'+(w.fm==='i'?'on':'')+'">寫整數 □</button><button type="button" data-a="fm" data-v="f" class="'+(w.fm==='f'?'on':'')+'">寫分數 <span class="frq"><i>□</i><i>□</i></span></button></div>';
+  return h2;
+}
+function fqStory(st,col){
+  var run=st.run,sc=FQ_BY[run.sc],h2='';
+  for(var i=0;i<=run.j;i++){var s=run.steps[i];if(s.say)h2+='<p class="'+(i===run.j?'now':'')+'">'+fqTx(s.say,sc,col)+'</p>';}
+  return h2;
+}
+function fqChips(st){
+  var h2='<span class="fq-chips">';for(var g=1;g<=4;g++){var c=st.pass[g-1]?'ok':g===st.stg?'cur':g<=st.maxS?'':'lock';h2+='<button type="button" class="fq-chip '+c+'" data-a="stg" data-v="'+g+'"'+(g>st.maxS?' disabled':'')+'>'+(st.pass[g-1]?'✓ ':'')+'第 '+g+' 關・'+FQ_STG[g-1]+'</button>';}
+  return h2+'</span>';
+}
+function fqPhase(st){
+  if(st.stg<4&&st.ph==='p')return '<span class="fq-ph p">練習中：答對 '+Math.min(st.pc,4)+' / 4 題，就開始過關考</span>';
+  var need=FQ_NEED[st.stg-1],d='';for(var i=0;i<need;i++)d+='<i class="'+(i<st.sk.length?'on':'')+'"></i>';
+  var nt=fqNeedTx(st);return '<span class="fq-ph g">過關考：連續答對 <span class="fq-dots">'+d+'</span>'+(nt?'　還要：'+nt:'')+'</span>';
+}
+FrDesk.prototype.fqRender=function(){
+  var root=this.root;if(root._owner!==this)return;var st=this.st();if(!st)return;
+  if(st.id==='fqt'){this.fqtRender();return;}
+  var head='<div class="rm-head"><span class="lv">分數單位練功</span>'+fqChips(st)+'</div>';
+  if(st.done){root.innerHTML='<div class="rm">'+head+'<div class="rm-done"><div class="big">🎉 四關全部過關！</div><div>你會看單位、也會找整體了。請告訴老師，可以做「後測卷」了。</div><button type="button" class="rm-btn" data-a="again">從第 1 關再練一次</button></div></div>';return;}
+  if(st.view==='intro'||st.view==='pass'||st.view==='gstart'||st.view==='back'){
+    var top=st.view==='pass'?'<div class="big">🎉 第 '+(st.stg-1)+' 關過關！</div>':st.view==='gstart'?'<div class="big">練習完成！開始過關考</div><div>現在沒有提示了，連續答對 '+FQ_NEED[st.stg-1]+' 題就過關。</div>':st.view==='back'?'<div class="big">回到練習一下</div><div>連錯了兩題，我們再看清楚一點，等一下再考。</div>':'';
+    root.innerHTML='<div class="rm">'+head+'<div class="rm-done">'+top+'<div class="fq-rule"><div class="t">第 '+st.stg+' 關・'+FQ_STG[st.stg-1]+'　要記住：</div>'+FQ_RULE[st.stg-1]+'</div><button type="button" class="rm-btn go" data-a="go">開始 ▶</button></div></div>';return;
+  }
+  var run=st.run,s=fqStep(st),w=st.w,sc=FQ_BY[run.sc],col=fqScaf(st),P2=FQ_PP[run.pp];
+  var h2='<div class="rm">'+head+'<div class="fq-sub">'+fqPhase(st)+'</div><div class="rm-body"><div class="rm-col grow fq-left">';
+  h2+='<div class="fq-def">'+fqDef(sc,run.n,col)+'</div><div class="fq-story">'+fqStory(st,col)+'</div>';
+  var hw=w.hw&&s.wh?fqWholeIdx(run,s.wh):w.hw&&s.ans.f&&s.tag!=='RP'?fqWholeIdx(run,'O'):[];
+  h2+='<div class="fq-pic">'+fqPic(run.sc,run.n,run.mk,{pp:run.pp,tap:w.st==='take'||w.st==='whole',sel:w.st==='whole'||(w.sel.length&&s.wh)?w.sel:[],hw:hw})+'</div>';
+  if(col)h2+='<div class="fq-cap">整個＝1 <b class="fqw">'+sc.w+'</b>（'+run.n+' <b class="fqp">'+sc.p+'</b>）　每一份＝1 <b class="fqp">'+sc.p+'</b></div>';
+  h2+='</div><div class="rm-col fq-right">';
+  if(w.st==='take'){var who=P2[s.tk.w?2:0];h2+='<div class="fq-do"><b>動手做：</b>讀上面的題目，在圖上點出題目說的「'+esc(who)+'」那一部分（點錯再點一次就取消）。</div><button type="button" class="rm-btn" data-a="took">拿好了</button>';}
+  else{
+    h2+='<div class="fq-ask">'+fqTx(s.ask,sc,col)+'</div>';
+    if(w.st==='whole')h2+='<div class="fq-do"><b>先找整體：</b>這一題的「整體」是哪些？在圖上一個一個點起來（藍色框）。</div><button type="button" class="rm-btn" data-a="wok">整體選好了</button>';
+    else{h2+=fqAnsHTML(w,s,sc,col,true);if(w.st!=='done')h2+=rmPadHTML()+'<button type="button" class="rm-btn" data-a="check">檢查</button>';}
+  }
+  if(w.msg)h2+='<div class="rm-msg'+(w.good?' ok':'')+'">'+w.msg+'</div>';
+  if(w.st==='done')h2+='<button type="button" class="rm-btn go" data-a="next">'+(run.j+1<run.steps.length?'下一步 ▶':'下一題 ▶')+'</button>';
+  root.innerHTML=h2+'</div></div></div>';
+};
+FrDesk.prototype.fqTap=function(v){
+  var st=this.st(),i=+v;if(!st)return;
+  if(st.id==='fqt'){var w0=st.w;if(st.done||!w0||w0.sent)return;w0.mk[i]=w0.mk[i]===3?0:3;this.changed();return;}
+  if(st.done||st.view!=='q')return;var w=st.w,s=fqStep(st),run=st.run;if(!w||i<0||i>=run.n)return;
+  if(w.st==='take'){var who=s.tk.w+1,m=run.mk[i];if(m===0)run.mk[i]=who;else if(m===who)run.mk[i]=0;else{w.msg='這一份已經被拿走了。';w.good=0;}this.changed();return;}
+  if(w.st==='whole'){var k=w.sel.indexOf(i);if(k>=0)w.sel.splice(k,1);else w.sel.push(i);this.changed();}
+};
+FrDesk.prototype.fqClick=function(a,v){
+  var st=this.st();if(!st)return;
+  if(st.id==='fqt'){this.fqtClick(a,v);return;}
+  if(a==='again'){var n=fqNew('fq');for(var k in n)st[k]=n[k];this.changed();return;}
+  if(a==='stg'){var g=+v;if(g<1||g>st.maxS||g===st.stg&&st.view==='q')return;st.stg=g;st.ph=g===4||st.pass[g-1]?'g':'p';if(st.ph==='p')st.pc=0;st.sk=[];st.wg=0;st.view='intro';st.run=fqGenRun(st);st.w=fqW(st);this.changed();return;}
+  if(st.done)return;
+  if(a==='go'){st.view='q';this.changed();return;}
+  if(st.view!=='q')return;var w=st.w;
+  if(a==='next'){if(w.st!=='done')return;fqNext(st);this.changed();return;}
+  if(w.st==='done')return;
+  if(a==='took'&&w.st==='take'){fqTook(st);this.changed();return;}
+  if(a==='wok'&&w.st==='whole'){fqWholeOk(st);this.changed();return;}
+  if(w.st!=='ans')return;
+  if(a==='fm'){if(w.fm!==v){w.fm=v;w.e={};}w.f=v==='i'?'a':'n';w.msg='';this.changed();return;}
+  if(a==='f'){w.f=v;this.render();return;}
+  if(a==='k'){fqKey(w,v);this.changed();return;}
+  if(a==='check'){fqCheck(st);this.changed();return;}
+};
+function fqKey(w,v){var f=w.f;if(!f)return;var cur=w.e[f]==null?'':String(w.e[f]);if(v==='⌫')cur=cur.slice(0,-1);else if(cur.length<2)cur=(cur==='0'?'':cur)+v;w.e[f]=cur;if(v!=='⌫'&&f==='n'&&cur.length===1)w.f='d';}
+
+/* ---------- 老師看：學習軌跡 ---------- */
+function fqSummary(st){
+  if(st.id==='fqt')return fqtSummary(st);
+  if(st.done)return '<span class="good">四關全部過關</span>';
+  var s='第 '+st.stg+' 關'+FQ_STG[st.stg-1]+'・'+(st.stg<4&&st.ph==='p'?'練習 '+Math.min(st.pc,4)+'/4':'過關考 連對 '+st.sk.length+'/'+FQ_NEED[st.stg-1]);
+  var l=st.log.filter(function(x){return !x.ev;}),last=l.slice(-6),bad=last.filter(function(x){return !x.ok;}).length;
+  return s+(bad?'・<span class="warn">最近 6 題錯 '+bad+'</span>':'');
+}
+function fqTile(box,st,big){
+  if(st.id==='fqt'){fqtTile(box,st,big);return;}
+  var h2='<div class="rmt fqt-tile'+(big?' big':'')+'"><div class="fq-tstg">';
+  for(var g=1;g<=4;g++)h2+='<span class="'+(st.pass[g-1]?'ok':g===st.stg&&!st.done?'cur':'')+'">'+(st.pass[g-1]?'✓':g)+' '+FQ_STG[g-1]+'</span>';
+  h2+='</div><div>'+fqSummary(st)+'</div>';
+  var c=st.ct,er=st.er||{};
+  h2+='<div class="fq-tct">第一次就對：看單位 '+c.u[0]+'/'+c.u[1]+'・同整體 '+c.s[0]+'/'+c.s[1]+'・整體變了 '+c.r[0]+'/'+c.r[1]+'</div>';
+  var ek=Object.keys(FQ_ER).filter(function(k){return er[k];});
+  if(ek.length)h2+='<div class="fq-ter">'+ek.map(function(k){return '<span>'+FQ_ER[k]+' ×'+er[k]+'</span>';}).join('')+'</div>';
+  if(!st.done&&st.run&&st.view==='q'){var run=st.run,s=fqStep(st),sc=FQ_BY[run.sc],w=st.w,g2=fqRead(w);
+    h2+='<div class="fq-tnow">現在：'+esc(fqPl(s.ask,sc))+(w.st==='take'?'（正在點拿走的）':w.st==='whole'?'（正在找整體）':g2?'　寫：'+esc(fqAnsTx(g2)):'')+'</div>';
+    if(big)h2+=fqPic(run.sc,run.n,run.mk,{pp:run.pp,sel:w.sel});
+  }else if(st.view!=='q'&&!st.done)h2+='<div class="fq-tnow">'+(st.view==='pass'?'剛過關，看下一關的規則':st.view==='gstart'?'準備過關考':st.view==='back'?'退回練習':'看規則')+'</div>';
+  var L=st.log.slice(big?-40:-8);
+  h2+='<div class="fq-tlog">'+L.map(function(x){
+    if(x.ev)return '<div class="ev">— 第 '+x.g+' 關'+(x.ev==='G'?'開始過關考':x.ev==='B'?'連錯兩題，退回練習':'過關！')+' —</div>';
+    return '<div class="'+(x.ok?'ok':'no')+'"><b>'+(x.ok?'✓':'✗')+'</b> '+x.g+(x.p==='p'&&x.g<4?'練':'考')+' '+esc(x.q)+'　寫 '+esc(x.a)+(x.ok?'':'（應 '+esc(x.c)+'・'+(FQ_ER[x.e]||'')+'）')+(x.n>1?'・試 '+x.n+' 次':'')+(x.t?'・拿錯':'')+(x.s?'・整體點錯':'')+'</div>';
+  }).join('')+'</div>';
+  box.innerHTML=h2+'</div>';
+}
+
+/* ---------- 後測卷 fqt：16 題，不提示 ---------- */
+function fqtGen(){
+  var scs=fqShuf(FQ_SC),qi=0,qs=[];
+  function nx(minN){for(var t=0;t<scs.length;t++){var s=scs[(qi+t)%scs.length];if(s.ns.some(function(n){return n>=minN;})){qi=(qi+t+1)%scs.length;return s;}}return scs[0];}
+  [['p','w'],['p','w'],['w','w'],['w','p'],['w','p'],['p','p']].forEach(function(gu){
+    var sc=nx(3),n=fqPickN(sc,3),k=fqR(1,Math.min(9,n-1)),pp=fqR(0,FQ_PP.length-1),A=FQ_PP[pp][0],g=gu[0],a=gu[1];
+    qs.push({sc:sc.id,n:n,pp:pp,k1:k,say:g==='p'?A+sc.v+' '+k+' {P}'+sc.nm+'。':A+sc.v+' [['+k+'/'+n+']] {W}'+sc.nm+'。',ask:A+sc.v+'幾'+(a==='w'?'{W}':'{P}')+'？',ans:a==='w'?{f:[k,n]}:{i:k},cat:'u',tag:a==='w'?'f':'i'});
+  });
+  ['S2','S2','ST','SR'].forEach(function(tg){
+    var sc=nx(4),n=fqPickN(sc,4),k1=fqR(1,Math.min(3,n-2)),k2=fqR(1,Math.min(3,n-k1-1)),pp=fqR(0,FQ_PP.length-1),A=FQ_PP[pp][0],B=FQ_PP[pp][2];
+    var q={sc:sc.id,n:n,pp:pp,k1:k1,k2:k2,say:A+'拿走 '+k1+' {P}'+sc.nm+'，'+B+'又拿走 '+k2+' {P}。',cat:'s',tag:tg};
+    if(tg==='S2'){q.ask=B+'拿走的是幾{W}？';q.ans={f:[k2,n]};}else if(tg==='ST'){q.ask='兩個人一共拿走幾{W}？';q.ans={f:[k1+k2,n]};}else{q.ask='還剩下幾{W}'+sc.nm+'？';q.ans={f:[n-k1-k2,n]};}
+    qs.push(q);
+  });
+  ['R','O','R','O','R','O'].forEach(function(tg){
+    var sc=nx(5),n=fqPickN(sc,5),k1=fqR(1,Math.min(3,n-3)),m=n-k1,k2=fqR(1,Math.min(3,m-2)),pp=fqR(0,FQ_PP.length-1),A=FQ_PP[pp][0],B=FQ_PP[pp][2];
+    qs.push({sc:sc.id,n:n,pp:pp,k1:k1,k2:k2,m:m,say:A+'先拿走 '+k1+' {P}'+sc.nm+'，'+B+'再從剩下的'+sc.nm+'裡拿走 '+k2+' {P}。',ask:tg==='R'?B+'拿走的，是「剩下的'+sc.nm+'」的幾分之幾？':B+'拿走的，是「原來 1 {W}'+sc.nm+'」的幾分之幾？',ans:tg==='R'?{f:[k2,m]}:{f:[k2,n]},cat:'r',tag:tg});
+  });
+  var first=qs.shift();return [first].concat(fqShuf(qs));
+}
+function fqtW(q){return {mk:fqZeros(q.n),fm:'',e:{},f:'',msg:'',sent:0};}
+function fqtNew(){var qs=fqtGen();return {k:'fr',ver:1,id:'fqt',qs:qs,i:0,w:fqtW(qs[0]),res:[],done:false};}
+FrDesk.prototype.fqtRender=function(){
+  var root=this.root,st=this.st();
+  var head='<div class="rm-head"><span class="lv">分數單位後測卷</span><span class="no">第 '+Math.min(st.i+1,st.qs.length)+' / '+st.qs.length+' 題</span></div>';
+  if(st.done){root.innerHTML='<div class="rm">'+head+'<div class="rm-done"><div class="big">做完了！</div><div>16 題都寫好了，老師會看你的答案。</div></div></div>';return;}
+  var q=st.qs[st.i],w=st.w,sc=FQ_BY[q.sc];
+  var h2='<div class="rm">'+head+'<div class="rm-body"><div class="rm-col grow fq-left"><div class="fq-def">'+fqDef(sc,q.n,false)+'</div><div class="fq-story"><p class="now">'+fqTx(q.say,sc,false)+'</p></div>';
+  h2+='<div class="fq-pic">'+fqPic(q.sc,q.n,w.mk,{pp:q.pp,tap:true})+'</div><div class="fq-cap2">可以在圖上點一點做記號，幫自己想。</div></div><div class="rm-col fq-right"><div class="fq-ask">'+fqTx(q.ask,sc,false)+'</div>'+fqAnsHTML(w,q,sc,false,true)+rmPadHTML()+'<button type="button" class="rm-btn" data-a="check">送出，下一題</button>';
+  if(w.msg)h2+='<div class="rm-msg">'+esc(w.msg)+'</div>';
+  root.innerHTML=h2+'</div></div></div>';
+};
+FrDesk.prototype.fqtClick=function(a,v){
+  var st=this.st();if(st.done)return;var w=st.w,q=st.qs[st.i];
+  if(a==='fm'){if(w.fm!==v){w.fm=v;w.e={};}w.f=v==='i'?'a':'n';w.msg='';this.changed();return;}
+  if(a==='f'){w.f=v;this.render();return;}
+  if(a==='k'){fqKey(w,v);this.changed();return;}
+  if(a==='check'){
+    if(!w.fm){w.msg='先決定：這題要寫整數，還是分數？';this.changed();return;}
+    var got=fqRead(w);if(!got){w.msg='還沒寫完喔。';this.changed();return;}
+    var ok=fqSame(q.ans,got);
+    st.res.push({ok:ok?1:0,a:fqAnsTx(got),c:fqAnsTx(q.ans),e:ok?'':fqErr(q,q,got),cat:q.cat,tag:q.tag});
+    st.i++;if(st.i>=st.qs.length){st.done=true;st.i=st.qs.length;}else st.w=fqtW(st.qs[st.i]);
+    this.changed();return;}
+};
+function fqtScore(st){var o={u:[0,0],s:[0,0],r:[0,0]};st.res.forEach(function(r){o[r.cat][1]++;if(r.ok)o[r.cat][0]++;});return o;}
+function fqtSummary(st){var ok=st.res.filter(function(r){return r.ok;}).length,o=fqtScore(st);
+  return (st.done?'<span class="good">交卷</span> ':'第 '+(st.i+1)+'/'+st.qs.length+' 題・')+'對 '+ok+'/'+st.res.length+'（看單位 '+o.u[0]+'/'+o.u[1]+'・同整體 '+o.s[0]+'/'+o.s[1]+'・整體變了 '+o.r[0]+'/'+o.r[1]+'）';}
+function fqtTile(box,st,big){
+  var h2='<div class="rmt fqt-tile'+(big?' big':'')+'"><div>'+fqtSummary(st)+'</div>';
+  var er={};st.res.forEach(function(r){if(!r.ok)er[r.e]=(er[r.e]||0)+1;});var ek=Object.keys(er);
+  if(ek.length)h2+='<div class="fq-ter">'+ek.map(function(k){return '<span>'+(FQ_ER[k]||k)+' ×'+er[k]+'</span>';}).join('')+'</div>';
+  h2+='<div class="fq-tlog">'+st.res.map(function(r,i){var q=st.qs[i],sc=FQ_BY[q.sc];if(!big&&r.ok)return '';
+    return '<div class="'+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✓':'✗')+'</b> '+(i+1)+'. '+(big?esc(fqPl(q.say,sc))+' ':'')+esc(fqPl(q.ask,sc))+'　寫 '+esc(r.a)+(r.ok?'':'（應 '+esc(r.c)+'・'+(FQ_ER[r.e]||'')+'）')+'</div>';}).join('')+'</div>';
+  box.innerHTML=h2+'</div>';
+}
+
+/* ---------- 接到分數板（kind 'fr'）：fq 題號轉來這裡 ---------- */
+(function(){
+  var _new=frNew,_sum=frSummary,_tile=frTile,_r=FrDesk.prototype.render,_c=FrDesk.prototype.click,_t=FrDesk.prototype.tap;
+  frNew=function(id){return fqIs(id)?fqNew(id):_new(id);};
+  frSummary=function(st){return st&&fqIs(st.id)?fqSummary(st):_sum(st);};
+  frTile=function(box,st,big){if(st&&fqIs(st.id)){fqTile(box,st,big);return;}_tile(box,st,big);};
+  FrDesk.prototype.render=function(){var st=this.st();if(st&&st.k==='fr'&&fqIs(st.id)){this.fqRender();return;}_r.call(this);};
+  FrDesk.prototype.click=function(a,v){var st=this.st();if(st&&fqIs(st.id)){this.fqClick(a,v);return;}_c.call(this,a,v);};
+  FrDesk.prototype.tap=function(v){var st=this.st();if(st&&fqIs(st.id)){this.fqTap(v);return;}_t.call(this,v);};
+  var css=
+  '.fq-chips{display:flex;gap:6px;flex-wrap:wrap}.fq-chip{font:inherit;font-size:14px;font-weight:700;border:2px solid var(--line);border-radius:999px;background:#fff;padding:3px 10px;cursor:pointer}.fq-chip.cur{border-color:#2a6fb0;background:#e8f1fb;color:#1e4f86}.fq-chip.ok{border-color:#3aa76d;background:#eaf7ef;color:#1d7a45}.fq-chip.lock{opacity:.45}'+
+  '.fq-sub{font-size:16px}.fq-ph{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:4px 12px;font-weight:700}.fq-ph.p{background:#fff6e6;color:#8a4b00}.fq-ph.g{background:#e8f1fb;color:#1e4f86}.fq-dots{display:inline-flex;gap:4px}.fq-dots i{width:14px;height:14px;border-radius:50%;border:2px solid #2a6fb0;background:#fff}.fq-dots i.on{background:#2a6fb0}'+
+  '.fq-left{gap:8px}.fq-def{background:#fffbe6;border:2px solid #f0d36b;border-radius:12px;padding:8px 14px;font-size:22px;font-weight:700}.fq-story{font-size:21px;line-height:1.7;background:#fff;border-radius:12px;padding:6px 14px}.fq-story p{margin:2px 0;color:var(--muted)}.fq-story p.now{color:var(--ink);font-weight:700}'+
+  '.fq-pic{background:#fff;border-radius:16px;padding:6px}.fq-svg{width:100%;max-width:620px;max-height:36vh;height:auto;display:block;margin:auto}.fq-svg .fqpc.tap{cursor:pointer}.fq-tg{fill:#fff;font-size:20px;font-weight:800;text-anchor:middle;pointer-events:none}.fq-tg.sm{font-size:16px}'+
+  '.fq-cap{font-size:17px;color:var(--muted);text-align:center}.fq-cap2{font-size:14px;color:var(--muted);text-align:center}.fqw{color:#1e63c6}.fqp{color:#d9700f}'+
+  '.fq-right{width:360px;gap:10px}.fq-ask{font-size:23px;font-weight:800;line-height:1.6}.fq-do{font-size:18px;line-height:1.6;background:#f4f8fb;border-radius:10px;padding:8px 12px}'+
+  '.fq-line{font-size:24px;font-weight:700;display:flex;align-items:center;gap:6px;min-height:96px}.fq-blank{display:inline-block;min-width:48px;text-align:center;color:#b0bec5;border:3px dashed #cfd8dc;border-radius:10px;padding:2px 8px}.fq-u{font-size:24px}'+
+  '.fq-fmq{font-size:16px;color:var(--muted)}.fq-fm{display:flex;gap:8px}.fq-fm button{flex:1;font:inherit;font-size:19px;font-weight:800;border:3px solid var(--line);border-radius:12px;background:#fff;padding:8px 6px;cursor:pointer}.fq-fm button.on{border-color:#2a6fb0;background:#e8f1fb}'+
+  '.fq-rule{background:#fff;border:3px solid #2a6fb0;border-radius:16px;padding:14px 20px;font-size:21px;line-height:1.8;text-align:left;max-width:640px}.fq-rule .t{font-weight:800;color:#1e4f86;margin-bottom:4px}.fq-rule small{font-size:17px;color:var(--muted)}'+
+  '.fqt-tile .fq-tstg{display:flex;gap:4px;flex-wrap:wrap}.fqt-tile .fq-tstg span{border:1px solid var(--line);border-radius:999px;padding:0 6px;font-size:11px}.fqt-tile .fq-tstg span.ok{background:#eaf7ef;border-color:#3aa76d}.fqt-tile .fq-tstg span.cur{background:#e8f1fb;border-color:#2a6fb0;font-weight:700}'+
+  '.fq-tct{color:var(--muted)}.fq-ter{display:flex;gap:4px;flex-wrap:wrap}.fq-ter span{background:#fdecea;color:#a1302a;border-radius:6px;padding:0 5px;font-size:11px}.fq-tnow{font-weight:700}'+
+  '.fq-tlog div{border-left:3px solid #3aa76d;padding-left:4px;margin:1px 0}.fq-tlog div.no{border-color:#d9534f;background:#fff5f4}.fq-tlog div.ev{border:0;color:#1e4f86;font-weight:700}'+
+  '.fqt-tile.big{font-size:16px}.fqt-tile.big .fq-tstg span,.fqt-tile.big .fq-ter span{font-size:15px;padding:2px 8px}.fqt-tile.big .fq-svg{max-width:420px;margin:6px 0}';
+  var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
+})();
 
 /* ================= 第8單元 公升和毫升：課本 p.112–116（一題一塊）＋「倒水實驗室」教具 =================
    按住「倒水」→ 瓶子傾斜、水柱流下、量杯水面慢慢升高；放開就停。可以一小格一小格倒、倒回去、放大鏡看刻度。
@@ -10353,7 +10823,7 @@ function kmTeacher(o){
 '.km-wait{font-size:28px;margin:auto}';
 var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);})();
 
-var UNITS=[['angleb','角・課本','math'],['angle','角・習作','math'],['areab','面積・課本','math'],['area','面積・習作','math'],['divb','除法・課本','math'],['div','除法・習作','math'],['frac','9 分數・操作體驗','math'],['fracb','9 分數・課本','math'],['fracw','9 分數・習作','math'],['mlb','8-1 毫升','math'],['mlc','8-2 公升與毫升','math'],['mld','8-3 容量加減','math'],['mlw','公升毫升・習作','math'],['zhfin','期末複習 L7–12','zh'],['zh7','七 淡水小鎮','zh'],['zh8','八 安平古堡參觀記','zh'],['zh9','九 馬太鞍的巴拉告','zh'],['zh10','十 狐狸的故事','zh'],['zh11','十一 巨人的花園','zh'],['zh12','十二 模仿貓','zh'],['zizao','拆字造字','zh'],['bh','班會闖關','soc'],['socb','班級自治・課本','soc'],['socw','班級自治・習作','soc'],['mr','彈珠軌道設計室','act']];
+var UNITS=[['angleb','角・課本','math'],['angle','角・習作','math'],['areab','面積・課本','math'],['area','面積・習作','math'],['divb','除法・課本','math'],['div','除法・習作','math'],['frac','9 分數・操作體驗','math'],['fracb','9 分數・課本','math'],['fracw','9 分數・習作','math'],['fracq','9 分數・單位測驗','math'],['mlb','8-1 毫升','math'],['mlc','8-2 公升與毫升','math'],['mld','8-3 容量加減','math'],['mlw','公升毫升・習作','math'],['zhfin','期末複習 L7–12','zh'],['zh7','七 淡水小鎮','zh'],['zh8','八 安平古堡參觀記','zh'],['zh9','九 馬太鞍的巴拉告','zh'],['zh10','十 狐狸的故事','zh'],['zh11','十一 巨人的花園','zh'],['zh12','十二 模仿貓','zh'],['zizao','拆字造字','zh'],['bh','班會闖關','soc'],['socb','班級自治・課本','soc'],['socw','班級自治・習作','soc'],['mr','彈珠軌道設計室','act']];
 var SUBJ=[['zh','國語教室'],['math','數學教室'],['soc','社會教室'],['act','綜合教室']];
 function unitSubj(u){for(var i=0;i<UNITS.length;i++)if(UNITS[i][0]===u)return UNITS[i][2];return 'math';}
 function isZhSt(st){return !!st&&st.k==='wb'&&!!TASK[st.id]&&(TASK[st.id].subj==='zh'||!!TASK[st.id].ink);}
@@ -10451,7 +10921,7 @@ function fitWire(st){
   var w=wire(st),n=JSON.stringify(w).length;if(n<=11000||w.k!=='wb')return w;
   w=JSON.parse(JSON.stringify(w));
   for(var round=0;round<6&&n>11000;round++){
-    w.ink.forEach(function(k){if(k.b)return;var q=[];for(var i=0;i<k.p.length;i+=2){if(i%4===0||i>=k.p.length-2)q.push(k.p[i],k.p[i+1]);}k.p=q;});
+    w.ink.forEach(function(k){var q=[];for(var i=0;i<k.p.length;i+=2){if(i%4===0||i>=k.p.length-2)q.push(k.p[i],k.p[i+1]);}k.p=q;});
     n=JSON.stringify(w).length;
   }
   while(n>11000&&w.ink.length){w.ink.shift();n=JSON.stringify(w).length;}
@@ -10517,12 +10987,7 @@ Scene.prototype.drawBg=function(){
   }
 };
 function inkD(p){var s='M'+p[0]+' '+p[1];if(p.length===2)return s+' l0.1 0';for(var i=2;i<p.length;i+=2)s+=' L'+p[i]+' '+p[i+1];return s;}
-var FB_T={w:{n:'整體',c:'#2a6fb0',h:'整體：題目說的「1 盒、1 張、1 條、1 個披薩」那一整份——按住拖曳，把整份框起來'},p:{n:'一部分',c:'#2e9b4f',h:'一部分：好幾片合起來（例如 3/4 張）——按住拖曳，把那幾片一起框起來'},o:{n:'一片',c:'#e07b00',h:'一片：平分以後的其中 1 片（例如 1/6 盒）——按住拖曳，只框 1 片'}};
-function fbTask(st){var t=st&&st.k==='wb'&&TASK[st.id];return !!t&&/(^| )frac[bw]( |$)/.test(t.unit||'');}
-function fbHas(st){return (st.ink||[]).some(function(k){return k&&k.b;});}
-function fbRect(a,b){var x0=Math.round(Math.min(a[0],b[0])),y0=Math.round(Math.min(a[1],b[1])),x1=Math.round(Math.max(a[0],b[0])),y1=Math.round(Math.max(a[1],b[1]));return [x0,y0,x1,y0,x1,y1,x0,y1,x0,y0];}
-function fbDraw(k,g){var T=FB_T[k.b],p=k.p;if(!T||p.length<10)return;el('path',{d:inkD(p)+' Z',class:'ink fbox',stroke:T.c,style:'fill:'+T.c+';fill-opacity:.08'},g);var x=p[0],y=p[1],w=T.n.length*30+22,ty=y-44<0?y+4:y-44;el('rect',{x:x,y:ty,width:w,height:40,rx:8,fill:T.c,class:'fbtag'},g);var tx=el('text',{x:x+11,y:ty+30,class:'fbtxt'},g);tx.textContent=T.n;}
-Scene.prototype.drawInk=function(){var g=this.gInk;clear(g);if(this.st.k!=='wb')return;var ink=this.st.ink||[];[1,0].forEach(function(hh){ink.forEach(function(k){if(k&&k.b&&k.p&&hh===0){fbDraw(k,g);return;}if(k&&!k.b&&k.p&&k.p.length>=2&&(k.h?1:0)===hh)el('path',{d:inkD(k.p),class:hh?'ink hl':'ink',stroke:/^#[0-9a-f]{6}$/i.test(k.c)?k.c:'#d3392a'},g);});});};
+Scene.prototype.drawInk=function(){var g=this.gInk;clear(g);if(this.st.k!=='wb')return;var ink=this.st.ink||[];[1,0].forEach(function(hh){ink.forEach(function(k){if(k&&k.p&&k.p.length>=2&&(k.h?1:0)===hh)el('path',{d:inkD(k.p),class:hh?'ink hl':'ink',stroke:/^#[0-9a-f]{6}$/i.test(k.c)?k.c:'#d3392a'},g);});});};
 Scene.prototype.drawBoard=function(g,b,L,idx,sel){
   if(b.t==='ru')return this.drawRuler(g,b,L,idx||0,sel);
   var H=L*T30,ia=this.ia;idx=idx||0;
@@ -10609,7 +11074,6 @@ Scene.prototype.bind=function(){
     if(s.mode==='erase'&&(st.k==='wb'||isAreaSt(st))){if(AREA_KINDS[st.k]&&(st.ans||st.done))return;var hit=s.eraseAt(p,hv);drag={t:'erase'};try{svg.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();if(hit){s.drawInk();s.drawDyn();s.changed(false);}return;}
     if(isAreaSt(st)){var ad=s.areaDown(p,hv);if(ad){drag=ad;try{svg.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();s.drawDyn();s.changed(false);return;}}
     if(st.k==='wb'&&(s.mode==='pen'||s.mode==='hl')){var isH=s.mode==='hl';var k={c:isH?s.hlColor:s.penColor,p:[Math.round(p[0]),Math.round(p[1])]};if(isH)k.h=1;var path=el('path',{class:isH?'ink hl':'ink',stroke:k.c,d:inkD(k.p)},s.gInk);drag={t:'pen',k:k,path:path,last:p};}
-    else if(st.k==='wb'&&/^fb[wpo]$/.test(s.mode)){var fb=s.mode.slice(2);drag={t:'fbox',k:{c:FB_T[fb].c,b:fb,p:fbRect(p,p)},a:[p[0],p[1]]};}
     else if(st.k==='wb'&&s.mode==='line'){var a0=s.lineSnap(p,null);var k2={c:s.penColor,p:[a0.q[0],a0.q[1],a0.q[0],a0.q[1]]};var path2=el('path',{class:'ink',stroke:k2.c,d:inkD(k2.p)},s.gInk);drag={t:'line',k:k2,path:path2,a:a0.q,ed:a0.ed};}
     else if(st.k==='wb'&&s.mode==='trace'){s.tr.push([Math.round(p[0]),Math.round(p[1])]);if(s.tr.length===3)s.addCopy();s.drawDyn();if(s.opt.onMode)s.opt.onMode();s.changed(true);return;}
     else if(hv.indexOf('board:')===0){var bi=+hv.slice(6),b=s.board(bi);if(st.k==='wb'){st.sel=bi;}drag={t:'board',b:b,off:[b.x-p[0],b.y-p[1]],p0:p,moved:false};}
@@ -10623,7 +11087,6 @@ Scene.prototype.bind=function(){
     if(!drag)return;var p=svgPt(svg,e),st=s.st;
     if(drag.t==='erase'){if(s.eraseInk(p)){s.drawInk();s.drawDyn();s.changed(false);}return;}
     if(drag.t==='x'){if(drag.move){drag.move(p);s.drawDyn();s.changed(false);}return;}
-    if(drag.t==='fbox'){drag.k.p=fbRect(drag.a,p);s.drawInk();fbDraw(drag.k,s.gInk);return;}
     if(drag.t==='line'){var q2=s.lineSnap(p,drag);drag.k.p[2]=q2.q[0];drag.k.p[3]=q2.q[1];drag.path.setAttribute('d',inkD(drag.k.p));return;}
     if(drag.t==='pen'){if(dist(p,drag.last)>=3&&drag.k.p.length<4000){drag.k.p.push(Math.round(p[0]),Math.round(p[1]));drag.last=p;drag.path.setAttribute('d',inkD(drag.k.p));}return;}
     if(drag.t==='board'){var b=drag.b;if(dist(p,drag.p0)>5)drag.moved=true;if(!drag.moved)return;b.x=p[0]+drag.off[0];b.y=p[1]+drag.off[1];if(st.k!=='wb')s.snapPos(b,-1,28);}
@@ -10638,7 +11101,6 @@ Scene.prototype.bind=function(){
     if(d.t==='erase'){s.drawInk();s.drawDyn();s.changed(true);return;}
     if(d.t==='x'){if(d.up)d.up(svgPt(svg,e));s.drawDyn();s.changed(true);return;}
     if(d.t==='pen'){if(d.k.p.length>=2)s.st.ink.push(d.k);s.drawInk();}
-    if(d.t==='fbox'){var fq=d.k.p;if(fq[2]-fq[0]>=24&&fq[5]-fq[1]>=24&&s.st.ink.length<300)s.st.ink.push(d.k);s.drawInk();}
     if(d.t==='line'){if(dist(d.a,[d.k.p[2],d.k.p[3]])>=8&&s.st.ink.length<300)s.st.ink.push(d.k);s.drawInk();}
     if(d.t==='board'&&!d.moved)s.pickPivot(d.b,svgPt(svg,e));
     if(d.t==='rot'||d.t==='crot'){/* keep snapped value */}
@@ -11034,7 +11496,6 @@ Workspace.prototype.buildTools=function(){
   if(isZhSt(st)){
     function md(m){sc.mode=m;sc.tr=[];sc.drawDyn();self.syncTools();}
     function sw(list,m,key){var w=h('div',{class:'sw'});list.forEach(function(c){var b=h('button',{type:'button','aria-label':'顏色',style:'background:'+c});b.dataset.c=c;b.dataset.m=m;b.addEventListener('click',function(){sc[key]=c;md(m);});w.appendChild(b);});T.appendChild(w);}
-    if(fbTask(st)){cap('寫答案前先想：題目問的是？');btn('整體',function(){md('fbw');},'fbb fbw','fbw');btn('一部分',function(){md('fbp');},'fbb fbp','fbp');btn('一片',function(){md('fbo');},'fbb fbo','fbo');sep();}
     cap('工具');
     btn('畫筆',function(){md('pen');},'','pen');sw(['#d3392a','#2a6fb0','#1c2a38'],'pen','penColor');
     btn('螢光筆',function(){md('hl');},'','hl');sw(['#ffd400','#5fd068','#ff8fc0'],'hl','hlColor');
@@ -11118,9 +11579,7 @@ Workspace.prototype.syncTools=function(){
     else if(st.k==='acnt'||st.k==='adot')t='塗格子數一數；半格可以「剪下來」移過去拼成一整格，再輸入答案';
     else t='拖曳方瓦、平方公分板、剪下來的圖形（點一下剪下來的圖形會轉 90°）；在平方公分板上點一格可以做記號';
   }else if(st.k==='wb'){
-    if(fbTask(st)&&/^fb[wpo]$/.test(sc.mode))t=FB_T[sc.mode.slice(2)].h;
-    else if(fbTask(st)&&!fbHas(st)&&(sc.mode==='pen'||sc.mode==='hl'))t='寫答案前先想：題目問的是「整體」、「一部分」還是「一片」？先按左邊的按鈕，把它框起來，再寫答案';
-    else if(sc.mode==='pen')t='畫筆：直接在習作上作答（打 √、圈起來、畫線）';
+    if(sc.mode==='pen')t='畫筆：直接在習作上作答（打 √、圈起來、畫線）';
     else if(sc.mode==='hl')t='螢光筆：塗在重要的字詞或句子上，字還看得到';
     else if(isZhSt(st)&&sc.mode==='move')t='移動畫面：按「放大」以後，用手指拖曳可以移動頁面';
     else if(sc.mode==='line')t=TASK[st.id].lat?'畫直線：按住拖曳，線的兩端會吸到格子的交叉點上':'畫直線：按住拖曳。從三角板或直尺的邊旁邊開始畫，就會沿著邊畫出直直的線';
