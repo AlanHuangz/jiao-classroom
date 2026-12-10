@@ -196,6 +196,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .subj-btn{padding:6px 14px;font-weight:800;font-size:17px}
 .subj-empty{color:var(--muted);font-size:16px;padding:6px 4px}
 .ink.hl{stroke-width:26;stroke-opacity:.42}
+.ink.fbox{stroke-width:7}
+.fbtxt{fill:#fff;font-size:28px;font-weight:700;pointer-events:none}.fbtag{pointer-events:none}
+.btn.fbb{font-weight:700;border-left:10px solid}.btn.fbw{border-left-color:#2a6fb0}.btn.fbp{border-left-color:#2e9b4f}.btn.fbo{border-left-color:#e07b00}
 .ws-count{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.95);border:2px solid var(--ink);border-radius:12px;padding:6px 14px;font-size:22px;font-weight:700;pointer-events:none;font-variant-numeric:tabular-nums}
 .num-disp{min-width:150px;font-size:30px;font-weight:700;padding:4px 14px;border:2px solid var(--line);border-radius:12px;text-align:center;font-variant-numeric:tabular-nums}
 .num-disp small{font-size:16px;font-weight:400}
@@ -295,7 +298,7 @@ var PAGES={};
 var LITE=true;
 var STUDENT_URL='https://alanhuangz.github.io/jiao-classroom/';
 var PAGE_IDS=["59", "60", "61", "62", "63", "69", "70", "71", "72", "73", "74", "75", "b86", "b87", "b88", "b89", "b90", "b91", "b92", "b93", "b94", "b95", "b96", "b97", "b76", "b77", "b78", "b79", "b80", "b81", "b82", "b83", "z76", "z77", "z78", "z79", "z80", "z81", "z82", "z83", "z84", "z85", "z86", "z87", "z88", "z89", "z90", "z91", "z92", "z93", "z94", "z95", "z96", "z97", "z98", "z99", "z108", "z109", "z110", "z111", "z112", "z113", "z114", "z115", "z116", "z117", "z118", "z119", "z120", "z121", "z122", "z123", "z124", "z125", "z126", "z127", "z128", "z129", "z130", "z131", "66", "67", "b98", "b99", "b100", "b101", "b102", "b103", "b104", "b105", "b106", "b107", "b108", "b109", "b110", "b111", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "s68", "s69", "s70", "s71", "s72", "s73", "s74", "s75", "s76", "s77", "s78", "sw18", "sw19", "sw20", "sw21", "b112", "b113", "b114", "b115", "b116", "b117", "b118", "b119", "b120", "b121", "b122", "b123", "b124", "b125", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "b126", "b127", "b128", "b129", "b130", "b131", "b132", "b133", "b134", "b135", "b136", "b137", "b138", "b139", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "bp126", "bp127", "bp128", "bp129", "bp130", "bp131", "bp132", "bp133", "bp134", "bp135", "bp136", "bp137", "bp138", "bp139", "wp103", "wp104", "wp105", "wp106", "wp107", "wp108", "wp109", "wp110", "wp111", "wp112", "wp113"];
-var BUILD_VER='20261209-191020';
+var BUILD_VER='20261210-091505';
 var PREFIX='jiao3-wk-';
 var CLASS_CODE='0301';
 var ROSTER={};
@@ -2608,69 +2611,69 @@ TASKS.push(
   {id:'fr2',kind:'fr',unit:'frac',title:'分數板②：比大小',sub:'兩條分數條排一排 8 題'},
   {id:'fr3',kind:'fr',unit:'frac',title:'分數板③：合起來、吃掉',sub:'同分母加減 8 題'},
   /* 第 9 單元 課本 p.126–139（逐題放大裁切＋預設圖片單位版，可一鍵切回原版文字） */
-  {id:'fb126a',unit:'fracb',kind:'wb',page:'bp126',altPage:'b126',box:[20,0,1200,1175],ink:true,title:'p.126 單元故事',sub:'豆豆找水壺'},
-  {id:'fb126b',unit:'fracb',kind:'wb',page:'bp126',altPage:'b126',box:[20,1170,1200,350],ink:true,title:'p.126 暖身①②',sub:'認識平分、1/12 個披薩'},
-  {id:'fb127a',unit:'fracb',kind:'wb',page:'bp127',altPage:'b127',box:[20,0,1200,1225],ink:true,title:'p.127 找水壺',sub:'3 個水壺・喝了 1/3 瓶'},
-  {id:'fb127b',unit:'fracb',kind:'wb',page:'bp127',altPage:'b127',box:[20,1220,1200,300],ink:true,title:'p.127 暖身③',sub:'比大小、1/8 合起來'},
-  {id:'fb128a',unit:'fracb',kind:'wb',page:'bp128',altPage:'b128',box:[20,20,1200,685],ink:true,title:'p.128 9-1 蔥油餅①',sub:'平分成 4 片・1/4 張'},
-  {id:'fb128b',unit:'fracb',kind:'wb',page:'bp128',altPage:'b128',box:[20,700,1200,725],ink:true,title:'p.128 蔥油餅②＋想想',sub:'2/4 張與分子分母意思'},
-  {id:'fb129a',unit:'fracb',kind:'wb',page:'bp129',altPage:'b129',box:[20,20,1200,755],ink:true,title:'p.129 蔥油餅 ③④',sub:'3/4 張、4/4 張＝1 張'},
-  {id:'fb129b',unit:'fracb',kind:'wb',page:'bp129',altPage:'b129',box:[20,775,1200,710],ink:true,title:'p.129 2 披薩 8 片',sub:'品妍、柏宇、子晴吃幾個'},
-  {id:'fb130a',unit:'fracb',kind:'wb',page:'bp130',altPage:'b130',box:[20,20,1200,425],ink:true,title:'p.130 3 正方形色紙',sub:'哪一張是 2/3 張？'},
-  {id:'fb130b',unit:'fracb',kind:'wb',page:'bp130',altPage:'b130',box:[20,445,1200,610],ink:true,title:'p.130 4 檸檬派切 6 片',sub:'沒平分！宇翔吃幾分之幾？'},
-  {id:'fb130c',unit:'fracb',kind:'wb',page:'bp130',altPage:'b130',box:[20,1055,1200,430],ink:true,title:'p.130 做做看',sub:'哪一個是 3/12 個披薩'},
-  {id:'fb131a',unit:'fracb',kind:'wb',page:'bp131',altPage:'b131',box:[20,10,1200,1060],ink:true,title:'p.131 9-2 戰鬥陀螺',sub:'1 個也是 1/6 盒'},
-  {id:'fb131b',unit:'fracb',kind:'wb',page:'bp131',altPage:'b131',box:[20,1070,1200,400],ink:true,title:'p.131 2 印章 12 個',sub:'幾個也是幾盒'},
-  {id:'fb132a',unit:'fracb',kind:'wb',page:'bp132',altPage:'b132',box:[20,20,1200,495],ink:true,title:'p.132 3 果凍 10 個',sub:'個與盒互換'},
-  {id:'fb132b',unit:'fracb',kind:'wb',page:'bp132',altPage:'b132',box:[20,515,1200,535],ink:true,title:'p.132 4 甜甜圈 6 個',sub:'妹妹拿的是 1/6 還是 1/5？'},
-  {id:'fb132c',unit:'fracb',kind:'wb',page:'bp132',altPage:'b132',box:[20,1050,1200,435],ink:true,title:'p.132 做做看',sub:'9 個吊飾各是幾分之幾盒'},
-  {id:'fb133a',unit:'fracb',kind:'wb',page:'bp133',altPage:'b133',box:[20,20,1200,1005],ink:true,title:'p.133 9-3 彩帶長條',sub:'1 公尺平分 10 等分'},
-  {id:'fb133b',unit:'fracb',kind:'wb',page:'bp133',altPage:'b133',box:[20,1020,1200,450],ink:true,title:'p.133 ①②③ 填空',sub:'幾個 1/10 公尺合起來'},
-  {id:'fb134a',unit:'fracb',kind:'wb',page:'bp134',altPage:'b134',box:[20,20,1200,625],ink:true,title:'p.134 2 跳格塗色紙條',sub:'三條都是 6/11 條嗎？'},
-  {id:'fb134b',unit:'fracb',kind:'wb',page:'bp134',altPage:'b134',box:[20,645,1200,840],ink:true,title:'p.134 3 緞帶與做做看',sub:'1 公尺平分看長度'},
-  {id:'fb135a',unit:'fracb',kind:'wb',page:'bp135',altPage:'b135',box:[20,20,1200,560],ink:true,title:'p.135 9-4 ① 壽司卷',sub:'2/5 條和 4/5 條比大小'},
-  {id:'fb135b',unit:'fracb',kind:'wb',page:'bp135',altPage:'b135',box:[20,575,1200,455],ink:true,title:'p.135 ② 披薩比大小',sub:'5/8 個和 3/8 個誰大'},
-  {id:'fb135c',unit:'fracb',kind:'wb',page:'bp135',altPage:'b135',box:[20,1035,1200,440],ink:true,title:'p.135 做做看',sub:'塗色比大小（圓、方格）'},
-  {id:'fb136a',unit:'fracb',kind:'wb',page:'bp136',altPage:'b136',box:[20,20,1200,395],ink:true,title:'p.136 ③ 檸檬塔 9 個',sub:'5/9 盒和 3/9 盒誰少'},
-  {id:'fb136b',unit:'fracb',kind:'wb',page:'bp136',altPage:'b136',box:[20,415,1200,595],ink:true,title:'p.136 ④ 餅乾 10 片',sub:'5 片和 4/10 盒誰多？'},
-  {id:'fb136c',unit:'fracb',kind:'wb',page:'bp136',altPage:'b136',box:[20,1015,1200,465],ink:true,title:'p.136 做做看 水蜜桃',sub:'5/12 盒 vs 8 顆'},
-  {id:'fb137a',unit:'fracb',kind:'wb',page:'bp137',altPage:'b137',box:[20,20,1200,515],ink:true,title:'p.137 2 王爺爺的菜地',sub:'小白菜是 1/2 還是 1/3 塊地？'},
-  {id:'fb137b',unit:'fracb',kind:'wb',page:'bp137',altPage:'b137',box:[20,535,1200,490],ink:true,title:'p.137 3 羽彤＆彥辰鬆餅',sub:'猜猜吃了多少個鬆餅'},
-  {id:'fb137c',unit:'fracb',kind:'wb',page:'bp137',altPage:'b137',box:[20,1025,1200,460],ink:true,title:'p.137 做做看',sub:'估計塗色部分比大小'},
-  {id:'fb138a',unit:'fracb',kind:'wb',page:'bp138',altPage:'b138',box:[20,130,1200,520],ink:true,title:'p.138 練習1① 餅乾盤',sub:'12 片餅乾・片與盤互換'},
-  {id:'fb138b',unit:'fracb',kind:'wb',page:'bp138',altPage:'b138',box:[20,645,1200,260],ink:true,title:'p.138 練習1② 蛋糕',sub:'2/4 個蛋糕的 4 和 2'},
-  {id:'fb138c',unit:'fracb',kind:'wb',page:'bp138',altPage:'b138',box:[20,900,1200,570],ink:true,title:'p.138 練習2 果汁杯',sub:'有多少杯果汁？'},
-  {id:'fb139a',unit:'fracb',kind:'wb',page:'bp139',altPage:'b139',box:[20,50,1200,410],ink:true,title:'p.139 練習3 彩帶',sub:'哪一條是 3/8 條彩帶'},
-  {id:'fb139b',unit:'fracb',kind:'wb',page:'bp139',altPage:'b139',box:[20,460,1200,565],ink:true,title:'p.139 練習4 圈圈看',sub:'讀法、記法、吐司比大小'},
-  {id:'fb139c',unit:'fracb',kind:'wb',page:'bp139',altPage:'b139',box:[20,1030,1200,435],ink:true,title:'p.139 練習5 比大小',sub:'塗一塗再填 ＞ ＜ ＝'},
+  {id:'fb126a',unit:'fracb',kind:'wb',page:'b126',box:[20,0,1200,1175],ink:true,title:'p.126 單元故事',sub:'豆豆找水壺'},
+  {id:'fb126b',unit:'fracb',kind:'wb',page:'b126',box:[20,1170,1200,350],ink:true,title:'p.126 暖身①②',sub:'認識平分、1/12 個披薩'},
+  {id:'fb127a',unit:'fracb',kind:'wb',page:'b127',box:[20,0,1200,1225],ink:true,title:'p.127 找水壺',sub:'3 個水壺・喝了 1/3 瓶'},
+  {id:'fb127b',unit:'fracb',kind:'wb',page:'b127',box:[20,1220,1200,300],ink:true,title:'p.127 暖身③',sub:'比大小、1/8 合起來'},
+  {id:'fb128a',unit:'fracb',kind:'wb',page:'b128',box:[20,20,1200,685],ink:true,title:'p.128 9-1 蔥油餅①',sub:'平分成 4 片・1/4 張'},
+  {id:'fb128b',unit:'fracb',kind:'wb',page:'b128',box:[20,700,1200,725],ink:true,title:'p.128 蔥油餅②＋想想',sub:'2/4 張與分子分母意思'},
+  {id:'fb129a',unit:'fracb',kind:'wb',page:'b129',box:[20,20,1200,755],ink:true,title:'p.129 蔥油餅 ③④',sub:'3/4 張、4/4 張＝1 張'},
+  {id:'fb129b',unit:'fracb',kind:'wb',page:'b129',box:[20,775,1200,710],ink:true,title:'p.129 2 披薩 8 片',sub:'品妍、柏宇、子晴吃幾個'},
+  {id:'fb130a',unit:'fracb',kind:'wb',page:'b130',box:[20,20,1200,425],ink:true,title:'p.130 3 正方形色紙',sub:'哪一張是 2/3 張？'},
+  {id:'fb130b',unit:'fracb',kind:'wb',page:'b130',box:[20,445,1200,610],ink:true,title:'p.130 4 檸檬派切 6 片',sub:'沒平分！宇翔吃幾分之幾？'},
+  {id:'fb130c',unit:'fracb',kind:'wb',page:'b130',box:[20,1055,1200,430],ink:true,title:'p.130 做做看',sub:'哪一個是 3/12 個披薩'},
+  {id:'fb131a',unit:'fracb',kind:'wb',page:'b131',box:[20,10,1200,1060],ink:true,title:'p.131 9-2 戰鬥陀螺',sub:'1 個也是 1/6 盒'},
+  {id:'fb131b',unit:'fracb',kind:'wb',page:'b131',box:[20,1070,1200,400],ink:true,title:'p.131 2 印章 12 個',sub:'幾個也是幾盒'},
+  {id:'fb132a',unit:'fracb',kind:'wb',page:'b132',box:[20,20,1200,495],ink:true,title:'p.132 3 果凍 10 個',sub:'個與盒互換'},
+  {id:'fb132b',unit:'fracb',kind:'wb',page:'b132',box:[20,515,1200,535],ink:true,title:'p.132 4 甜甜圈 6 個',sub:'妹妹拿的是 1/6 還是 1/5？'},
+  {id:'fb132c',unit:'fracb',kind:'wb',page:'b132',box:[20,1050,1200,435],ink:true,title:'p.132 做做看',sub:'9 個吊飾各是幾分之幾盒'},
+  {id:'fb133a',unit:'fracb',kind:'wb',page:'b133',box:[20,20,1200,1005],ink:true,title:'p.133 9-3 彩帶長條',sub:'1 公尺平分 10 等分'},
+  {id:'fb133b',unit:'fracb',kind:'wb',page:'b133',box:[20,1020,1200,450],ink:true,title:'p.133 ①②③ 填空',sub:'幾個 1/10 公尺合起來'},
+  {id:'fb134a',unit:'fracb',kind:'wb',page:'b134',box:[20,20,1200,625],ink:true,title:'p.134 2 跳格塗色紙條',sub:'三條都是 6/11 條嗎？'},
+  {id:'fb134b',unit:'fracb',kind:'wb',page:'b134',box:[20,645,1200,840],ink:true,title:'p.134 3 緞帶與做做看',sub:'1 公尺平分看長度'},
+  {id:'fb135a',unit:'fracb',kind:'wb',page:'b135',box:[20,20,1200,560],ink:true,title:'p.135 9-4 ① 壽司卷',sub:'2/5 條和 4/5 條比大小'},
+  {id:'fb135b',unit:'fracb',kind:'wb',page:'b135',box:[20,575,1200,455],ink:true,title:'p.135 ② 披薩比大小',sub:'5/8 個和 3/8 個誰大'},
+  {id:'fb135c',unit:'fracb',kind:'wb',page:'b135',box:[20,1035,1200,440],ink:true,title:'p.135 做做看',sub:'塗色比大小（圓、方格）'},
+  {id:'fb136a',unit:'fracb',kind:'wb',page:'b136',box:[20,20,1200,395],ink:true,title:'p.136 ③ 檸檬塔 9 個',sub:'5/9 盒和 3/9 盒誰少'},
+  {id:'fb136b',unit:'fracb',kind:'wb',page:'b136',box:[20,415,1200,595],ink:true,title:'p.136 ④ 餅乾 10 片',sub:'5 片和 4/10 盒誰多？'},
+  {id:'fb136c',unit:'fracb',kind:'wb',page:'b136',box:[20,1015,1200,465],ink:true,title:'p.136 做做看 水蜜桃',sub:'5/12 盒 vs 8 顆'},
+  {id:'fb137a',unit:'fracb',kind:'wb',page:'b137',box:[20,20,1200,515],ink:true,title:'p.137 2 王爺爺的菜地',sub:'小白菜是 1/2 還是 1/3 塊地？'},
+  {id:'fb137b',unit:'fracb',kind:'wb',page:'b137',box:[20,535,1200,490],ink:true,title:'p.137 3 羽彤＆彥辰鬆餅',sub:'猜猜吃了多少個鬆餅'},
+  {id:'fb137c',unit:'fracb',kind:'wb',page:'b137',box:[20,1025,1200,460],ink:true,title:'p.137 做做看',sub:'估計塗色部分比大小'},
+  {id:'fb138a',unit:'fracb',kind:'wb',page:'b138',box:[20,130,1200,520],ink:true,title:'p.138 練習1① 餅乾盤',sub:'12 片餅乾・片與盤互換'},
+  {id:'fb138b',unit:'fracb',kind:'wb',page:'b138',box:[20,645,1200,260],ink:true,title:'p.138 練習1② 蛋糕',sub:'2/4 個蛋糕的 4 和 2'},
+  {id:'fb138c',unit:'fracb',kind:'wb',page:'b138',box:[20,900,1200,570],ink:true,title:'p.138 練習2 果汁杯',sub:'有多少杯果汁？'},
+  {id:'fb139a',unit:'fracb',kind:'wb',page:'b139',box:[20,50,1200,410],ink:true,title:'p.139 練習3 彩帶',sub:'哪一條是 3/8 條彩帶'},
+  {id:'fb139b',unit:'fracb',kind:'wb',page:'b139',box:[20,460,1200,565],ink:true,title:'p.139 練習4 圈圈看',sub:'讀法、記法、吐司比大小'},
+  {id:'fb139c',unit:'fracb',kind:'wb',page:'b139',box:[20,1030,1200,435],ink:true,title:'p.139 練習5 比大小',sub:'塗一塗再填 ＞ ＜ ＝'},
   /* 第 9 單元 習作 p.103–113（逐題放大裁切＋預設圖片單位版，可一鍵切回原版文字） */
-  {id:'fw103a',unit:'fracw',kind:'wb',page:'wp103',altPage:'103',box:[20,20,1200,925],ink:true,title:'習p.103 1 披薩圖',sub:'平分成 8 片看口味'},
-  {id:'fw103b',unit:'fracw',kind:'wb',page:'wp103',altPage:'103',box:[20,940,1200,520],ink:true,title:'習p.103 ①～⑤ 填空',sub:'幾片、幾個披薩'},
-  {id:'fw104a',unit:'fracw',kind:'wb',page:'wp104',altPage:'104',box:[20,60,1200,420],ink:true,title:'習p.104 ① 檸檬塔',sub:'平分成 6 塊'},
-  {id:'fw104b',unit:'fracw',kind:'wb',page:'wp104',altPage:'104',box:[20,475,1200,415],ink:true,title:'習p.104 ② 蛋糕 10 塊',sub:'幾塊、幾個蛋糕'},
-  {id:'fw104c',unit:'fracw',kind:'wb',page:'wp104',altPage:'104',box:[20,890,1200,415],ink:true,title:'習p.104 ③ 果汁杯',sub:'各有幾杯果汁'},
-  {id:'fw105a',unit:'fracw',kind:'wb',page:'wp105',altPage:'105',box:[20,20,1200,660],ink:true,title:'習p.105 3 國旗',sub:'紅色是幾分之幾面國旗'},
-  {id:'fw105b',unit:'fracw',kind:'wb',page:'wp105',altPage:'105',box:[20,680,1200,790],ink:true,title:'習p.105 4 披薩誰說對',sub:'判斷沒平分的披薩'},
-  {id:'fw106a',unit:'fracw',kind:'wb',page:'wp106',altPage:'106',box:[20,50,1200,545],ink:true,title:'習p.106 ①② 彈珠＆餅乾',sub:'6 顆一袋、12 片一罐'},
-  {id:'fw106b',unit:'fracw',kind:'wb',page:'wp106',altPage:'106',box:[20,600,1200,305],ink:true,title:'習p.106 ③ 蘋果 11 個',sub:'各吃 1 個是幾袋'},
-  {id:'fw106c',unit:'fracw',kind:'wb',page:'wp106',altPage:'106',box:[20,900,1200,560],ink:true,title:'習p.106 ④⑤ 雞蛋＆布丁',sub:'10 顆一盒、9 個一盒'},
-  {id:'fw107a',unit:'fracw',kind:'wb',page:'wp107',altPage:'107',box:[20,55,1200,955],ink:true,title:'習p.107 2 一壺茶 7 杯',sub:'杯與壺互換'},
-  {id:'fw107b',unit:'fracw',kind:'wb',page:'wp107',altPage:'107',box:[20,1010,1200,455],ink:true,title:'習p.107 3 甜甜圈 8 個',sub:'每種口味各是幾盒'},
-  {id:'fw108a',unit:'fracw',kind:'wb',page:'wp108',altPage:'108',box:[20,50,1200,1085],ink:true,title:'習p.108 1 火車 10 節',sub:'幾節車廂＝幾列火車'},
-  {id:'fw108b',unit:'fracw',kind:'wb',page:'wp108',altPage:'108',box:[20,1135,1200,340],ink:true,title:'習p.108 2 分數序列',sub:'照順序填一填'},
-  {id:'fw109a',unit:'fracw',kind:'wb',page:'wp109',altPage:'109',box:[20,50,1200,625],ink:true,title:'習p.109 3 8/11 條緞帶',sub:'哪幾條是 8/11 條'},
-  {id:'fw109b',unit:'fracw',kind:'wb',page:'wp109',altPage:'109',box:[20,675,1200,785],ink:true,title:'習p.109 4 蔥油餅＆1 公尺',sub:'幾個 1/8 張與 1/9 公尺'},
-  {id:'fw110a',unit:'fracw',kind:'wb',page:'wp110',altPage:'110',box:[20,50,1200,595],ink:true,title:'習p.110 ① 蛋糕 12 片',sub:'7/12 條和 5/12 條比大小'},
-  {id:'fw110b',unit:'fracw',kind:'wb',page:'wp110',altPage:'110',box:[20,655,1200,345],ink:true,title:'習p.110 ② 蛋卷 5 根',sub:'3/5 盒和 4/5 盒比大小'},
-  {id:'fw110c',unit:'fracw',kind:'wb',page:'wp110',altPage:'110',box:[20,1005,1200,445],ink:true,title:'習p.110 ③ 蛋塔 9 個',sub:'3 個和 5/9 盒誰少'},
-  {id:'fw111a',unit:'fracw',kind:'wb',page:'wp111',altPage:'111',box:[20,50,1200,445],ink:true,title:'習p.111 2①② 圓與果汁杯',sub:'塗一塗再比大小'},
-  {id:'fw111b',unit:'fracw',kind:'wb',page:'wp111',altPage:'111',box:[20,505,1200,415],ink:true,title:'習p.111 2③④ 蘋果＆梨子',sub:'4 個 vs 4/10 盒、1 盒 vs 5/8 盒'},
-  {id:'fw111c',unit:'fracw',kind:'wb',page:'wp111',altPage:'111',box:[20,930,1200,525],ink:true,title:'習p.111 3 估計比大小',sub:'剩下蛋糕與哥倫比亞國旗'},
-  {id:'fw112a',unit:'fracw',kind:'wb',page:'wp112',altPage:'112',box:[20,110,1200,410],ink:true,title:'習p.112 1① 拼布隔熱墊',sub:'幾塊、幾個隔熱墊'},
-  {id:'fw112b',unit:'fracw',kind:'wb',page:'wp112',altPage:'112',box:[20,520,1200,445],ink:true,title:'習p.112 1② 月餅盒 7 個',sub:'吃 2 個、再吃 3 個是幾盒'},
-  {id:'fw112c',unit:'fracw',kind:'wb',page:'wp112',altPage:'112',box:[20,960,1200,490],ink:true,title:'習p.112 2～3 序列與公尺',sub:'分數序列、幾條長幾公尺'},
-  {id:'fw113a',unit:'fracw',kind:'wb',page:'wp113',altPage:'113',box:[20,50,1200,1075],ink:true,title:'習p.113 4 設計旗子',sub:'1/3、1/4、2/3、1/2 面配對'},
-  {id:'fw113b',unit:'fracw',kind:'wb',page:'wp113',altPage:'113',box:[20,1130,1200,340],ink:true,title:'習p.113 5 蜂蜜蛋糕',sub:'5 片 vs 4/12 條誰多誰少'}
+  {id:'fw103a',unit:'fracw',kind:'wb',page:'103',box:[20,20,1200,925],ink:true,title:'習p.103 1 披薩圖',sub:'平分成 8 片看口味'},
+  {id:'fw103b',unit:'fracw',kind:'wb',page:'103',box:[20,940,1200,520],ink:true,title:'習p.103 ①～⑤ 填空',sub:'幾片、幾個披薩'},
+  {id:'fw104a',unit:'fracw',kind:'wb',page:'104',box:[20,60,1200,420],ink:true,title:'習p.104 ① 檸檬塔',sub:'平分成 6 塊'},
+  {id:'fw104b',unit:'fracw',kind:'wb',page:'104',box:[20,475,1200,415],ink:true,title:'習p.104 ② 蛋糕 10 塊',sub:'幾塊、幾個蛋糕'},
+  {id:'fw104c',unit:'fracw',kind:'wb',page:'104',box:[20,890,1200,415],ink:true,title:'習p.104 ③ 果汁杯',sub:'各有幾杯果汁'},
+  {id:'fw105a',unit:'fracw',kind:'wb',page:'105',box:[20,20,1200,660],ink:true,title:'習p.105 3 國旗',sub:'紅色是幾分之幾面國旗'},
+  {id:'fw105b',unit:'fracw',kind:'wb',page:'105',box:[20,680,1200,790],ink:true,title:'習p.105 4 披薩誰說對',sub:'判斷沒平分的披薩'},
+  {id:'fw106a',unit:'fracw',kind:'wb',page:'106',box:[20,50,1200,545],ink:true,title:'習p.106 ①② 彈珠＆餅乾',sub:'6 顆一袋、12 片一罐'},
+  {id:'fw106b',unit:'fracw',kind:'wb',page:'106',box:[20,600,1200,305],ink:true,title:'習p.106 ③ 蘋果 11 個',sub:'各吃 1 個是幾袋'},
+  {id:'fw106c',unit:'fracw',kind:'wb',page:'106',box:[20,900,1200,560],ink:true,title:'習p.106 ④⑤ 雞蛋＆布丁',sub:'10 顆一盒、9 個一盒'},
+  {id:'fw107a',unit:'fracw',kind:'wb',page:'107',box:[20,55,1200,955],ink:true,title:'習p.107 2 一壺茶 7 杯',sub:'杯與壺互換'},
+  {id:'fw107b',unit:'fracw',kind:'wb',page:'107',box:[20,1010,1200,455],ink:true,title:'習p.107 3 甜甜圈 8 個',sub:'每種口味各是幾盒'},
+  {id:'fw108a',unit:'fracw',kind:'wb',page:'108',box:[20,50,1200,1085],ink:true,title:'習p.108 1 火車 10 節',sub:'幾節車廂＝幾列火車'},
+  {id:'fw108b',unit:'fracw',kind:'wb',page:'108',box:[20,1135,1200,340],ink:true,title:'習p.108 2 分數序列',sub:'照順序填一填'},
+  {id:'fw109a',unit:'fracw',kind:'wb',page:'109',box:[20,50,1200,625],ink:true,title:'習p.109 3 8/11 條緞帶',sub:'哪幾條是 8/11 條'},
+  {id:'fw109b',unit:'fracw',kind:'wb',page:'109',box:[20,675,1200,785],ink:true,title:'習p.109 4 蔥油餅＆1 公尺',sub:'幾個 1/8 張與 1/9 公尺'},
+  {id:'fw110a',unit:'fracw',kind:'wb',page:'110',box:[20,50,1200,595],ink:true,title:'習p.110 ① 蛋糕 12 片',sub:'7/12 條和 5/12 條比大小'},
+  {id:'fw110b',unit:'fracw',kind:'wb',page:'110',box:[20,655,1200,345],ink:true,title:'習p.110 ② 蛋卷 5 根',sub:'3/5 盒和 4/5 盒比大小'},
+  {id:'fw110c',unit:'fracw',kind:'wb',page:'110',box:[20,1005,1200,445],ink:true,title:'習p.110 ③ 蛋塔 9 個',sub:'3 個和 5/9 盒誰少'},
+  {id:'fw111a',unit:'fracw',kind:'wb',page:'111',box:[20,50,1200,445],ink:true,title:'習p.111 2①② 圓與果汁杯',sub:'塗一塗再比大小'},
+  {id:'fw111b',unit:'fracw',kind:'wb',page:'111',box:[20,505,1200,415],ink:true,title:'習p.111 2③④ 蘋果＆梨子',sub:'4 個 vs 4/10 盒、1 盒 vs 5/8 盒'},
+  {id:'fw111c',unit:'fracw',kind:'wb',page:'111',box:[20,930,1200,525],ink:true,title:'習p.111 3 估計比大小',sub:'剩下蛋糕與哥倫比亞國旗'},
+  {id:'fw112a',unit:'fracw',kind:'wb',page:'112',box:[20,110,1200,410],ink:true,title:'習p.112 1① 拼布隔熱墊',sub:'幾塊、幾個隔熱墊'},
+  {id:'fw112b',unit:'fracw',kind:'wb',page:'112',box:[20,520,1200,445],ink:true,title:'習p.112 1② 月餅盒 7 個',sub:'吃 2 個、再吃 3 個是幾盒'},
+  {id:'fw112c',unit:'fracw',kind:'wb',page:'112',box:[20,960,1200,490],ink:true,title:'習p.112 2～3 序列與公尺',sub:'分數序列、幾條長幾公尺'},
+  {id:'fw113a',unit:'fracw',kind:'wb',page:'113',box:[20,50,1200,1075],ink:true,title:'習p.113 4 設計旗子',sub:'1/3、1/4、2/3、1/2 面配對'},
+  {id:'fw113b',unit:'fracw',kind:'wb',page:'113',box:[20,1130,1200,340],ink:true,title:'習p.113 5 蜂蜜蛋糕',sub:'5 片 vs 4/12 條誰多誰少'}
 );
 var FR_IT={
   cake:{sh:'pie',nm:'蛋糕',u:'個',pc:'塊',bg:'#fff4f4',bd:'#e39aa5'},
@@ -10448,7 +10451,7 @@ function fitWire(st){
   var w=wire(st),n=JSON.stringify(w).length;if(n<=11000||w.k!=='wb')return w;
   w=JSON.parse(JSON.stringify(w));
   for(var round=0;round<6&&n>11000;round++){
-    w.ink.forEach(function(k){var q=[];for(var i=0;i<k.p.length;i+=2){if(i%4===0||i>=k.p.length-2)q.push(k.p[i],k.p[i+1]);}k.p=q;});
+    w.ink.forEach(function(k){if(k.b)return;var q=[];for(var i=0;i<k.p.length;i+=2){if(i%4===0||i>=k.p.length-2)q.push(k.p[i],k.p[i+1]);}k.p=q;});
     n=JSON.stringify(w).length;
   }
   while(n>11000&&w.ink.length){w.ink.shift();n=JSON.stringify(w).length;}
@@ -10514,7 +10517,12 @@ Scene.prototype.drawBg=function(){
   }
 };
 function inkD(p){var s='M'+p[0]+' '+p[1];if(p.length===2)return s+' l0.1 0';for(var i=2;i<p.length;i+=2)s+=' L'+p[i]+' '+p[i+1];return s;}
-Scene.prototype.drawInk=function(){var g=this.gInk;clear(g);if(this.st.k!=='wb')return;var ink=this.st.ink||[];[1,0].forEach(function(hh){ink.forEach(function(k){if(k&&k.p&&k.p.length>=2&&(k.h?1:0)===hh)el('path',{d:inkD(k.p),class:hh?'ink hl':'ink',stroke:/^#[0-9a-f]{6}$/i.test(k.c)?k.c:'#d3392a'},g);});});};
+var FB_T={w:{n:'整體',c:'#2a6fb0',h:'整體：題目說的「1 盒、1 張、1 條、1 個披薩」那一整份——按住拖曳，把整份框起來'},p:{n:'一部分',c:'#2e9b4f',h:'一部分：好幾片合起來（例如 3/4 張）——按住拖曳，把那幾片一起框起來'},o:{n:'一片',c:'#e07b00',h:'一片：平分以後的其中 1 片（例如 1/6 盒）——按住拖曳，只框 1 片'}};
+function fbTask(st){var t=st&&st.k==='wb'&&TASK[st.id];return !!t&&/(^| )frac[bw]( |$)/.test(t.unit||'');}
+function fbHas(st){return (st.ink||[]).some(function(k){return k&&k.b;});}
+function fbRect(a,b){var x0=Math.round(Math.min(a[0],b[0])),y0=Math.round(Math.min(a[1],b[1])),x1=Math.round(Math.max(a[0],b[0])),y1=Math.round(Math.max(a[1],b[1]));return [x0,y0,x1,y0,x1,y1,x0,y1,x0,y0];}
+function fbDraw(k,g){var T=FB_T[k.b],p=k.p;if(!T||p.length<10)return;el('path',{d:inkD(p)+' Z',class:'ink fbox',stroke:T.c,style:'fill:'+T.c+';fill-opacity:.08'},g);var x=p[0],y=p[1],w=T.n.length*30+22,ty=y-44<0?y+4:y-44;el('rect',{x:x,y:ty,width:w,height:40,rx:8,fill:T.c,class:'fbtag'},g);var tx=el('text',{x:x+11,y:ty+30,class:'fbtxt'},g);tx.textContent=T.n;}
+Scene.prototype.drawInk=function(){var g=this.gInk;clear(g);if(this.st.k!=='wb')return;var ink=this.st.ink||[];[1,0].forEach(function(hh){ink.forEach(function(k){if(k&&k.b&&k.p&&hh===0){fbDraw(k,g);return;}if(k&&!k.b&&k.p&&k.p.length>=2&&(k.h?1:0)===hh)el('path',{d:inkD(k.p),class:hh?'ink hl':'ink',stroke:/^#[0-9a-f]{6}$/i.test(k.c)?k.c:'#d3392a'},g);});});};
 Scene.prototype.drawBoard=function(g,b,L,idx,sel){
   if(b.t==='ru')return this.drawRuler(g,b,L,idx||0,sel);
   var H=L*T30,ia=this.ia;idx=idx||0;
@@ -10601,6 +10609,7 @@ Scene.prototype.bind=function(){
     if(s.mode==='erase'&&(st.k==='wb'||isAreaSt(st))){if(AREA_KINDS[st.k]&&(st.ans||st.done))return;var hit=s.eraseAt(p,hv);drag={t:'erase'};try{svg.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();if(hit){s.drawInk();s.drawDyn();s.changed(false);}return;}
     if(isAreaSt(st)){var ad=s.areaDown(p,hv);if(ad){drag=ad;try{svg.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();s.drawDyn();s.changed(false);return;}}
     if(st.k==='wb'&&(s.mode==='pen'||s.mode==='hl')){var isH=s.mode==='hl';var k={c:isH?s.hlColor:s.penColor,p:[Math.round(p[0]),Math.round(p[1])]};if(isH)k.h=1;var path=el('path',{class:isH?'ink hl':'ink',stroke:k.c,d:inkD(k.p)},s.gInk);drag={t:'pen',k:k,path:path,last:p};}
+    else if(st.k==='wb'&&/^fb[wpo]$/.test(s.mode)){var fb=s.mode.slice(2);drag={t:'fbox',k:{c:FB_T[fb].c,b:fb,p:fbRect(p,p)},a:[p[0],p[1]]};}
     else if(st.k==='wb'&&s.mode==='line'){var a0=s.lineSnap(p,null);var k2={c:s.penColor,p:[a0.q[0],a0.q[1],a0.q[0],a0.q[1]]};var path2=el('path',{class:'ink',stroke:k2.c,d:inkD(k2.p)},s.gInk);drag={t:'line',k:k2,path:path2,a:a0.q,ed:a0.ed};}
     else if(st.k==='wb'&&s.mode==='trace'){s.tr.push([Math.round(p[0]),Math.round(p[1])]);if(s.tr.length===3)s.addCopy();s.drawDyn();if(s.opt.onMode)s.opt.onMode();s.changed(true);return;}
     else if(hv.indexOf('board:')===0){var bi=+hv.slice(6),b=s.board(bi);if(st.k==='wb'){st.sel=bi;}drag={t:'board',b:b,off:[b.x-p[0],b.y-p[1]],p0:p,moved:false};}
@@ -10614,6 +10623,7 @@ Scene.prototype.bind=function(){
     if(!drag)return;var p=svgPt(svg,e),st=s.st;
     if(drag.t==='erase'){if(s.eraseInk(p)){s.drawInk();s.drawDyn();s.changed(false);}return;}
     if(drag.t==='x'){if(drag.move){drag.move(p);s.drawDyn();s.changed(false);}return;}
+    if(drag.t==='fbox'){drag.k.p=fbRect(drag.a,p);s.drawInk();fbDraw(drag.k,s.gInk);return;}
     if(drag.t==='line'){var q2=s.lineSnap(p,drag);drag.k.p[2]=q2.q[0];drag.k.p[3]=q2.q[1];drag.path.setAttribute('d',inkD(drag.k.p));return;}
     if(drag.t==='pen'){if(dist(p,drag.last)>=3&&drag.k.p.length<4000){drag.k.p.push(Math.round(p[0]),Math.round(p[1]));drag.last=p;drag.path.setAttribute('d',inkD(drag.k.p));}return;}
     if(drag.t==='board'){var b=drag.b;if(dist(p,drag.p0)>5)drag.moved=true;if(!drag.moved)return;b.x=p[0]+drag.off[0];b.y=p[1]+drag.off[1];if(st.k!=='wb')s.snapPos(b,-1,28);}
@@ -10628,6 +10638,7 @@ Scene.prototype.bind=function(){
     if(d.t==='erase'){s.drawInk();s.drawDyn();s.changed(true);return;}
     if(d.t==='x'){if(d.up)d.up(svgPt(svg,e));s.drawDyn();s.changed(true);return;}
     if(d.t==='pen'){if(d.k.p.length>=2)s.st.ink.push(d.k);s.drawInk();}
+    if(d.t==='fbox'){var fq=d.k.p;if(fq[2]-fq[0]>=24&&fq[5]-fq[1]>=24&&s.st.ink.length<300)s.st.ink.push(d.k);s.drawInk();}
     if(d.t==='line'){if(dist(d.a,[d.k.p[2],d.k.p[3]])>=8&&s.st.ink.length<300)s.st.ink.push(d.k);s.drawInk();}
     if(d.t==='board'&&!d.moved)s.pickPivot(d.b,svgPt(svg,e));
     if(d.t==='rot'||d.t==='crot'){/* keep snapped value */}
@@ -11019,15 +11030,11 @@ Workspace.prototype.buildTools=function(){
   function sep(){T.appendChild(h('div',{class:'sep'}));}
   function cap(t){T.appendChild(h('div',{class:'cap'},t));}
   function row(a,b){var r=h('div',{class:'row2'});r.appendChild(a);r.appendChild(b);T.appendChild(r);}
-  if(st.k==='wb'&&TASK[st.id].altPage){
-    cap('單位顯示');
-    btn(st.orig?'🖼️ 切回圖片單位':'📄 看原版文字',function(){sc.st.orig=!sc.st.orig;sc.drawBg();sc.changed(true);self.syncTools();},'','altpg');
-    sep();
-  }
   if(isAreaSt(st)){this.buildAreaTools(btn,sep,cap,row,mk);return;}
   if(isZhSt(st)){
     function md(m){sc.mode=m;sc.tr=[];sc.drawDyn();self.syncTools();}
     function sw(list,m,key){var w=h('div',{class:'sw'});list.forEach(function(c){var b=h('button',{type:'button','aria-label':'顏色',style:'background:'+c});b.dataset.c=c;b.dataset.m=m;b.addEventListener('click',function(){sc[key]=c;md(m);});w.appendChild(b);});T.appendChild(w);}
+    if(fbTask(st)){cap('寫答案前先想：題目問的是？');btn('整體',function(){md('fbw');},'fbb fbw','fbw');btn('一部分',function(){md('fbp');},'fbb fbp','fbp');btn('一片',function(){md('fbo');},'fbb fbo','fbo');sep();}
     cap('工具');
     btn('畫筆',function(){md('pen');},'','pen');sw(['#d3392a','#2a6fb0','#1c2a38'],'pen','penColor');
     btn('螢光筆',function(){md('hl');},'','hl');sw(['#ffd400','#5fd068','#ff8fc0'],'hl','hlColor');
@@ -11099,7 +11106,7 @@ Workspace.prototype.syncTools=function(){
   this.tools.querySelectorAll('[data-k]').forEach(function(b){var k=b.dataset.k;b.classList.toggle('on',k===sc.mode);});
   this.tools.querySelectorAll('.sw button').forEach(function(b){var m=b.dataset.m||'pen';b.classList.toggle('on',sc.mode===m&&b.dataset.c===(m==='hl'?sc.hlColor:sc.penColor));});
   var t='',ok2=this.tools.querySelector('[data-k="cutok"]');if(ok2)ok2.disabled=sc.cut.length<3;
-  var ab2=this.tools.querySelector('[data-k="altpg"]');if(ab2&&st&&st.k==='wb'){ab2.textContent=st.orig?'🖼️ 切回圖片單位':'📄 看原版文字';ab2.classList.toggle('on',!st.orig);}
+
   if(sc.mode==='erase')t='橡皮擦：點一下要擦掉的東西，只會擦掉那一個（筆跡、描的角、三角板、直尺、方瓦、平方公分板、剪下來的圖形、塗的格子）。按住拖過筆跡也可以擦。';
   else if(isAreaSt(st)){
     if(sc.mode==='pen')t='畫筆：直接在習作上作答';
@@ -11111,7 +11118,9 @@ Workspace.prototype.syncTools=function(){
     else if(st.k==='acnt'||st.k==='adot')t='塗格子數一數；半格可以「剪下來」移過去拼成一整格，再輸入答案';
     else t='拖曳方瓦、平方公分板、剪下來的圖形（點一下剪下來的圖形會轉 90°）；在平方公分板上點一格可以做記號';
   }else if(st.k==='wb'){
-    if(sc.mode==='pen')t='畫筆：直接在習作上作答（打 √、圈起來、畫線）';
+    if(fbTask(st)&&/^fb[wpo]$/.test(sc.mode))t=FB_T[sc.mode.slice(2)].h;
+    else if(fbTask(st)&&!fbHas(st)&&(sc.mode==='pen'||sc.mode==='hl'))t='寫答案前先想：題目問的是「整體」、「一部分」還是「一片」？先按左邊的按鈕，把它框起來，再寫答案';
+    else if(sc.mode==='pen')t='畫筆：直接在習作上作答（打 √、圈起來、畫線）';
     else if(sc.mode==='hl')t='螢光筆：塗在重要的字詞或句子上，字還看得到';
     else if(isZhSt(st)&&sc.mode==='move')t='移動畫面：按「放大」以後，用手指拖曳可以移動頁面';
     else if(sc.mode==='line')t=TASK[st.id].lat?'畫直線：按住拖曳，線的兩端會吸到格子的交叉點上':'畫直線：按住拖曳。從三角板或直尺的邊旁邊開始畫，就會沿著邊畫出直直的線';
