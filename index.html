@@ -150,6 +150,19 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .t-head .btn.on{background:#fff;color:var(--ink)}
 .t-tasks{display:flex;flex-wrap:wrap;gap:5px;max-height:128px;overflow-y:auto;padding:6px 16px;background:var(--paper);border-bottom:1px solid var(--line);align-items:center}
 .t-tasks .lead{font-weight:700;margin-right:4px}
+.t-head{flex-wrap:wrap;gap:6px 10px}.t-head .net{white-space:nowrap}.t-head h1{font-size:20px;white-space:nowrap}.t-head .code{font-size:15px;white-space:nowrap}.t-head .code b{font-size:24px}.t-head .btn{white-space:nowrap;padding:5px 9px;font-size:14px}
+.t-side .recdb{display:block;width:calc(100% - 20px);margin:10px 10px 0;text-align:left;font-weight:800;border-color:#3aa76d;background:#eaf7ef}.t-side .recdb small{display:block;font-size:12px;font-weight:600;color:var(--muted)}.t-side .recn{background:#d3392a;color:#fff;border-radius:999px;padding:0 6px;margin-left:4px;font-size:12px}
+.t-body{flex:1;min-height:0;display:flex}
+.t-side{width:236px;flex:none;overflow-y:auto;background:var(--paper);border-right:2px solid var(--line)}
+.t-side .t-tasks{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;max-height:none;overflow:visible;border-bottom:0;padding:10px 10px 20px;gap:5px}
+.t-side .t-tasks .lead{font-size:18px}
+.t-side .sec{font-size:13px;color:var(--muted);font-weight:700;margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.t-side .units{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;border:0}
+.t-side .units.subjs{display:grid;grid-template-columns:1fr 1fr}
+.t-side .subj-btn{font-size:15px;padding:6px 4px;text-align:center}
+.t-side .unit-btn,.t-side .task-btn{width:100%;text-align:left}
+.t-side .unit-btn{font-size:15px;padding:5px 9px}
+.t-side .task-btn{padding:6px 9px;font-size:14px}
 .task-btn{text-align:left;padding:3px 9px;font-size:14px;line-height:1.2}
 .task-btn small{display:block;font-size:11px;color:var(--muted)}
 .task-btn.on small{color:#cfd9e1}
@@ -295,7 +308,7 @@ var PAGES={};
 var LITE=true;
 var STUDENT_URL='https://alanhuangz.github.io/jiao-classroom/';
 var PAGE_IDS=["59", "60", "61", "62", "63", "69", "70", "71", "72", "73", "74", "75", "b86", "b87", "b88", "b89", "b90", "b91", "b92", "b93", "b94", "b95", "b96", "b97", "b76", "b77", "b78", "b79", "b80", "b81", "b82", "b83", "z76", "z77", "z78", "z79", "z80", "z81", "z82", "z83", "z84", "z85", "z86", "z87", "z88", "z89", "z90", "z91", "z92", "z93", "z94", "z95", "z96", "z97", "z98", "z99", "z108", "z109", "z110", "z111", "z112", "z113", "z114", "z115", "z116", "z117", "z118", "z119", "z120", "z121", "z122", "z123", "z124", "z125", "z126", "z127", "z128", "z129", "z130", "z131", "66", "67", "b98", "b99", "b100", "b101", "b102", "b103", "b104", "b105", "b106", "b107", "b108", "b109", "b110", "b111", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "s68", "s69", "s70", "s71", "s72", "s73", "s74", "s75", "s76", "s77", "s78", "sw18", "sw19", "sw20", "sw21", "b112", "b113", "b114", "b115", "b116", "b117", "b118", "b119", "b120", "b121", "b122", "b123", "b124", "b125", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "b126", "b127", "b128", "b129", "b130", "b131", "b132", "b133", "b134", "b135", "b136", "b137", "b138", "b139", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "bp126", "bp127", "bp128", "bp129", "bp130", "bp131", "bp132", "bp133", "bp134", "bp135", "bp136", "bp137", "bp138", "bp139", "wp103", "wp104", "wp105", "wp106", "wp107", "wp108", "wp109", "wp110", "wp111", "wp112", "wp113"];
-var BUILD_VER='20261210-104626';
+var BUILD_VER='20261210-112551';
 var PREFIX='jiao3-wk-';
 var CLASS_CODE='0301';
 var ROSTER={};
@@ -4212,6 +4225,177 @@ FrDesk.prototype.fuRender=function(){
   '.fu-cmprow{background:#f8fbfd;border:2px solid #d2e2ef;border-radius:14px;padding:6px 10px}'+
   '.fu-cmplb{display:flex;align-items:center;gap:10px;margin-bottom:2px;font-size:20px;font-weight:900}.fu-cmplb .nm{background:#1f6fb8;color:#fff;border-radius:8px;padding:2px 10px;font-size:18px}.fu-cmplb .ex{display:inline-flex;align-items:center;gap:6px;font-size:24px}.fu-cmplb .ct{margin-left:auto;font-size:14px;color:#526575}';
 document.head.appendChild(s);})();
+/* ================= 成績後台（rec）  2026-12-10 =================
+   老師要：測驗結果要留存下來、分析每個孩子的弱點、每個單元做前測＋後測看教學幫了孩子多少，
+   而且每個單元都有一個「標準」（達標＝每一項都 8 成以上）。
+   - 每個測驗在自己的檔案裡用 gbReg(id,{…}) 登記（單元、前測或後測、分項、標準、怎麼算分、弱點建議）。
+     以後新單元照樣登記，後台就自動會分析。
+   - 老師版收到孩子的測驗「做完了」→ gbOnState 自動存一筆（同一次作答只存一次）。
+     先存在這台電腦的瀏覽器裡；老師選好「存檔資料夾」（建議 桌面\Claude\301線上教室\成績紀錄）後，
+     每一筆也會存成一個檔案，兩台電腦透過 OneDrive 都看得到，Claude 也能讀來分析。
+   - 📊 成績後台：前後測對照、弱點分析、全部紀錄、存檔設定。
+   這個檔案只有老師版會用到（學生網頁也會帶著，但不會執行，也不含任何成績）。 */
+var GB_T={},GB_KEY='jiao.t.rec',GB_STD=0.8;
+function gbReg(id,def){def.id=id;GB_T[id]=def;}
+function gbAll(){var a=lsGet(GB_KEY,[]);return Array.isArray(a)?a:[];}
+function gbSave(a){lsSet(GB_KEY,a);}
+function gbHash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return 'h'+(h>>>0).toString(36);}
+function gbDate(t){var d=new Date(t),p=function(x){return (x<10?'0':'')+x;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());}
+function gbPct(x){return x&&x[1]?Math.round(x[0]/x[1]*100):null;}
+function gbUnits(){var u=[];for(var k in GB_T)if(u.indexOf(GB_T[k].u)<0)u.push(GB_T[k].u);return u;}
+function gbUnitName(u){for(var i=0;i<UNITS.length;i++)if(UNITS[i][0]===u)return UNITS[i][1];return u;}
+
+/* ---------- 收到孩子的狀態：測驗做完就存 ---------- */
+var gbRoot=null,gbNames=null;
+function gbOnState(n,st,nm){
+  var def=st&&GB_T[st.id];if(!def||!st.done||!(n>=1&&n<=7))return;
+  var rid=st.rid||gbHash(JSON.stringify(st.qs||st.res||'')),key=n+'-'+st.id+'-'+rid,all=gbAll();
+  if(all.some(function(r){return r.id===key;}))return;
+  var o;try{o=def.score(st);}catch(e){return;}
+  var r={id:key,v:1,at:Date.now(),d:gbDate(Date.now()),n:n,nm:nm||'',t:st.id,u:def.u,ph:def.ph,ti:def.title,ok:o.ok,tot:o.tot,sk:o.sk,er:o.er||{},it:o.it||[],fs:0};
+  all.push(r);gbSave(all);gbToast(n+' 號'+(nm?' '+nm:'')+'：'+def.title+' '+o.ok+'/'+o.tot+'，已存進成績後台');
+  gbFlush();gbBadge();if(gbOv&&!gbOv.hidden)gbRender();
+}
+function gbToast(t){if(!gbRoot)return;var d=document.createElement('div');d.className='gb-toast';d.textContent='📊 '+t;gbRoot.appendChild(d);setTimeout(function(){d.classList.add('out');},3500);setTimeout(function(){d.remove();},4200);}
+
+/* ---------- 存成檔案（File System Access：選一次資料夾，之後自動存） ---------- */
+var gbDir=null,gbPerm='none';
+function gbIdb(fn){try{var r=indexedDB.open('jiao-rec',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv');};r.onsuccess=function(){fn(r.result);};r.onerror=function(){fn(null);};}catch(e){fn(null);}}
+function gbKv(k,v,cb){gbIdb(function(db){if(!db){if(cb)cb(null);return;}try{var tx=db.transaction('kv',v===undefined?'readonly':'readwrite'),os=tx.objectStore('kv');if(v===undefined){var q=os.get(k);q.onsuccess=function(){cb&&cb(q.result);};q.onerror=function(){cb&&cb(null);};}else{os.put(v,k);tx.oncomplete=function(){cb&&cb(true);};}}catch(e){cb&&cb(null);}});}
+function gbInit(root){
+  gbRoot=root;gbBadge();
+  if(!window.showDirectoryPicker)return;
+  gbKv('dir',undefined,function(h){if(!h)return;gbDir=h;try{h.queryPermission({mode:'readwrite'}).then(function(p){gbPerm=p;gbBadge();if(p==='granted'){gbLoadDir();gbFlush();}});}catch(e){}});
+}
+function gbPickDir(){
+  if(!window.showDirectoryPicker){alert('這個瀏覽器不能直接存到資料夾，請用「下載備份」。');return;}
+  window.showDirectoryPicker({id:'jiao-rec',mode:'readwrite'}).then(function(h){gbDir=h;gbPerm='granted';gbKv('dir',h);gbLoadDir();gbFlush();gbRender();gbBadge();}).catch(function(){});
+}
+function gbAllow(){if(!gbDir)return;gbDir.requestPermission({mode:'readwrite'}).then(function(p){gbPerm=p;if(p==='granted'){gbLoadDir();gbFlush();}gbRender();gbBadge();}).catch(function(){});}
+function gbFname(r){return r.d.slice(0,10)+'_'+r.ti+'_'+r.n+'號_'+r.id.split('-').pop()+'.json';}
+var gbBusy=false;
+function gbFlush(){
+  if(!gbDir||gbPerm!=='granted'||gbBusy)return;var all=gbAll(),todo=all.filter(function(r){return !r.fs;});if(!todo.length)return;gbBusy=true;
+  var i=0;(function nx(){if(i>=todo.length){gbBusy=false;gbBadge();if(gbOv&&!gbOv.hidden)gbRender();return;}var r=todo[i++],c={};for(var k in r)if(k!=='fs')c[k]=r[k];
+    gbDir.getFileHandle(gbFname(r),{create:true}).then(function(fh){return fh.createWritable();}).then(function(w){return w.write(JSON.stringify(c,null,1)).then(function(){return w.close();});})
+      .then(function(){var a=gbAll();a.forEach(function(x){if(x.id===r.id)x.fs=1;});gbSave(a);nx();}).catch(function(){gbBusy=false;gbPerm='prompt';gbBadge();});})();
+}
+function gbLoadDir(){
+  if(!gbDir||gbPerm!=='granted')return;var got=[];
+  (async function(){try{for await(var e of gbDir.values()){if(e.kind!=='file'||!/\.json$/.test(e.name))continue;try{var f=await e.getFile(),j=JSON.parse(await f.text());if(j&&j.id&&j.t)got.push(j);}catch(x){}}}catch(x){}
+    var a=gbAll(),ids={};a.forEach(function(r){ids[r.id]=1;});var add=0;got.forEach(function(r){if(!ids[r.id]){r.fs=1;a.push(r);ids[r.id]=1;add++;}});
+    if(add){a.sort(function(x,y){return x.at-y.at;});gbSave(a);}gbBadge();if(gbOv&&!gbOv.hidden)gbRender();})();
+}
+function gbExport(){var b=new Blob([JSON.stringify(gbAll(),null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='301成績紀錄_'+gbDate(Date.now()).slice(0,10)+'.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);}
+function gbBadge(){if(!gbRoot)return;var b=gbRoot.querySelector('.recn');if(!b)return;var un=gbAll().filter(function(r){return !r.fs;}).length;var need=un&&(!gbDir||gbPerm!=='granted');b.hidden=!need;b.textContent=need?un+' 筆未存檔':'';}
+
+/* ---------- 分析 ---------- */
+function gbLatest(all,n,t){var x=null;all.forEach(function(r){if(r.n===n&&r.t===t&&(!x||r.at>x.at))x=r;});return x;}
+function gbPair(u){var pre=null,post=null;for(var k in GB_T){var d=GB_T[k];if(d.u!==u)continue;if(d.ph==='pre')pre=d;else post=d;}return {pre:pre,post:post};}
+function gbMet(r,def){if(!r)return null;var miss=[];def.sk.forEach(function(s){var p=gbPct(r.sk[s[0]]);if(p!=null&&p<def.std*100)miss.push(s[1]);});var tp=r.tot?r.ok/r.tot:0;return {ok:!miss.length&&tp>=def.std,miss:miss};}
+function gbBar(p,cls){return p==null?'<span class="gb-na">—</span>':'<span class="gb-bar '+(cls||'')+'"><i style="width:'+p+'%"></i><b>'+p+'%</b></span>';}
+var gbOv=null,gbTab='pp',gbU=null,gbOpenId=null;
+function gbOpen(root,nameFn){
+  gbRoot=root;gbNames=nameFn;
+  if(!gbOv){gbOv=document.createElement('div');gbOv.className='gb-ov';root.appendChild(gbOv);
+    gbOv.addEventListener('click',function(e){var b=e.target.closest('[data-ra]');if(!b)return;var a=b.dataset.ra,v=b.dataset.rv;
+      if(a==='close'){gbOv.hidden=true;return;}
+      if(a==='tab'){gbTab=v;}else if(a==='unit'){gbU=v;}else if(a==='pick'){gbPickDir();return;}else if(a==='allow'){gbAllow();return;}else if(a==='load'){gbLoadDir();return;}else if(a==='exp'){gbExport();return;}else if(a==='row'){gbOpenId=gbOpenId===v?null:v;}
+      gbRender();});}
+  gbOv.hidden=false;if(gbPerm==='granted')gbLoadDir();gbRender();
+}
+function gbRender(){
+  if(!gbOv)return;var all=gbAll(),us=gbUnits();if(!gbU||us.indexOf(gbU)<0){var withRec=us.filter(function(u){return all.some(function(r){return r.u===u;});});gbU=withRec.length?withRec[withRec.length-1]:us[0];}
+  var tabs=[['pp','前後測對照'],['wk','弱點分析'],['all','全部紀錄（'+all.length+'）'],['set','存檔設定']];
+  var h2='<div class="gb-box"><div class="gb-top"><b>📊 成績後台</b><span class="gb-tabs">'+tabs.map(function(t){return '<button type="button" data-ra="tab" data-rv="'+t[0]+'" class="'+(gbTab===t[0]?'on':'')+'">'+t[1]+'</button>';}).join('')+'</span><button type="button" class="gb-x" data-ra="close">關閉 ✕</button></div>';
+  if(gbTab!=='set'&&gbTab!=='all')h2+='<div class="gb-units">單元：'+us.map(function(u){return '<button type="button" data-ra="unit" data-rv="'+u+'" class="'+(u===gbU?'on':'')+'">'+esc(gbUnitName(u))+'</button>';}).join('')+'</div>';
+  h2+='<div class="gb-body">'+(gbTab==='pp'?gbPP(all):gbTab==='wk'?gbWK(all):gbTab==='all'?gbALL(all):gbSET(all))+'</div></div>';
+  gbOv.innerHTML=h2;
+}
+function gbNm(n,all){var nm=gbNames?gbNames(n):'';if(!nm)all.some(function(r){if(r.n===n&&r.nm){nm=r.nm;return true;}});return nm;}
+function gbPP(all){
+  var P=gbPair(gbU),def=P.post||P.pre;if(!def)return '<p>這個單元還沒有測驗。</p>';
+  var sk=def.sk,h2='<div class="gb-std">這個單元的標準：'+esc(def.stdTx||('每一項都答對 '+def.std*10+' 成以上'))+'。前測卷：'+(P.pre?esc(P.pre.title):'（沒有）')+'；後測卷：'+(P.post?esc(P.post.title):'（沒有）')+'</div>';
+  var rows='',sumPre=[0,0],sumPost=[0,0],met=0,nPost=0,skAvg={};
+  for(var n=1;n<=7;n++){
+    var a=P.pre&&gbLatest(all,n,P.pre.id),b=P.post&&gbLatest(all,n,P.post.id);if(!a&&!b){rows+='<tr class="none"><td>'+n+' 號 '+esc(gbNm(n,all))+'</td><td colspan="'+(4+sk.length)+'">還沒有測驗紀錄</td></tr>';continue;}
+    var pa=a?Math.round(a.ok/a.tot*100):null,pb=b?Math.round(b.ok/b.tot*100):null;if(a){sumPre[0]+=pa;sumPre[1]++;}if(b){sumPost[0]+=pb;sumPost[1]++;nPost++;}
+    var m=gbMet(b,def);if(m&&m.ok)met++;
+    rows+='<tr><td><b>'+n+' 號</b> '+esc(gbNm(n,all))+'</td><td>'+gbBar(pa,'pre')+(a?'<small>'+a.ok+'/'+a.tot+'</small>':'')+'</td><td>'+gbBar(pb)+(b?'<small>'+b.ok+'/'+b.tot+'</small>':'')+'</td><td class="'+(pa!=null&&pb!=null?(pb>=pa?'up':'down'):'')+'">'+(pa!=null&&pb!=null?(pb-pa>=0?'+':'')+(pb-pa):'—')+'</td>';
+    sk.forEach(function(s){var x=a?gbPct(a.sk[s[0]]):null,y=b?gbPct(b.sk[s[0]]):null;var o=skAvg[s[0]]||(skAvg[s[0]]={a:[0,0],b:[0,0]});if(x!=null){o.a[0]+=x;o.a[1]++;}if(y!=null){o.b[0]+=y;o.b[1]++;}
+      rows+='<td class="sk'+(y!=null&&y<def.std*100?' low':'')+'">'+(x==null?'—':x)+' → '+(y==null?'—':'<b>'+y+'</b>')+'</td>';});
+    rows+='<td>'+(m?(m.ok?'<span class="gb-ok">✅ 達標</span>':'<span class="gb-no">還差：'+esc(m.miss.join('、')||'總分')+'</span>'):'—')+'</td></tr>';
+  }
+  var avg=function(x){return x[1]?Math.round(x[0]/x[1]):null;};
+  var ap=avg(sumPre),ab=avg(sumPost);
+  h2+='<div class="gb-sum">'+(ap!=null||ab!=null?'全班平均：前測 <b>'+(ap==null?'—':ap+'%')+'</b> → 後測 <b>'+(ab==null?'—':ab+'%')+'</b>'+(ap!=null&&ab!=null?'（'+(ab-ap>=0?'進步 +':'')+(ab-ap)+'）':'')+'　':'')+(nPost?'後測達標 <b>'+met+' / '+nPost+'</b> 人':'還沒有人做後測')+'</div>';
+  h2+='<table class="gb-tb"><tr><th>座號</th><th>前測</th><th>後測</th><th>進步</th>'+sk.map(function(s){return '<th>'+esc(s[1])+'<br><small>前→後 %</small></th>';}).join('')+'<th>標準</th></tr>'+rows;
+  h2+='<tr class="avg"><td>全班平均</td><td>'+gbBar(ap,'pre')+'</td><td>'+gbBar(ab)+'</td><td>'+(ap!=null&&ab!=null?(ab-ap>=0?'+':'')+(ab-ap):'—')+'</td>'+sk.map(function(s){var o=skAvg[s[0]];return '<td class="sk">'+(o&&o.a[1]?avg(o.a):'—')+' → <b>'+(o&&o.b[1]?avg(o.b):'—')+'</b></td>';}).join('')+'<td></td></tr></table>';
+  h2+='<p class="gb-note">紀錄的時間是老師版收到「做完了」的時間。沒有做前測的孩子，進步欄是「—」。</p>';
+  return h2;
+}
+function gbWK(all){
+  var P=gbPair(gbU),def=P.post||P.pre;if(!def)return '<p>這個單元還沒有測驗。</p>';
+  var cls={},ce={},cnt=0,h2='',cards='';
+  for(var n=1;n<=7;n++){
+    var r=(P.post&&gbLatest(all,n,P.post.id))||(P.pre&&gbLatest(all,n,P.pre.id));if(!r)continue;cnt++;var d=GB_T[r.t]||def;
+    var weak=d.sk.map(function(s){return {k:s[0],l:s[1],p:gbPct(r.sk[s[0]])};}).filter(function(x){return x.p!=null;});
+    weak.forEach(function(x){var o=cls[x.k]||(cls[x.k]={l:x.l,s:0,c:0});o.s+=x.p;o.c++;});
+    var er=Object.keys(r.er||{}).sort(function(a,b){return r.er[b]-r.er[a];});er.forEach(function(k){ce[k]=(ce[k]||0)+r.er[k];});
+    var low=weak.filter(function(x){return x.p<d.std*100;}).sort(function(a,b){return a.p-b.p;});
+    cards+='<div class="gb-card"><div class="h"><b>'+n+' 號 '+esc(gbNm(n,all))+'</b><span>'+esc(r.ti)+' '+r.ok+'/'+r.tot+'・'+r.d.slice(5)+'</span></div>'+
+      (low.length?'<div class="wk">'+low.map(function(x){return '<div><span class="p">'+esc(x.l)+' '+x.p+'%</span>'+(d.tip&&d.tip[x.k]?'<small>'+esc(d.tip[x.k])+'</small>':'')+'</div>';}).join('')+'</div>':'<div class="good">每一項都達到標準 👍</div>')+
+      (er.length?'<div class="er">常錯：'+er.slice(0,3).map(function(k){return esc(k)+' ×'+r.er[k];}).join('、')+'</div>':'')+'</div>';
+  }
+  if(!cnt)return '<p>這個單元還沒有測驗紀錄。孩子做完前測卷或後測卷，就會自動出現在這裡。</p>';
+  var ks=Object.keys(cls).sort(function(a,b){return cls[a].s/cls[a].c-cls[b].s/cls[b].c;});
+  h2+='<div class="gb-sum">全班（看每個人最新的一次，後測優先）：<br>'+ks.map(function(k){var p=Math.round(cls[k].s/cls[k].c);return '<span class="gb-chip'+(p<def.std*100?' low':'')+'">'+esc(cls[k].l)+' '+p+'%</span>';}).join('')+'</div>';
+  var ek=Object.keys(ce).sort(function(a,b){return ce[b]-ce[a];});
+  if(ek.length)h2+='<div class="gb-sum">全班最常錯：'+ek.slice(0,5).map(function(k){return '<span class="gb-chip low">'+esc(k)+' ×'+ce[k]+'</span>';}).join('')+'</div>';
+  return h2+'<div class="gb-cards">'+cards+'</div>';
+}
+function gbALL(all){
+  if(!all.length)return '<p>還沒有任何紀錄。孩子做完前測卷或後測卷，老師版開著就會自動存。</p>';
+  var L=all.slice().sort(function(a,b){return b.at-a.at;});
+  return '<table class="gb-tb all"><tr><th>時間</th><th>座號</th><th>測驗</th><th>分數</th><th>存檔</th></tr>'+L.map(function(r){
+    var o='<tr class="row" data-ra="row" data-rv="'+esc(r.id)+'"><td>'+r.d+'</td><td>'+r.n+' 號 '+esc(r.nm||'')+'</td><td>'+esc(r.ti)+'</td><td>'+r.ok+'/'+r.tot+'</td><td>'+(r.fs?'✓ 檔案':'<span class="gb-no">只在這台</span>')+'</td></tr>';
+    if(gbOpenId===r.id)o+='<tr><td colspan="5"><div class="gb-items">'+(r.it||[]).map(function(t){return '<div class="'+(t.charAt(0)==='✓'?'ok':'no')+'">'+esc(t)+'</div>';}).join('')+'</div></td></tr>';
+    return o;}).join('')+'</table><p class="gb-note">點一列可以看每一題寫了什麼。</p>';
+}
+function gbSET(all){
+  var un=all.filter(function(r){return !r.fs;}).length,h2='<div class="gb-set">';
+  h2+='<p>成績一定會先存在<b>這台電腦的瀏覽器</b>裡。再選一個「存檔資料夾」，每一筆也會存成檔案——建議選 <b>桌面\\Claude\\301線上教室\\成績紀錄</b>：OneDrive 會同步，學校和筆電兩台都看得到，也能請 Claude 幫忙分析。</p>';
+  if(!window.showDirectoryPicker)h2+='<p class="gb-no">這個瀏覽器不能直接存到資料夾（請用 Chrome 或 Edge），可以用下面的「下載備份」。</p>';
+  else if(!gbDir)h2+='<p>狀態：<span class="gb-no">還沒選存檔資料夾</span></p><button type="button" class="gb-b" data-ra="pick">選擇存檔資料夾</button>';
+  else if(gbPerm!=='granted')h2+='<p>狀態：已選「'+esc(gbDir.name)+'」，但這次開網頁還沒允許存檔。</p><button type="button" class="gb-b" data-ra="allow">允許存到「'+esc(gbDir.name)+'」</button> <button type="button" class="gb-b2" data-ra="pick">換一個資料夾</button>';
+  else h2+='<p>狀態：<span class="gb-ok">✓ 自動存到「'+esc(gbDir.name)+'」</span></p><button type="button" class="gb-b2" data-ra="load">重新讀取資料夾（合併另一台電腦的紀錄）</button> <button type="button" class="gb-b2" data-ra="pick">換一個資料夾</button>';
+  h2+='<p>目前共 '+all.length+' 筆，'+(un?'<span class="gb-no">'+un+' 筆還沒存成檔案</span>':'全部都已存成檔案')+'。</p><button type="button" class="gb-b2" data-ra="exp">下載備份（全部紀錄一個檔案）</button>';
+  h2+='<p class="gb-note">今天已經做完的測驗：再派一次那份測驗，孩子的 Chromebook 會把做完的答案再傳過來，就會自動補存。</p></div>';
+  return h2;
+}
+(function(){
+  var css=
+  '.gb-toast{position:fixed;right:16px;bottom:16px;z-index:9999;background:#1d7a45;color:#fff;font-weight:700;border-radius:12px;padding:10px 16px;box-shadow:0 4px 16px rgba(0,0,0,.25);transition:opacity .6s}.gb-toast.out{opacity:0}'+
+  '.gb-ov{position:fixed;inset:0;z-index:900;background:rgba(20,30,40,.45);display:flex;align-items:stretch;justify-content:center;padding:18px}'+
+  '.gb-box{background:#fff;border-radius:16px;width:100%;max-width:1300px;display:flex;flex-direction:column;overflow:hidden}'+
+  '.gb-top{display:flex;align-items:center;gap:14px;padding:10px 16px;background:var(--ink);color:#fff}.gb-top>b{font-size:20px}'+
+  '.gb-tabs{display:flex;gap:6px}.gb-tabs button,.gb-units button{font:inherit;font-size:15px;font-weight:700;border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}.gb-tabs button.on{background:#fff;color:var(--ink)}'+
+  '.gb-x{margin-left:auto;font:inherit;font-size:15px;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:10px;padding:4px 12px;cursor:pointer}'+
+  '.gb-units{padding:8px 16px;border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;flex-wrap:wrap}.gb-units button{color:var(--ink);border-color:var(--line)}.gb-units button.on{background:#e8f1fb;border-color:#2a6fb0;color:#1e4f86}'+
+  '.gb-body{flex:1;overflow:auto;padding:12px 16px;font-size:16px}'+
+  '.gb-std{background:#fff8e1;border-radius:10px;padding:8px 12px;margin-bottom:8px}.gb-sum{background:#f4f8fb;border-radius:10px;padding:8px 12px;margin-bottom:8px;line-height:1.9}'+
+  '.gb-tb{border-collapse:collapse;width:100%}.gb-tb th,.gb-tb td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}.gb-tb th{background:#f4f8fb;font-size:14px}.gb-tb td.sk{font-size:14px;color:var(--muted)}.gb-tb td.sk b{color:var(--ink)}.gb-tb td.sk.low b{color:#c0392b}'+
+  '.gb-tb tr.none td{color:var(--muted)}.gb-tb tr.avg td{background:#fafcfe;font-weight:700}.gb-tb td.up{color:#1d7a45;font-weight:800}.gb-tb td.down{color:#c0392b;font-weight:800}.gb-tb small{margin-left:6px;color:var(--muted)}'+
+  '.gb-tb.all tr.row{cursor:pointer}.gb-tb.all tr.row:hover td{background:#f4f8fb}'+
+  '.gb-bar{display:inline-flex;align-items:center;position:relative;width:110px;height:20px;background:#eef2f5;border-radius:6px;overflow:hidden;vertical-align:middle}.gb-bar i{position:absolute;left:0;top:0;bottom:0;background:#4caf7d}.gb-bar.pre i{background:#9fb4c8}.gb-bar b{position:relative;font-size:13px;padding-left:6px}.gb-na{color:var(--muted)}'+
+  '.gb-ok{color:#1d7a45;font-weight:800}.gb-no{color:#c0392b;font-weight:700}.gb-note{color:var(--muted);font-size:14px}'+
+  '.gb-chip{display:inline-block;background:#eaf7ef;border-radius:8px;padding:2px 10px;margin:2px 4px 2px 0;font-weight:700}.gb-chip.low{background:#fdecea;color:#a1302a}'+
+  '.gb-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.gb-card{border:2px solid var(--line);border-radius:12px;padding:10px 12px}.gb-card .h{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}.gb-card .h span{color:var(--muted);font-size:14px}'+
+  '.gb-card .wk div{margin:4px 0}.gb-card .wk .p{display:inline-block;background:#fdecea;color:#a1302a;border-radius:6px;padding:0 8px;font-weight:800;margin-right:6px}.gb-card .wk small{display:block;color:#5d6d7e;margin-top:2px}.gb-card .er{font-size:14px;color:#8a4b00;margin-top:6px}.gb-card .good{color:#1d7a45;font-weight:700}'+
+  '.gb-items div{padding:2px 6px;border-left:3px solid #3aa76d;margin:2px 0;font-size:14px}.gb-items div.no{border-color:#d9534f;background:#fff5f4}'+
+  '.gb-set p{line-height:1.8}.gb-b,.gb-b2{font:inherit;font-size:16px;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;margin:2px 4px 8px 0}.gb-b{background:#2a6fb0;color:#fff;border:0}.gb-b2{background:#fff;border:2px solid var(--line)}';
+  var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
+})();
 /* ================= 分數單位練功（fq，四關）＋分數單位後測卷（fqt）  2026-12-10 =================
    老師的目標：
    1. 先把單位講清楚（例：1 盒蛋糕平分成 5 塊），孩子看題目問的單位，自己判斷要寫「整數」（幾塊）還是「分數」（幾盒）。
@@ -4224,6 +4408,7 @@ document.head.appendChild(s);})();
    共用 kind 'fr'，在檔案最後把 frNew／frSummary／frTile／FrDesk 的 fq 題號轉給這裡。 */
 TASKS.push(
   {id:'fq',kind:'fr',unit:'fracq',title:'分數單位練功（四關）',sub:'看單位寫整數或分數・拿走後的整體'},
+  {id:'fqp',kind:'fr',unit:'fracq',title:'分數單位前測卷',sub:'上課前先做・16 題・不提示'},
   {id:'fqt',kind:'fr',unit:'fracq',title:'分數單位後測卷',sub:'16 題・不提示・老師看結果'}
 );
 var FQ_SC=[
@@ -4264,7 +4449,8 @@ var FQ_RULE=[
   '先找「整體」！<br>問「<b>剩下的</b>」的幾分之幾：整體就是剩下的那些。<br>問「<b>原來 1 盒</b>」的幾分之幾：整體是一開始的全部。<br>分母＝整體有幾塊。',
   '全部混在一起！<br>每一題都先想：題目問的是大單位還是小單位？整體是哪些？<br>連續答對 8 題就過關。'
 ];
-function fqIs(id){return id==='fq'||id==='fqt';}
+function fqIs(id){return id==='fq'||id==='fqt'||id==='fqp';}
+function fqIsT(id){return id==='fqt'||id==='fqp';}
 function fqR(a,b){return a+Math.floor(Math.random()*(b-a+1));}
 function fqPick(a){return a[Math.floor(Math.random()*a.length)];}
 function fqShuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
@@ -4318,7 +4504,7 @@ function fqAskU(s){return /幾\{W\}/.test(s.ask)?'w':/幾\{P\}/.test(s.ask)?'p':
 function fqW(st){var s=fqStep(st);return {st:st.run&&!st.run.bu?'unit':s&&s.tk?'take':fqNeedWhole(st,s)?'whole':'ans',bs:fqScaf(st)&&s&&fqAskU(s)?'':'ok',berr:0,sel:[],fm:'',e:{},f:'',msg:'',good:0,tries:0,terr:0,serr:0,hw:0,li:-1};}
 function fqWholeIdx(run,wh){var a=[];for(var i=0;i<run.n;i++){if(wh==='O'||run.mk[i]!==1)a.push(i);}return a;}
 function fqNew(id){
-  if(id==='fqt')return fqtNew();
+  if(fqIsT(id))return fqtNew(id);
   var st={k:'fr',ver:1,id:'fq',stg:1,maxS:1,ph:'p',pc:0,sk:[],wg:0,pass:[0,0,0,0],done:false,view:'intro',run:null,w:null,log:[],ct:{u:[0,0],s:[0,0],r:[0,0]},er:{},rc:[]};
   st.run=fqGenRun(st);st.w=fqW(st);return st;
 }
@@ -4536,17 +4722,50 @@ function fqPhase(st){
   var need=FQ_NEED[st.stg-1],d='';for(var i=0;i<need;i++)d+='<i class="'+(i<st.sk.length?'on':'')+'"></i>';
   var nt=fqNeedTx(st);return '<span class="fq-ph g">過關考：連續答對 <span class="fq-dots">'+d+'</span>'+(nt?'　還要：'+nt:'')+'</span>'+help;
 }
+
+/* ---------- 「整體」示範（第 2、3 關開始前一定先看；練習中可以再看）
+   老師說：孩子不懂「整體」是什麼意思，要先示範。用同一盒蛋糕一步一步圈給孩子看。 ---------- */
+function fqA(n,v){var a=[];for(var i=0;i<n;i++)a.push(v);return a;}
+function fqR2(a,b){var r=[];for(var i=a;i<=b;i++)r.push(i);return r;}
+var FQ_DEMO={
+  2:{n:5,steps:[
+    {mk:[0,0,0,0,0],hw:fqR2(0,4),say:[],tx:'<b>「整體」是什麼？</b><br>整體＝題目裡被當成「<b>1</b>」的那一整份。<br>這裡的整體就是<b>這 1 盒蛋糕</b>，藍色虛線框起來的全部。<br>整體有 5 塊 → 分母是 <b>5</b>。'},
+    {mk:[1,0,0,0,0],hw:[],say:['哥哥拿走 1 塊。'],tx:'哥哥拿走 1 塊。<br>1 塊是 1 盒的 '+fqF(1,5)+'，所以哥哥拿走 '+fqF(1,5)+' 盒。'},
+    {mk:[1,2,0,0,0],hw:[],say:['哥哥拿走 1 塊。','妹妹又拿走 1 塊。'],tx:'妹妹又拿走 1 塊。<br>題目問：<b>妹妹拿走的是幾盒？</b><br>先想一想：整體是哪些？'},
+    {mk:[1,2,0,0,0],hw:fqR2(0,4),say:['哥哥拿走 1 塊。','妹妹又拿走 1 塊。'],tx:'問的是幾「<b>盒</b>」→ 整體還是原來那 <b>1 盒</b>。<br>藍框還是框住全部 5 塊——<b>哥哥拿走的那塊，也算在整體裡</b>。'},
+    {mk:[1,2,0,0,0],hw:fqR2(0,4),say:['哥哥拿走 1 塊。','妹妹又拿走 1 塊。'],tx:'整體 5 塊，妹妹拿 1 塊 → 妹妹拿走 '+fqF(1,5)+' 盒。<br><b class="fq-no">不是 '+fqF(1,4)+' 喔！</b>被拿走的，還是這盒蛋糕的一部分。<br>兩個人一共拿走 '+fqF(2,5)+' 盒。'}
+  ]},
+  3:{n:6,steps:[
+    {mk:fqA(6,0),hw:fqR2(0,5),say:[],tx:'先記住：<b>整體＝題目說「誰的」幾分之幾，那個「誰」</b>。<br>現在整體是 1 盒蛋糕（藍框），有 6 塊。'},
+    {mk:[1,1,0,0,0,0],hw:[],say:['哥哥先拿走 2 塊。'],tx:'哥哥先拿走 2 塊。<br>剩下 4 塊。'},
+    {mk:[1,1,2,0,0,0],hw:[],say:['哥哥先拿走 2 塊。','妹妹再從剩下的蛋糕裡拿走 1 塊。'],tx:'妹妹再從剩下的蛋糕裡拿走 1 塊。<br>接下來有<b>兩種問法</b>，整體不一樣！'},
+    {mk:[1,1,2,0,0,0],hw:fqR2(2,5),say:['哥哥先拿走 2 塊。','妹妹再從剩下的蛋糕裡拿走 1 塊。'],tx:'問法①：妹妹拿走的，是「<b>剩下的蛋糕</b>」的幾分之幾？<br>→ 整體是哥哥拿完以後<b>剩下的那 4 塊</b>（藍框），妹妹拿的那塊也在裡面。<br>整體 4 塊，妹妹拿 1 塊 → <b>'+fqF(1,4)+'</b>'},
+    {mk:[1,1,2,0,0,0],hw:fqR2(0,5),say:['哥哥先拿走 2 塊。','妹妹再從剩下的蛋糕裡拿走 1 塊。'],tx:'問法②：妹妹拿走的，是「<b>原來 1 盒蛋糕</b>」的幾分之幾？<br>→ 整體是<b>一開始的全部 6 塊</b>（藍框），哥哥拿走的也要算。<br>整體 6 塊，妹妹拿 1 塊 → <b>'+fqF(1,6)+'</b>'},
+    {mk:[1,1,2,0,0,0],hw:[],say:['哥哥先拿走 2 塊。','妹妹再從剩下的蛋糕裡拿走 1 塊。'],tx:'同一塊蛋糕，<b>整體不一樣，分數就不一樣</b>！<br>每一題都先找：題目說「誰的」幾分之幾？那個就是整體 → 數整體有幾塊＝分母。<br>等一下練習，你要自己在圖上把整體點出來。'}
+  ]}
+};
+function fqDemoG(st){return st.stg>=3?3:2;}
+FrDesk.prototype.fqDemoRender=function(head){
+  var st=this.st(),D=FQ_DEMO[fqDemoG(st)],j=Math.max(0,Math.min(st.dj||0,D.steps.length-1)),d=D.steps[j],sc=FQ_BY.cake,last=j===D.steps.length-1;
+  var h2='<div class="rm">'+head+'<div class="fq-sub"><span class="fq-ph demo">👀 示範：「整體」是什麼？（'+(j+1)+' / '+D.steps.length+'）</span></div><div class="rm-body"><div class="rm-col grow fq-left">';
+  h2+='<div class="fq-def">'+fqDef(sc,D.n,false,false)+'</div><div class="fq-story">'+(d.say.length?d.say.map(function(t,i){return '<p class="'+(i===d.say.length-1?'now':'')+'">'+esc(t)+'</p>';}).join(''):'<p class="now">（還沒有人拿）</p>')+'</div>';
+  h2+='<div class="fq-pic">'+fqPic('cake',D.n,d.mk,{pp:1,hw:d.hw})+'</div></div><div class="rm-col fq-right"><div class="fq-do fq-demo">'+d.tx+'</div><div class="fq-dnav">';
+  h2+='<button type="button" class="rm-btn" data-a="dp"'+(j?'':' disabled')+'>◀ 上一步</button>';
+  h2+=last?'<button type="button" class="rm-btn go" data-a="dgo">我懂了，開始練習 ▶</button>':'<button type="button" class="rm-btn go" data-a="dn">下一步 ▶</button>';
+  this.root.innerHTML=h2+'</div></div></div></div>';
+};
 FrDesk.prototype.fqRender=function(){
   var root=this.root;if(root._owner!==this)return;var st=this.st();if(!st)return;
-  if(st.id==='fqt'){this.fqtRender();return;}
+  if(fqIsT(st.id)){this.fqtRender();return;}
   var head='<div class="rm-head"><span class="lv">分數單位練功</span>'+fqChips(st)+'</div>';
+  if(st.view==='demo'){this.fqDemoRender(head);return;}
   if(st.done){root.innerHTML='<div class="rm">'+head+'<div class="rm-done"><div class="big">🎉 四關全部過關！</div><div>你會看單位、也會找整體了。請告訴老師，可以做「後測卷」了。</div><button type="button" class="rm-btn" data-a="again">從第 1 關再練一次</button></div></div>';return;}
   if(st.view==='intro'||st.view==='pass'||st.view==='gstart'||st.view==='back'){
     var top=st.view==='pass'?'<div class="big">🎉 第 '+(st.stg-1)+' 關過關！</div>':st.view==='gstart'?'<div class="big">練習完成！開始過關考</div><div>現在沒有提示了，連續答對 '+FQ_NEED[st.stg-1]+' 題就過關。</div>':st.view==='back'?'<div class="big">回到練習一下</div><div>連錯了兩題，我們再看清楚一點，等一下再考。</div>':'';
-    root.innerHTML='<div class="rm">'+head+'<div class="rm-done">'+top+'<div class="fq-rule"><div class="t">第 '+st.stg+' 關・'+FQ_STG[st.stg-1]+'　要記住：</div>'+FQ_RULE[st.stg-1]+'</div><button type="button" class="rm-btn go" data-a="go">開始 ▶</button></div></div>';return;
+    root.innerHTML='<div class="rm">'+head+'<div class="rm-done">'+top+'<div class="fq-rule"><div class="t">第 '+st.stg+' 關・'+FQ_STG[st.stg-1]+'　要記住：</div>'+FQ_RULE[st.stg-1]+'</div>'+(st.stg>=2&&st.stg<=3&&!(st.dm&&st.dm[st.stg])?'<button type="button" class="rm-btn go" data-a="demo">先看示範：「整體」是什麼 ▶</button>':(st.stg>=2?'<button type="button" class="rm-btn" data-a="demo">👀 再看一次「整體」示範</button>':'')+'<button type="button" class="rm-btn go" data-a="go">開始 ▶</button>')+'</div></div>';return;
   }
   var run=st.run,s=fqStep(st),w=st.w,sc=FQ_BY[run.sc],col=fqScaf(st)&&run.bu==='ok',P2=FQ_PP[run.pp];
-  var h2='<div class="rm">'+head+'<div class="fq-sub">'+fqPhase(st)+'</div><div class="rm-body"><div class="rm-col grow fq-left">';
+  var h2='<div class="rm">'+head+'<div class="fq-sub">'+fqPhase(st)+(st.stg>=2&&st.ph==='p'?'<button type="button" class="fq-dbtn" data-a="demo">👀 看「整體」示範</button>':'')+'</div><div class="rm-body"><div class="rm-col grow fq-left">';
   h2+='<div class="fq-def'+(w.st==='unit'?' ask':'')+'">'+fqDef(sc,run.n,col,run.bu==='ok')+'</div><div class="fq-story">'+fqStory(st,col)+'</div>';
   var hw=w.hw&&s.wh?fqWholeIdx(run,s.wh):w.hw&&s.ans.f&&s.tag!=='RP'?fqWholeIdx(run,'O'):[];
   h2+='<div class="fq-pic">'+fqPic(run.sc,run.n,run.mk,{pp:run.pp,tap:w.st==='take'||w.st==='whole',sel:w.st==='whole'||(w.sel.length&&s.wh)?w.sel:[],hw:hw})+'</div>';
@@ -4566,18 +4785,24 @@ FrDesk.prototype.fqRender=function(){
 };
 FrDesk.prototype.fqTap=function(v){
   var st=this.st(),i=+v;if(!st)return;
-  if(st.id==='fqt'){var w0=st.w;if(st.done||!w0||w0.sent)return;w0.mk[i]=w0.mk[i]===3?0:3;this.changed();return;}
+  if(fqIsT(st.id)){var w0=st.w;if(st.done||!w0||w0.sent)return;w0.mk[i]=w0.mk[i]===3?0:3;this.changed();return;}
   if(st.done||st.view!=='q')return;var w=st.w,s=fqStep(st),run=st.run;if(!w||i<0||i>=run.n)return;
   if(w.st==='take'){var who=s.tk.w+1,m=run.mk[i];if(m===0)run.mk[i]=who;else if(m===who)run.mk[i]=0;else{w.msg='這一份已經被拿走了。';w.good=0;}this.changed();return;}
   if(w.st==='whole'){var k=w.sel.indexOf(i);if(k>=0)w.sel.splice(k,1);else w.sel.push(i);this.changed();}
 };
 FrDesk.prototype.fqClick=function(a,v){
   var st=this.st();if(!st)return;
-  if(st.id==='fqt'){this.fqtClick(a,v);return;}
+  if(fqIsT(st.id)){this.fqtClick(a,v);return;}
   if(a==='again'){var n=fqNew('fq');for(var k in n)st[k]=n[k];this.changed();return;}
   if(a==='stg'){var g=+v;if(g<1||g>st.maxS||g===st.stg&&st.view==='q')return;st.stg=g;st.ph=g===4||st.pass[g-1]?'g':'p';if(st.ph==='p')st.pc=0;st.sk=[];st.wg=0;st.sw=0;st.sb=0;st.view='intro';st.run=fqGenRun(st);st.w=fqW(st);this.changed();return;}
   if(st.done)return;
-  if(a==='go'){st.view='q';this.changed();return;}
+  if(a==='demo'){if(st.stg<2||(st.view==='q'&&st.ph!=='p'))return;st.dback=st.view;st.view='demo';st.dj=0;this.changed();return;}
+  if(st.view==='demo'){var D=FQ_DEMO[fqDemoG(st)];
+    if(a==='dn'){st.dj=Math.min((st.dj||0)+1,D.steps.length-1);this.changed();}
+    else if(a==='dp'){st.dj=Math.max((st.dj||0)-1,0);this.changed();}
+    else if(a==='dgo'){st.dm=st.dm||{};st.dm[st.stg]=1;st.dm[fqDemoG(st)]=1;st.view='q';fqLog(st,{ev:'D',g:st.stg});this.changed();}
+    return;}
+  if(a==='go'){if(st.stg>=2&&st.stg<=3&&!(st.dm&&st.dm[st.stg]))return;st.view='q';this.changed();return;}
   if(st.view!=='q')return;var w=st.w;
   if(a==='next'){if(w.st!=='done')return;fqNext(st);this.changed();return;}
   if(w.st==='done')return;
@@ -4596,14 +4821,14 @@ function fqKey(w,v){var f=w.f;if(!f)return;var cur=w.e[f]==null?'':String(w.e[f]
 
 /* ---------- 老師看：學習軌跡 ---------- */
 function fqSummary(st){
-  if(st.id==='fqt')return fqtSummary(st);
+  if(fqIsT(st.id))return fqtSummary(st);
   if(st.done)return '<span class="good">四關全部過關</span>';
   var s=(fqStuck(st)?'<span class="warn">⚠ 卡關（這關錯 '+(st.sw||0)+' 題・退回練習 '+(st.sb||0)+' 次），需要老師個別教</span>・':'')+'第 '+st.stg+' 關'+FQ_STG[st.stg-1]+'・'+(st.stg<4&&st.ph==='p'?'練習 '+Math.min(st.pc,4)+'/4':'過關考 連對 '+st.sk.length+'/'+FQ_NEED[st.stg-1]);
   var l=st.log.filter(function(x){return !x.ev;}),last=l.slice(-6),bad=last.filter(function(x){return !x.ok;}).length;
   return s+(bad?'・<span class="warn">最近 6 題錯 '+bad+'</span>':'');
 }
 function fqTile(box,st,big){
-  if(st.id==='fqt'){fqtTile(box,st,big);return;}
+  if(fqIsT(st.id)){fqtTile(box,st,big);return;}
   var h2='<div class="rmt fqt-tile'+(big?' big':'')+'"><div class="fq-tstg">';
   for(var g=1;g<=4;g++)h2+='<span class="'+(st.pass[g-1]?'ok':g===st.stg&&!st.done?'cur':'')+'">'+(st.pass[g-1]?'✓':g)+' '+FQ_STG[g-1]+'</span>';
   h2+='</div><div>'+fqSummary(st)+'</div>';
@@ -4614,10 +4839,10 @@ function fqTile(box,st,big){
   if(!st.done&&st.run&&st.view==='q'){var run=st.run,s=fqStep(st),sc=FQ_BY[run.sc],w=st.w,g2=fqRead(w);
     h2+='<div class="fq-tnow">現在：'+esc(fqPl(s.ask,sc))+(w.st==='unit'?'（正在找大單位、小單位）':w.st==='take'?'（正在點拿走的）':w.st==='whole'?'（正在找整體）':w.bs!=='ok'?'（正在判斷大單位、小單位）':g2?'　寫：'+esc(fqAnsTx(g2)):'')+'</div>';
     if(big)h2+=fqPic(run.sc,run.n,run.mk,{pp:run.pp,sel:w.sel});
-  }else if(st.view!=='q'&&!st.done)h2+='<div class="fq-tnow">'+(st.view==='pass'?'剛過關，看下一關的規則':st.view==='gstart'?'準備過關考':st.view==='back'?'退回練習':'看規則')+'</div>';
+  }else if(st.view!=='q'&&!st.done)h2+='<div class="fq-tnow">'+(st.view==='demo'?'正在看「整體」示範（'+((st.dj||0)+1)+'/'+FQ_DEMO[fqDemoG(st)].steps.length+'）':st.view==='pass'?'剛過關，看下一關的規則':st.view==='gstart'?'準備過關考':st.view==='back'?'退回練習':'看規則')+'</div>';
   var L=st.log.slice(big?-40:-8);
   h2+='<div class="fq-tlog">'+L.map(function(x){
-    if(x.ev)return '<div class="ev">— 第 '+x.g+' 關'+(x.ev==='G'?'開始過關考':x.ev==='B'?'連錯兩題，退回練習':'過關！')+' —</div>';
+    if(x.ev)return '<div class="ev">— 第 '+x.g+' 關'+(x.ev==='D'?'看完「整體」示範':x.ev==='G'?'開始過關考':x.ev==='B'?'連錯兩題，退回練習':'過關！')+' —</div>';
     return '<div class="'+(x.ok?'ok':'no')+'"><b>'+(x.ok?'✓':'✗')+'</b> '+x.g+(x.p==='p'&&x.g<4?'練':'考')+' '+esc(x.q)+'　寫 '+esc(x.a)+(x.ok?'':'（應 '+esc(x.c)+'・'+(FQ_ER[x.e]||'')+'）')+(x.n>1?'・試 '+x.n+' 次':'')+(x.t?'・拿錯':'')+(x.s?'・整體點錯':'')+(x.d?'・先找大單位選錯':'')+(x.u?'・問的單位大小判斷錯':'')+'</div>';
   }).join('')+'</div>';
   box.innerHTML=h2+'</div>';
@@ -4644,12 +4869,13 @@ function fqtGen(){
   var first=qs.shift();return [first].concat(fqShuf(qs));
 }
 function fqtW(q){return {mk:fqZeros(q.n),bu:'',fm:'',e:{},f:'',msg:'',sent:0};}
-function fqtNew(){var qs=fqtGen();return {k:'fr',ver:1,id:'fqt',qs:qs,i:0,w:fqtW(qs[0]),res:[],done:false};}
+function fqtNew(id){var qs=fqtGen();return {k:'fr',ver:1,id:id||'fqt',qs:qs,i:0,w:fqtW(qs[0]),res:[],done:false};}
 FrDesk.prototype.fqtRender=function(){
   var root=this.root,st=this.st();
-  var head='<div class="rm-head"><span class="lv">分數單位後測卷</span><span class="no">第 '+Math.min(st.i+1,st.qs.length)+' / '+st.qs.length+' 題</span></div>';
+  var pre=st.id==='fqp',head='<div class="rm-head"><span class="lv">分數單位'+(pre?'前':'後')+'測卷</span><span class="no">第 '+Math.min(st.i+1,st.qs.length)+' / '+st.qs.length+' 題</span></div>';
   if(st.done){root.innerHTML='<div class="rm">'+head+'<div class="rm-done"><div class="big">做完了！</div><div>16 題都寫好了，老師會看你的答案。</div></div></div>';return;}
   var q=st.qs[st.i],w=st.w,sc=FQ_BY[q.sc];
+  if(pre&&st.i===0&&!st.ok0){root.innerHTML='<div class="rm">'+head+'<div class="rm-done"><div class="big">上課前的小測驗</div><div class="fq-rule">還沒學過也沒關係！<br>用你<b>現在</b>的想法寫，不會的就猜猜看。<br>上完課以後還會再做一次，看看自己進步了多少。</div><button type="button" class="rm-btn go" data-a="ok0">開始 ▶</button></div></div>';return;}
   var h2='<div class="rm">'+head+'<div class="rm-body"><div class="rm-col grow fq-left"><div class="fq-def">'+fqDef(sc,q.n,false,false)+'</div><div class="fq-story"><p class="now">'+fqTx(q.say,sc,false)+'</p></div>';
   h2+='<div class="fq-pic">'+fqPic(q.sc,q.n,w.mk,{pp:q.pp,tap:true})+'</div><div class="fq-cap2">可以在圖上點一點做記號，幫自己想。</div></div><div class="rm-col fq-right">';
   if(!w.bu){var bo=q.n%2?['w','p']:['p','w'];h2+='<div class="fq-do"><b>第一步：</b>左邊黃色框裡，哪一個是<b>大單位</b>？</div><div class="fq-fm fq-bs">'+bo.map(function(k){return '<button type="button" data-a="bu" data-v="'+k+'">'+(k==='w'?sc.w:sc.p)+'</button>';}).join('')+'</div>';}
@@ -4659,6 +4885,7 @@ FrDesk.prototype.fqtRender=function(){
 };
 FrDesk.prototype.fqtClick=function(a,v){
   var st=this.st();if(st.done)return;var w=st.w,q=st.qs[st.i];
+  if(a==='ok0'){st.ok0=1;this.changed();return;}
   if(a==='bu'){if(!w.bu){w.bu=v;this.changed();}return;}
   if(!w.bu)return;
   if(a==='fm'){if(w.fm!==v){w.fm=v;w.e={};}w.f=v==='i'?'a':'n';w.msg='';this.changed();return;}
@@ -4706,8 +4933,27 @@ function fqtTile(box,st,big){
   '.fqt-tile .fq-tstg{display:flex;gap:4px;flex-wrap:wrap}.fqt-tile .fq-tstg span{border:1px solid var(--line);border-radius:999px;padding:0 6px;font-size:11px}.fqt-tile .fq-tstg span.ok{background:#eaf7ef;border-color:#3aa76d}.fqt-tile .fq-tstg span.cur{background:#e8f1fb;border-color:#2a6fb0;font-weight:700}'+
   '.fq-tct{color:var(--muted)}.fq-ter{display:flex;gap:4px;flex-wrap:wrap}.fq-ter span{background:#fdecea;color:#a1302a;border-radius:6px;padding:0 5px;font-size:11px}.fq-tnow{font-weight:700}'+
   '.fq-tlog div{border-left:3px solid #3aa76d;padding-left:4px;margin:1px 0}.fq-tlog div.no{border-color:#d9534f;background:#fff5f4}.fq-tlog div.ev{border:0;color:#1e4f86;font-weight:700}'+
+  '.fq-ph.demo{background:#e8f1fb;color:#1e4f86}.fq-dbtn{font:inherit;font-size:15px;font-weight:700;margin-left:8px;border:2px solid #2a6fb0;color:#1e4f86;background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}'+
+  '.fq-demo{font-size:21px;line-height:1.75;background:#fffbe6;border:2px solid #f0d36b}.fq-demo .frq{font-size:.95em}.fq-no{color:#c0392b}.fq-dnav{display:flex;gap:8px;flex-wrap:wrap}.fq-dnav .rm-btn:disabled{opacity:.35}'+
   '.fqt-tile.big{font-size:16px}.fqt-tile.big .fq-tstg span,.fqt-tile.big .fq-ter span{font-size:15px;padding:2px 8px}.fqt-tile.big .fq-svg{max-width:420px;margin:6px 0}';
   var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
+})();
+
+/* ---------- 登記到成績後台（rec.js）：前測 fqp、後測 fqt ---------- */
+(function(){
+  if(typeof gbReg!=='function')return;
+  var SK=[['bu','先找大單位'],['u','看單位寫整數或分數'],['s','一塊一塊拿走（整體不變）'],['r','整體變了（剩下的／原來的）']];
+  var TIP={bu:'分不出大單位、小單位：回第 1 關，先用「1 盒＝5 塊」說出哪個要被切小。',u:'整數、分數用錯：先圈題目問的單位，大單位寫分數、小單位寫整數。',s:'被拿走的就不算了：看「整體」示範第 1 段，藍框要框住全部（拿走的也算）。',r:'「剩下的」和「原來的」整體分不清：看「整體」示範第 2 段，先問自己「是誰的幾分之幾」。'};
+  function score(st){
+    var sk={bu:[0,0],u:[0,0],s:[0,0],r:[0,0]},er={},it=[];
+    st.res.forEach(function(r,i){var q=st.qs[i],sc=FQ_BY[q.sc];sk.bu[1]++;if(r.bu)sk.bu[0]++;else er['先找大單位選錯']=(er['先找大單位選錯']||0)+1;
+      sk[r.cat][1]++;if(r.ok)sk[r.cat][0]++;else{var e=FQ_ER[r.e]||'答錯';er[e]=(er[e]||0)+1;}
+      it.push((r.ok?'✓ ':'✗ ')+(i+1)+'. '+fqPl(q.say,sc)+' '+fqPl(q.ask,sc)+'　寫 '+r.a+(r.ok?'':'（應 '+r.c+'・'+(FQ_ER[r.e]||'')+'）')+(r.bu?'':'・大單位找錯'));});
+    return {ok:st.res.filter(function(r){return r.ok;}).length,tot:st.res.length,sk:sk,er:er,it:it};
+  }
+  var base={u:'fracq',sk:SK,std:GB_STD,stdTx:'4 項（找大單位、看單位、整體不變、整體變了）都答對 8 成以上，總分也 8 成以上',tip:TIP,score:score};
+  gbReg('fqp',Object.assign({ph:'pre',title:'分數單位前測卷'},base));
+  gbReg('fqt',Object.assign({ph:'post',title:'分數單位後測卷'},base));
 })();
 /* ================= 標點符號闖關（pq，五關）＋標點符號後測卷（pqt）  2026-12-10 =================
    老師的目標：孩子會搞混破折號、冒號、頓號（還有上引號、下引號、逗號、句號），要有明確的規則和語感，
@@ -4723,6 +4969,7 @@ function fqtTile(box,st,big){
    連線狀態只存題目編號＋選到的詞語編號，句子由兩邊的程式自己組回來，狀態很小。 */
 TASKS.push(
   {id:'pq',kind:'fr',subj:'zh',unit:'zhpq',title:'標點符號闖關（五關）',sub:'頓號・逗號・冒號・引號・破折號'},
+  {id:'pqp',kind:'fr',subj:'zh',unit:'zhpq',title:'標點符號前測卷',sub:'上課前先做・16 題・不提示'},
   {id:'pqt',kind:'fr',subj:'zh',unit:'zhpq',title:'標點符號後測卷',sub:'16 題・不提示・老師看結果'}
 );
 
@@ -4902,7 +5149,8 @@ var PQ_D=[
 ];
 var PQ_BY={};PQ_D.forEach(function(d){PQ_BY[d.id]=d;});
 
-function pqIs(id){return id==='pq'||id==='pqt';}
+function pqIs(id){return id==='pq'||id==='pqt'||id==='pqp';}
+function pqIsT(id){return id==='pqt'||id==='pqp';}
 function pqR(n){return Math.floor(Math.random()*n);}
 function pqPick(a){return a[pqR(a.length)];}
 function pqShuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=pqR(i+1);var t=a[i];a[i]=a[j];a[j]=t;}return a;}
@@ -4956,7 +5204,7 @@ function pqW(st){
   return {st:sc?'sit':'fill',a:a,sel:sc?I.f:0,lk:[],bad:[],rv:[],tries:0,msg:'',good:0,serr:0,sa:0,so:so,li:-1};
 }
 function pqNew(id){
-  if(id==='pqt')return pqtNew();
+  if(pqIsT(id))return pqtNew(id);
   var st={k:'fr',ver:1,id:'pq',stg:1,maxS:1,ph:'p',pc:0,sk:[],wg:0,pass:[0,0,0,0,0],done:false,view:'intro',it:null,w:null,log:[],mk:{},cf:{},sj:[0,0],rc:[],sw:0,sb:0};
   st.it=pqGen(st);st.w=pqW(st);return st;
 }
@@ -5095,7 +5343,7 @@ function pqPhase(st){
 function pqRuleCard(g,close){return '<div class="fq-rule pq-rule"><div class="t">第 '+g+' 關・'+PQ_STG[g-1]+'　規則：</div>'+PQ_RULE[g-1]+(close?'<div><button type="button" class="rm-btn" data-a="rule">知道了</button></div>':'')+'</div>';}
 FrDesk.prototype.pqRender=function(){
   var root=this.root;if(root._owner!==this)return;var st=this.st();if(!st)return;
-  if(st.id==='pqt'){this.pqtRender();return;}
+  if(pqIsT(st.id)){this.pqtRender();return;}
   var head='<div class="rm-head"><span class="lv">標點符號闖關</span>'+pqChips(st)+'</div>';
   if(st.done){root.innerHTML='<div class="rm">'+head+'<div class="rm-done"><div class="big">🎉 五關全部過關！</div><div>頓號、逗號、句號、冒號、引號、破折號，你都分得清楚了。請告訴老師，可以做「後測卷」了。</div><button type="button" class="rm-btn" data-a="again">從第 1 關再練一次</button></div></div>';return;}
   if(st.view!=='q'){
@@ -5118,7 +5366,7 @@ FrDesk.prototype.pqRender=function(){
 };
 FrDesk.prototype.pqClick=function(a,v){
   var st=this.st();if(!st)return;
-  if(st.id==='pqt'){this.pqtClick(a,v);return;}
+  if(pqIsT(st.id)){this.pqtClick(a,v);return;}
   if(a==='rule'){this._pqRule=!this._pqRule;this.render();return;}
   if(a==='again'){var n=pqNew('pq');for(var k in n)st[k]=n[k];this.changed();return;}
   if(a==='stg'){var g=+v;if(g<1||g>st.maxS||g===st.stg&&st.view==='q')return;st.stg=g;st.ph=g===5||st.pass[g-1]?'g':'p';if(st.ph==='p')st.pc=0;st.sk=[];st.wg=0;st.sw=0;st.sb=0;st.tw=null;st.view='intro';st.it=pqGen(st);st.w=pqW(st);this.changed();return;}
@@ -5151,14 +5399,14 @@ function pqCfChips(cf){
   return ks.length?'<div class="fq-ter">'+ks.map(function(ck){var k=ck.charAt(0),g=ck.slice(1);return '<span>該用'+PQ_KN[k]+'，寫成「'+pqShow(g)+'」×'+cf[ck]+'</span>';}).join('')+'</div>':'';
 }
 function pqSummary(st){
-  if(st.id==='pqt')return pqtSummary(st);
+  if(pqIsT(st.id))return pqtSummary(st);
   if(st.done)return '<span class="good">五關全部過關</span>';
   var s=(pqStuck(st)?'<span class="warn">⚠ 卡關（這關錯 '+(st.sw||0)+' 題・退回練習 '+(st.sb||0)+' 次），需要老師個別教</span>・':'')+'第 '+st.stg+' 關'+PQ_STG[st.stg-1]+'・'+(st.stg<5&&st.ph==='p'?'練習 '+Math.min(st.pc,4)+'/4':'過關考 連對 '+st.sk.length+'/'+PQ_NEED[st.stg-1]);
   var l=st.log.filter(function(x){return !x.ev;}),bad=l.slice(-6).filter(function(x){return !x.ok;}).length;
   return s+(bad?'・<span class="warn">最近 6 題錯 '+bad+'</span>':'');
 }
 function pqTile(box,st,big){
-  if(st.id==='pqt'){pqtTile(box,st,big);return;}
+  if(pqIsT(st.id)){pqtTile(box,st,big);return;}
   var h2='<div class="rmt fqt-tile pq-tile'+(big?' big':'')+'"><div class="fq-tstg">';
   for(var g=1;g<=5;g++)h2+='<span class="'+(st.pass[g-1]?'ok':g===st.stg&&!st.done?'cur':'')+'">'+(st.pass[g-1]?'✓':g)+' '+PQ_STG[g-1]+'</span>';
   h2+='</div><div>'+pqSummary(st)+'</div>';
@@ -5190,11 +5438,12 @@ function pqtGen(){
   var first=qs.shift();return [first].concat(pqShuf(qs));
 }
 function pqtW(q){var I=pqItem(q.it),a=[];for(var i=0;i<I.b.length;i++)a.push('');return {a:a,sel:0,lk:[],bad:[],rv:[],msg:''};}
-function pqtNew(){var qs=pqtGen();return {k:'fr',ver:1,id:'pqt',qs:qs,i:0,w:pqtW(qs[0]),res:[],done:false};}
+function pqtNew(id){var qs=pqtGen();return {k:'fr',ver:1,id:id||'pqt',qs:qs,i:0,w:pqtW(qs[0]),res:[],done:false};}
 FrDesk.prototype.pqtRender=function(){
   var root=this.root,st=this.st();
-  var head='<div class="rm-head"><span class="lv">標點符號後測卷</span><span class="no">第 '+Math.min(st.i+1,st.qs.length)+' / '+st.qs.length+' 題</span></div>';
+  var pre=st.id==='pqp',head='<div class="rm-head"><span class="lv">標點符號'+(pre?'前':'後')+'測卷</span><span class="no">第 '+Math.min(st.i+1,st.qs.length)+' / '+st.qs.length+' 題</span></div>';
   if(st.done){root.innerHTML='<div class="rm">'+head+'<div class="rm-done"><div class="big">做完了！</div><div>'+st.qs.length+' 題都寫好了，老師會看你的答案。</div></div></div>';return;}
+  if(pre&&st.i===0&&!st.ok0){root.innerHTML='<div class="rm">'+head+'<div class="rm-done"><div class="big">上課前的小測驗</div><div class="fq-rule">還沒學過也沒關係！<br>用你<b>現在</b>的想法放標點，不會的就猜猜看。<br>上完課以後還會再做一次，看看自己進步了多少。</div><button type="button" class="rm-btn go" data-a="ok0">開始 ▶</button></div></div>';return;}
   var q=st.qs[st.i],w=st.w,I=pqItem(q.it),h2='<div class="rm">'+head+'<div class="rm-body"><div class="rm-col grow pq-left">';
   if(q.t==='w'){
     var full={a:I.b.map(function(k){return PQ_G[k];}),sel:-1,lk:[],bad:[],rv:[]};
@@ -5207,6 +5456,7 @@ FrDesk.prototype.pqtRender=function(){
 };
 FrDesk.prototype.pqtClick=function(a,v){
   var st=this.st();if(st.done)return;var w=st.w,q=st.qs[st.i],I=pqItem(q.it),self=this;
+  if(a==='ok0'){st.ok0=1;this.changed();return;}
   function adv(){st.i++;if(st.i>=st.qs.length){st.done=true;st.i=st.qs.length;}else st.w=pqtW(st.qs[st.i]);self.changed();}
   if(q.t==='w'){if(a==='why'&&q.o.indexOf(v)>=0){st.res.push({v:v,ok:v===q.c?1:0});adv();}return;}
   if(a==='b'){var i=+v;if(i>=0&&i<I.b.length){w.sel=i;this.render();}return;}
@@ -5267,6 +5517,26 @@ function pqtTile(box,st,big){
   '.pq-tok{color:#1d7a45;font-weight:700}.pq-tno{color:#fff;background:#d9534f;border-radius:4px;padding:0 3px;font-weight:700;margin:0 1px}.pq-te{color:#b0bec5;text-decoration:none}'+
   '.pq-tile.big .pq-tmk span{font-size:15px;padding:2px 8px}';
   var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
+})();
+
+/* ---------- 登記到成績後台（rec.js）：前測 pqp、後測 pqt ---------- */
+(function(){
+  if(typeof gbReg!=='function')return;
+  var SK=[['d','頓號（詞語並排）'],['c','逗號、句號'],['m','說話：冒號＋引號'],['e','舉例的冒號'],['D','破折號'],['y','說出用法']];
+  var KG={d:'d',c:'c',j:'c',m:'m',q:'m',Q:'m',e:'e',s:'D',l:'D',t:'D'};
+  var TIP={d:'頓號、逗號分不清：唸唸看，前後是「東西的名字」並排用頓號；是一小句話用逗號（第 1 關成對題）。',c:'逗號、句號：話還沒說完用逗號，說完一整句用句號；句號放在下引號前面。',m:'說話的標點：說：「……。」冒號後面接上引號，說完先句號再下引號（第 2 關）。',e:'舉例冒號：前面先說「很多、幾樣」，後面一樣一樣說出來（第 3 關）。',D:'破折號三種用法：補充說明、聲音拉長、意思轉變（第 4 關，看規則卡的口訣）。',y:'會放但說不出為什麼：練習時多在「先想情況」那一步停一下，說說看。'};
+  function score(st){
+    var sk={},er={},it=[];SK.forEach(function(x){sk[x[0]]=[0,0];});
+    st.res.forEach(function(r,i){var q=st.qs[i],I=pqItem(q.it),full=I.b.map(function(k){return PQ_G[k];}).join('');
+      if(q.t==='w'){sk.y[1]++;if(r.ok)sk.y[0]++;else{var ek='用法：'+PQ_LB[q.c]+' 說成 '+PQ_LB[r.v];er[ek]=(er[ek]||0)+1;}
+        it.push((r.ok?'✓ ':'✗ ')+(i+1)+'. 用法　'+pqTx(q.it,full).replace(/<[^>]+>/g,'')+'　「'+pqShow(PQ_G[q.c])+'」選「'+PQ_SIT[r.v]+'」'+(r.ok?'':'（應「'+PQ_SIT[q.c]+'」）'));return;}
+      var a=Array.from(r.a);I.b.forEach(function(k,j){var g=KG[k];sk[g][1]++;if(a[j]===PQ_G[k])sk[g][0]++;else{var ek='該用'+PQ_KN[k]+'，寫成「'+pqShow(a[j])+'」';er[ek]=(er[ek]||0)+1;}});
+      it.push((r.ok?'✓ ':'✗ ')+(i+1)+'. '+pqTx(q.it,r.a).replace(/<[^>]+>/g,''));});
+    return {ok:st.res.filter(function(r){return r.ok;}).length,tot:st.res.length,sk:sk,er:er,it:it};
+  }
+  var base={u:'zhpq',sk:SK,std:GB_STD,stdTx:'6 項（頓號、逗號句號、說話的冒號引號、舉例冒號、破折號、說出用法）都對 8 成以上，總題數也 8 成以上',tip:TIP,score:score};
+  gbReg('pqp',Object.assign({ph:'pre',title:'標點符號前測卷'},base));
+  gbReg('pqt',Object.assign({ph:'post',title:'標點符號後測卷'},base));
 })();
 
 /* ================= 第8單元 公升和毫升：課本 p.112–116（一題一塊）＋「倒水實驗室」教具 =================
@@ -12474,20 +12744,22 @@ function TeacherApp(){
   function nIndiv(){return Object.keys(indiv).filter(function(k){return !indiv[k].away;}).length;}
   root.innerHTML=
     '<div class="t-head"><h1>301線上教室・老師</h1><div class="code">班級代碼 <b class="codev"></b></div><button class="btn showqr" type="button">學生 QR code</button><span class="net">連線中…</span><span class="verwarn" hidden style="background:#d3392a;color:#fff;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:800"></span>'+
-    '<span style="flex-basis:100%;height:0"></span>'+
-    '<button class="btn vgrid on" type="button">全班畫面</button><button class="btn vdemo" type="button">老師示範（投影）</button><button class="btn frz" type="button">全班看老師</button><button class="btn clrall" type="button">清除全部燈號</button><button class="btn zibtn" type="button">造字審核<b class="zin">0</b></button><button class="btn indall" type="button" hidden></button><button class="btn recbtn" type="button">⏺ 錄影</button><span class="recst"></span></div>'+
-    '<div class="t-tasks"><span class="lead">派題：</span></div>'+
-    '<div class="t-main"><div class="grid"></div><div class="legend">每格下方的小圓點是每一題：綠＝答對、紅＝答錯；空心＝作答時沒有先用三角板／描圖紙對齊。點畫面可以放大看。</div><div class="demo" hidden></div></div>';
+    '<button class="btn sidetg on" type="button">☰ 派題</button><button class="btn vgrid on" type="button">全班畫面</button><button class="btn vdemo" type="button">老師示範（投影）</button><button class="btn frz" type="button">全班看老師</button><button class="btn clrall" type="button">清除全部燈號</button><button class="btn zibtn" type="button">造字審核<b class="zin">0</b></button><button class="btn indall" type="button" hidden></button><button class="btn recbtn" type="button">⏺ 錄影</button><span class="recst"></span></div>'+
+    '<div class="t-body"><aside class="t-side"><button class="btn recdb" type="button">📊 成績後台<small>前後測對照・弱點分析</small><b class="recn" hidden></b></button><div class="t-tasks"><span class="lead">派題</span></div></aside>'+
+    '<div class="t-main"><div class="grid"></div><div class="legend">每格下方的小圓點是每一題：綠＝答對、紅＝答錯；空心＝作答時沒有先用三角板／描圖紙對齊。點畫面可以放大看。</div><div class="demo" hidden></div></div></div>';
   var $=function(s){return root.querySelector(s);};
+  (function(){var side=$('.t-side'),tg=$('.sidetg');function setSide(on){side.hidden=!on;tg.classList.toggle('on',on);lsSet('jiao.t.side',on?1:0);}setSide(lsGet('jiao.t.side',1)!==0);tg.addEventListener('click',function(){setSide(side.hidden);});})();
+  $('.recdb').addEventListener('click',function(){if(typeof gbOpen==='function')gbOpen(root,function(n){return names[n]||'';});});
+  if(typeof gbInit==='function')gbInit(root);
   $('.codev').textContent=code;
   var netEl=$('.net');function setNet(c,t){netEl.className='net '+c;netEl.textContent=t;}
   /* tasks */
   var tbar=$('.t-tasks');
   var unit=lsGet('jiao.t.unit',(TASK[task].unit||'angle').split(' ')[0]);if(!UNITS.some(function(u){return u[0]===unit;}))unit='angleb';
   var subj=lsGet('jiao.t.subj',unitSubj(unit));if(!SUBJ.some(function(sj){return sj[0]===subj;}))subj=unitSubj(unit);
-  var sbar=h('span',{class:'units subjs'});SUBJ.forEach(function(sj){var b=h('button',{class:'btn subj-btn',type:'button'},esc(sj[1]));b.dataset.s=sj[0];b.addEventListener('click',function(){if(subj===sj[0])return;subj=sj[0];lsSet('jiao.t.subj',subj);var us=UNITS.filter(function(u){return u[2]===subj;});if(us.length){var last=lsGet('jiao.t.unit.'+subj,null);unit=(last&&unitSubj(last)===subj)?last:us[0][0];lsSet('jiao.t.unit',unit);}syncTaskBtns();});sbar.appendChild(b);});tbar.appendChild(sbar);
+  var sbar=h('span',{class:'units subjs'});SUBJ.forEach(function(sj){var b=h('button',{class:'btn subj-btn',type:'button'},esc(sj[1]));b.dataset.s=sj[0];b.addEventListener('click',function(){if(subj===sj[0])return;subj=sj[0];lsSet('jiao.t.subj',subj);var us=UNITS.filter(function(u){return u[2]===subj;});if(us.length){var last=lsGet('jiao.t.unit.'+subj,null);unit=(last&&unitSubj(last)===subj)?last:us[0][0];lsSet('jiao.t.unit',unit);}syncTaskBtns();});sbar.appendChild(b);});tbar.appendChild(sbar);tbar.appendChild(h('div',{class:'sec'},'單元'));
   var subjEmpty=h('span',{class:'subj-empty'},'社會教室還在準備中，目前還沒有內容。');tbar.appendChild(subjEmpty);
-  var ubar=h('span',{class:'units'});UNITS.forEach(function(u){var b=h('button',{class:'btn unit-btn',type:'button'},esc(u[1]));b.dataset.u=u[0];b.addEventListener('click',function(){unit=u[0];lsSet('jiao.t.unit',unit);lsSet('jiao.t.unit.'+u[2],unit);syncTaskBtns();});ubar.appendChild(b);});tbar.appendChild(ubar);
+  var ubar=h('span',{class:'units'});UNITS.forEach(function(u){var b=h('button',{class:'btn unit-btn',type:'button'},esc(u[1]));b.dataset.u=u[0];b.addEventListener('click',function(){unit=u[0];lsSet('jiao.t.unit',unit);lsSet('jiao.t.unit.'+u[2],unit);syncTaskBtns();});ubar.appendChild(b);});tbar.appendChild(ubar);tbar.appendChild(h('div',{class:'sec'},'點一下，派給全班'));
   TASKS.forEach(function(t){var b=h('button',{class:'btn task-btn',type:'button'},esc(t.title)+'<small>'+esc(t.sub)+'</small>');b.dataset.id=t.id;b.dataset.u=t.unit;b.addEventListener('click',function(){assign(t.id);});tbar.appendChild(b);});
   function assign(id){
     var quiz=isVtQuiz(id);
@@ -12648,7 +12920,7 @@ function TeacherApp(){
     if(d.t==='fs'&&s.ctl&&!s.ctl.ok&&d.k===s.ctl.k&&d.id===s.ctl.id){var fn=+d.n,fi=+d.i;if(fn>0&&fn<300&&fi>=0&&fi<fn&&typeof d.d==='string'){var fb=s.fsBuf;if(!fb||fb.k!==d.k||fb.id!==d.id||fb.n!==fn)fb=s.fsBuf={k:d.k,id:d.id,n:fn,p:[],got:0};if(fb.p[fi]==null){fb.p[fi]=d.d;fb.got++;}if(fb.got===fb.n){s.fsBuf=null;var full=null;try{full=JSON.parse(fb.p.join(''));}catch(e){}if(full&&full.id===s.ctl.id&&TASK[full.id])rcLoad(n,full);}}}
     if(d.t==='st'&&isVtQuiz(task)&&(!d.st||d.st.id!==task||d.st.run!==quizRun))return;
     if(d.t==='st'&&d.st&&typeof d.st==='object'&&TASK[d.st.id]&&s.ctl&&s.ctl.ok){}
-    else if(d.t==='st'&&d.st&&typeof d.st==='object'&&TASK[d.st.id]){var I=indiv[n];if(I&&d.tv===I.tv&&I.p.indexOf(d.st.id)>=0&&I.c!==d.st.id){I.c=d.st.id;saveIndiv();}s.st=d.st;s.dirty=true;s.mdirty=true;if(d.st.k==='bh'&&BT)BT.merge(n,d.st);if(d.st.k==='km'&&KT)KT.merge(n,d.st);if(d.st.k==='mr'&&MT)MT.merge(n,d.st);if(d.st.k==='zi'&&Date.now()-s.zt>1500&&Z.needs(n,d.st))sendCmd(n);}
+    else if(d.t==='st'&&d.st&&typeof d.st==='object'&&TASK[d.st.id]){var I=indiv[n];if(I&&d.tv===I.tv&&I.p.indexOf(d.st.id)>=0&&I.c!==d.st.id){I.c=d.st.id;saveIndiv();}s.st=d.st;s.dirty=true;s.mdirty=true;if(typeof gbOnState==='function')gbOnState(n,d.st,names[n]||'');if(d.st.k==='bh'&&BT)BT.merge(n,d.st);if(d.st.k==='km'&&KT)KT.merge(n,d.st);if(d.st.k==='mr'&&MT)MT.merge(n,d.st);if(d.st.k==='zi'&&Date.now()-s.zt>1500&&Z.needs(n,d.st))sendCmd(n);}
     if(d.t==='zsub'&&d.sub&&typeof d.sub==='object'&&TASK[d.task]&&TASK[d.task].kind==='zi'){Z.onSub(n,d.sub,d.task);sendCmd(n);}
   }
   var outQ=[];
